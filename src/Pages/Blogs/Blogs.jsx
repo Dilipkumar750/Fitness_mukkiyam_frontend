@@ -2,21 +2,23 @@ import { useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaArrowRight, FaWhatsapp, FaCheck } from 'react-icons/fa';
 import ImageWithFallback from '../../Components/ImageWithFallback';
-import { BLOG_POSTS, BLOG_CATEGORIES } from '../../data/blogData';
+import { BLOG_CATEGORIES } from '../../data/blogData';
+import { useStudioData } from '../../context/useStudioData';
 
 export default function Blogs() {
+  const { blogs } = useStudioData();
   const { slug } = useParams();
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState('All Articles');
 
   const activeArticle = slug
-    ? BLOG_POSTS.find((post) => post.slug === slug) || null
+    ? blogs.find((post) => post.slug === slug) || null
     : null;
 
   const filteredPosts =
     selectedCategory === 'All Articles'
-      ? BLOG_POSTS
-      : BLOG_POSTS.filter((post) => post.category === selectedCategory);
+      ? blogs
+      : blogs.filter((post) => post.category === selectedCategory);
 
   const openArticle = (articleSlug) => {
     navigate(`/blogs/${articleSlug}`);

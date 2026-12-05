@@ -1,105 +1,15 @@
 import { useState } from 'react';
 import { FaStar, FaWhatsapp, FaCheckCircle } from 'react-icons/fa';
-
-const INITIAL_REVIEWS = [
-  {
-    name: 'Mandeep Kaur',
-    city: 'Chandigarh',
-    category: 'Strength & Stamina',
-    outcome: 'Consistent 6 days/week',
-    time: '6 days ago',
-    rating: 5,
-    text: 'I truly enjoy doing my sessions with Fitness Mukkiyam. The coaches are well versed with their art.',
-  },
-  {
-    name: 'Shwetha Farsinavis',
-    city: 'Bengaluru',
-    category: 'Fat Loss & Nutrition',
-    outcome: 'Sustainable home-food fat loss',
-    time: '1 month ago',
-    rating: 5,
-    text: 'Losing weight and staying fit is almost everyone’s dream and mine too. How to lose weight with home made food and daily exercise is what Fitness Mukkiyam teaches us... Thank you Fitness Mukkiyam Team.',
-  },
-  {
-    name: 'Haritha Mandavilli',
-    city: 'Hyderabad',
-    category: 'Strength & Stamina',
-    outcome: 'Measurable strength gain',
-    time: '1 month ago',
-    rating: 5,
-    text: "Fitness Mukkiyam offers a wide range of workout options that cater to different fitness levels and interests. The variety keeps my routine fresh and engaging, and I've noticed significant improvements in my strength.",
-  },
-  {
-    name: 'Tanya Maheshwari',
-    city: 'Delhi',
-    category: 'Fat Loss & Nutrition',
-    outcome: 'High-energy morning habit',
-    time: '4 days ago',
-    rating: 5,
-    text: "Pankaj Sir's classes and Puja Ma'am are very effective.",
-  },
-  {
-    name: 'Harsha Swami',
-    city: 'Mumbai',
-    category: 'Strength & Stamina',
-    outcome: 'Long-term repeat member',
-    time: '1 month ago',
-    rating: 5,
-    text: "Dear Sir I'm an old member of Fitness Mukkiyam team. Just wanted to say a huge thank you for the amazing fitness class! I'm loving the energy and vibe, and I'm really feeling the burn (in a good way!).",
-  },
-  {
-    name: 'Ritika Sharma',
-    city: 'Jaipur',
-    category: 'Yoga & Mobility',
-    outcome: 'Improved spine flexibility',
-    time: '1 month ago',
-    rating: 5,
-    text: 'Fitness Mukkiyam offers a wonderful yoga experience. The classes are well-structured, calm, and suitable for all levels. The instructors are knowledgeable and helpful, making every session enjoyable.',
-  },
-  {
-    name: 'Jyoti Yadav',
-    city: 'Lucknow',
-    category: 'Fat Loss & Nutrition',
-    outcome: 'Zero gym commute needed',
-    time: '2 months ago',
-    rating: 5,
-    text: "It's a very amazing online fitness studio where housewives especially can do exercises at home without going to a gym. Instructors are very helpful and my overall experience with Fitness Mukkiyam is very nice.",
-  },
-  {
-    name: 'Raja Sahani',
-    city: 'Kolkata',
-    category: 'Fat Loss & Nutrition',
-    outcome: 'Gained 5kg healthy weight in 40 days',
-    time: '2 months ago',
-    rating: 5,
-    text: 'Amazing experience with them. Gained 5kg healthy weight in 40 days—their diet plan is also much better compared to physical gym trainers.',
-  },
-  {
-    name: 'Priya Nair',
-    city: 'Kochi',
-    category: 'Yoga & Mobility',
-    outcome: 'Stress relief & better sleep',
-    time: '3 weeks ago',
-    rating: 5,
-    text: 'Excellent online live fitness classes. Highly professional coaches and very engaging sessions.',
-  },
-  {
-    name: 'Rahul Singh',
-    city: 'Pune',
-    category: 'Strength & Stamina',
-    outcome: 'Full home workout adherence',
-    time: '2 weeks ago',
-    rating: 5,
-    text: 'Fitness Mukkiyam is an amazing online fitness studio, especially for people who want to stay fit and exercise at home without going to the gym. The instructors are very supportive and helpful.',
-  },
-];
+import { useStudioData } from '../../context/useStudioData';
+import { api } from '../../services/api';
 
 const CATEGORIES = ['All Reviews', 'Fat Loss & Nutrition', 'Yoga & Mobility', 'Strength & Stamina'];
 
 export default function Testimonials() {
-  const [reviews, setReviews] = useState(INITIAL_REVIEWS);
+  const { reviews, setReviews, refreshStudioData } = useStudioData();
   const [selectedCategory, setSelectedCategory] = useState('All Reviews');
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [newReview, setNewReview] = useState({
     name: '',
@@ -114,25 +24,35 @@ export default function Testimonials() {
       ? reviews
       : reviews.filter((rev) => rev.category === selectedCategory);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!newReview.name.trim() || !newReview.city.trim() || newReview.text.trim().length < 15) {
       setErrorMsg('Please enter your name, city, and at least 15 characters for your review.');
       return;
     }
     setErrorMsg('');
-    setReviews((prev) => [
-      {
-        name: newReview.name.trim(),
-        city: newReview.city.trim(),
-        category: newReview.category,
-        outcome: newReview.outcome.trim() || 'Verified Member',
-        time: 'Just now',
-        rating: 5,
-        text: newReview.text.trim(),
-      },
-      ...prev,
-    ]);
+    setSubmitting(true);
+
+    const payload = {
+      name: newReview.name.trim(),
+      city: newReview.city.trim(),
+      category: newReview.category,
+      outcome: newReview.outcome.trim() || 'Verified Member',
+      time: 'Just now',
+      rating: 5,
+      text: newReview.text.trim(),
+    };
+
+    try {
+      await api.createReview(payload);
+      await refreshStudioData();
+    } catch {
+      // Fallback local state if backend is offline
+      setReviews((prev) => [{ id: `local-${Date.now()}`, ...payload }, ...prev]);
+    } finally {
+      setSubmitting(false);
+    }
+
     setFormSubmitted(true);
     setNewReview({
       name: '',
@@ -358,9 +278,10 @@ export default function Testimonials() {
 
                 <button
                   type="submit"
-                  className="px-7 py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
+                  disabled={submitting}
+                  className="px-7 py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] disabled:opacity-60 text-white font-bold text-sm transition-colors whitespace-nowrap"
                 >
-                  Post Member Review
+                  {submitting ? 'Posting...' : 'Post Member Review'}
                 </button>
               </form>
             )}

@@ -3,102 +3,7 @@ import { Link } from 'react-router-dom';
 import { FaWhatsapp, FaCheck, FaArrowRight } from 'react-icons/fa';
 import ImageWithFallback from '../../Components/ImageWithFallback';
 import { ONLINE_PROGRAMMING_PILLARS } from '../../data/programmingData';
-
-const PROGRAMS = [
-  {
-    id: 'weight-loss',
-    category: 'burn',
-    title: 'Weight Loss Program',
-    headline: 'Exercises Focused on Fat Loss',
-    desc: 'High-energy metabolic circuits and dietary guidance to burn stubborn fat, accelerate metabolism, and improve daily endurance.',
-    image: '/src/assets/images/program_hiit_strength_1796481094490.jpg',
-    features: [
-      'Tabata & Interval Conditioning',
-      'EPOC Afterburn Metabolism',
-      'Live Form & Heart Rate Guidance',
-      'Zero Equipment Needed',
-    ],
-    intensity: 'High',
-    duration: '45 Mins',
-  },
-  {
-    id: 'yoga-calm',
-    category: 'yoga',
-    title: 'Yoga & Calm',
-    headline: 'Deep Flexibility & Balance',
-    desc: 'Hatha and Vinyasa flows designed to relieve desk stiffness, decompress the spine, lower stress levels, and support restorative sleep.',
-    image: '/src/assets/images/program_yoga_calm_1796481094565.jpg',
-    features: [
-      'Spinal Decompression & Posture Alignment',
-      'Pranayama Breathwork',
-      'Deep Hip & Shoulder Openers',
-      'Mindfulness & Stress Relief',
-    ],
-    intensity: 'Moderate',
-    duration: '60 Mins',
-  },
-  {
-    id: 'zumba-dance',
-    category: 'cardio',
-    title: 'Zumba & Dance Fitness',
-    headline: 'Rhythm Cardio & Calorie Burn',
-    desc: 'Electrifying dance cardio set to Latin and Bolly-Bhangra beats. Sweat away up to 600 calories while enjoying every session from home.',
-    image: '/src/assets/images/program_zumba_cardio_1796481097347.jpg',
-    features: [
-      'Bolly-Bhangra Fit Beats',
-      'Full Body Coordination',
-      'High Mood & Energy Boost',
-      'Beginner-Friendly Footwork',
-    ],
-    intensity: 'High Energy',
-    duration: '50 Mins',
-  },
-  {
-    id: 'strength-tone',
-    category: 'strength',
-    title: 'Strength & Tone',
-    headline: 'Sculpt Lean Body Muscle',
-    desc: 'Functional resistance and bodyweight exercises to tone muscles, strengthen joints, boost bone density, and fix posture.',
-    features: [
-      'Core & Lower Body Conditioning',
-      'Upper Body Toning Drills',
-      'Injury Prevention Protocols',
-      'Calisthenics & Resistance Bands',
-    ],
-    intensity: 'Medium–High',
-    duration: '50 Mins',
-  },
-  {
-    id: 'pilates-core',
-    category: 'strength',
-    title: 'Pilates & Core Rebuild',
-    headline: 'Isometric Strength & Posture',
-    desc: 'Target the deep transverse abdominal muscles, pelvic floor, and back support system with precision control drills.',
-    features: [
-      'Diastasis Recti Safe Alternatives',
-      'Lower Back Pain Relief',
-      'Controlled Breath & Centering',
-      'Pelvic Floor Restoration',
-    ],
-    intensity: 'Moderate',
-    duration: '45 Mins',
-  },
-  {
-    id: 'aerobics-functional',
-    category: 'cardio',
-    title: 'Aerobics & Functional',
-    headline: 'Cardiovascular Stamina',
-    desc: 'Non-stop rhythm movement combined with bodyweight agility to elevate cardiovascular endurance and daily vitality.',
-    features: [
-      'Cardiovascular Endurance',
-      'Joint-Friendly Low Impact Modes',
-      'Dynamic Warm-ups & Cooldowns',
-      'Daily Functional Mobility',
-    ],
-    intensity: 'Medium',
-    duration: '45 Mins',
-  },
-];
+import { useStudioData } from '../../context/useStudioData';
 
 const FILTERS = [
   { id: 'all', label: 'All Programs' },
@@ -109,10 +14,11 @@ const FILTERS = [
 ];
 
 export default function Trainings() {
+  const { programs } = useStudioData();
   const [filter, setFilter] = useState('all');
 
   const visiblePrograms =
-    filter === 'all' ? PROGRAMS : PROGRAMS.filter((prog) => prog.category === filter);
+    filter === 'all' ? programs : programs.filter((prog) => prog.category === filter);
 
   return (
     <div className="bg-[#070707] text-white min-h-screen">
@@ -186,7 +92,7 @@ export default function Trainings() {
               ))}
             </div>
             <p className="font-mono text-xs text-neutral-500 tabular-nums">
-              {visiblePrograms.length} / {PROGRAMS.length} TRACKS
+              {visiblePrograms.length} / {programs.length} TRACKS
             </p>
           </div>
 

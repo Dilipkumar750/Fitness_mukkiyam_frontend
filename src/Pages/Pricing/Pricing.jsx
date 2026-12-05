@@ -2,137 +2,23 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaCheck, FaHeart } from 'react-icons/fa';
 import FAQSection from '../../Components/FAQSection';
-
-const WORKOUT_PLANS = [
-  {
-    name: 'STARTER',
-    duration: '1 Month',
-    price: '₹1,699',
-    originalPrice: '₹1,999',
-    monthlyBreakdown: '₹1,699 / month',
-    features: [
-      '30 Live Classes',
-      'Certified Form Correction',
-      'All Batches (Morning & Evening)',
-      'No Pause Facility',
-      'No Content Library',
-    ],
-  },
-  {
-    name: 'STANDARD',
-    duration: '3+1 Months (+1 Month FREE)',
-    price: '₹2,900',
-    originalPrice: '₹3,999',
-    monthlyBreakdown: 'Only ₹725 / month',
-    note: 'Festive Offer',
-    features: [
-      '120 Sessions + 1 Month FREE',
-      '10 Days Pause Facility',
-      'Complete Content Library',
-      'Workout Form Guidance',
-      'UPI · Cards · Wallets',
-    ],
-  },
-  {
-    name: 'PRO',
-    duration: '6+2 Months (+2 Months FREE)',
-    price: '₹4,600',
-    originalPrice: '₹5,999',
-    monthlyBreakdown: 'Only ₹575 / month',
-    note: 'Most Popular',
-    inverted: true,
-    features: [
-      'Unlimited Live Classes',
-      '20 Days Pause Facility',
-      'Complete Content Library',
-      'Workout & Recovery Guidance',
-      '2 Months Extra FREE',
-    ],
-  },
-  {
-    name: 'ELITE',
-    duration: '1 Year + 3 Months (+3 Months FREE)',
-    price: '₹5,900',
-    originalPrice: '₹8,999',
-    monthlyBreakdown: 'Only ₹394 / month',
-    note: 'Best Value',
-    features: [
-      'Unlimited Classes For 15 Months',
-      '30 Days Pause Facility',
-      'Full Content Library Access',
-      'Priority Coach Check-ins',
-      '3 Months Extra FREE',
-    ],
-  },
-];
-
-const TRANSFORMATION_PLANS = [
-  {
-    name: '1 MONTH TRANSFORMATION',
-    duration: '1 Month',
-    price: '₹3,500',
-    originalPrice: '₹4,000',
-    monthlyBreakdown: '₹3,500 / month',
-    features: [
-      'Unlimited Live Classes',
-      'Personal Dietician Assigned',
-      'Customized Home-Food Diet',
-      'Weekly Weight & Inch Monitoring',
-      'Priority Coach WhatsApp Support',
-      'No Pause Option',
-    ],
-  },
-  {
-    name: '90-DAY TRANSFORMATION',
-    duration: '90 Days',
-    price: '₹6,000',
-    originalPrice: '₹12,000',
-    monthlyBreakdown: 'Only ₹2,000 / month',
-    note: '50% OFF · Most Results',
-    inverted: true,
-    features: [
-      'Unlimited Live Classes (All 7 Days)',
-      'Customized Diet + Daily Tracking',
-      'Weekly Video Counselling',
-      '15 Days Pause Facility',
-      'Content Library Access',
-      'Priority VIP Support',
-    ],
-  },
-  {
-    name: '3 MONTHS PREMIUM',
-    duration: '3 Months',
-    price: '₹4,999',
-    originalPrice: '₹6,499',
-    monthlyBreakdown: 'Only ₹1,667 / month',
-    note: 'Popular Diet Pack',
-    features: [
-      'Unlimited Live Classes',
-      'Monthly Diet Consultation',
-      '10 Days Pause Facility',
-      'Content Library Included',
-      'Full Habit Tracking',
-    ],
-  },
-];
-
-const FAMILY_PLAN = {
-  name: 'FAMILY FITNESS PLAN',
-  duration: '3 Months Membership',
-  price: '₹5,000',
-  originalPrice: '₹6,000',
-  monthlyBreakdown: 'Only ₹1,667 / month (For Entire Family)',
-  features: [
-    'Valid for up to 3 Family Members',
-    'Unlimited Live Classes for all 3 profiles',
-    'Complete Content Library Access',
-    'Buy Now, Start Later Guarantee',
-    'All batches: Yoga, HIIT, Zumba & Strength',
-  ],
-};
+import { useStudioData } from '../../context/useStudioData';
 
 export default function Pricing() {
+  const { pricing } = useStudioData();
   const [activeTab, setActiveTab] = useState('workout');
+
+  const WORKOUT_PLANS = pricing.filter((p) => p.category === 'workout');
+  const TRANSFORMATION_PLANS = pricing.filter((p) => p.category === 'transformation');
+  const familyPlans = pricing.filter((p) => p.category === 'family');
+  const FAMILY_PLAN = familyPlans[0] || {
+    name: 'FAMILY FITNESS PLAN',
+    duration: '3 Months Membership',
+    price: '₹5,000',
+    originalPrice: '₹6,000',
+    monthlyBreakdown: 'Only ₹1,667 / month (For Entire Family)',
+    features: [],
+  };
 
   const getWhatsAppEnrollUrl = (planName, price) => {
     const msg = `Hi Fitness Mukkiyam! I want to enroll in the ${planName} plan (${price}). Please guide me with payment and batch onboarding.`;

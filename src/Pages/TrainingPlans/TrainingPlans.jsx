@@ -4,19 +4,20 @@ import { FaWhatsapp, FaArrowRight, FaCheck, FaHeart } from 'react-icons/fa';
 import ImageWithFallback from '../../Components/ImageWithFallback';
 import FAQSection from '../../Components/FAQSection';
 import {
-  TRAINING_PLANS,
   WEEKLY_PROGRAMMING_SPLIT,
   ONLINE_PROGRAMMING_PILLARS,
 } from '../../data/programmingData';
+import { useStudioData } from '../../context/useStudioData';
 
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
 export default function TrainingPlans() {
-  const [selectedPlanId, setSelectedPlanId] = useState(TRAINING_PLANS[0].id);
+  const { trainingPlans } = useStudioData();
+  const [selectedPlanId, setSelectedPlanId] = useState('');
   const [level, setLevel] = useState('Beginner');
 
   const activePlan =
-    TRAINING_PLANS.find((plan) => plan.id === selectedPlanId) || TRAINING_PLANS[0];
+    trainingPlans.find((plan) => plan.id === selectedPlanId) || trainingPlans[0];
 
   const planEnrollUrl = `https://wa.me/918637488702?text=${encodeURIComponent(
     `Hi Fitness Mukkiyam! I want to follow the ${activePlan.title} (${level} track) and book a ₹1 trial session.`
@@ -107,9 +108,9 @@ export default function TrainingPlans() {
             </div>
           </div>
 
-          {/* 4-Plan Selector Strip */}
+          {/* Plan Selector Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-black/15 divide-y sm:divide-y-0 sm:divide-x divide-black/15 bg-white">
-            {TRAINING_PLANS.map((plan) => {
+            {trainingPlans.map((plan) => {
               const isSelected = plan.id === activePlan.id;
               return (
                 <button

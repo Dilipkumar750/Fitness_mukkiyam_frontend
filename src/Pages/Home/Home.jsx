@@ -7,11 +7,11 @@ import FAQSection from '../../Components/FAQSection';
 import ImageWithFallback from '../../Components/ImageWithFallback';
 import DonateWidget from '../../Components/DonateWidget';
 import {
-  TRAINING_PLANS,
   ONLINE_PROGRAMMING_PILLARS,
   WEEKLY_PROGRAMMING_SPLIT,
 } from '../../data/programmingData';
-import { BLOG_POSTS } from '../../data/blogData';
+import { useStudioData } from '../../context/useStudioData';
+import { api } from '../../services/api';
 import {
   FaWhatsapp,
   FaStar,
@@ -87,57 +87,6 @@ const PLANS = [
   },
 ];
 
-const REVIEWS = [
-  {
-    name: 'Mandeep Kaur',
-    city: 'Chandigarh',
-    category: 'Strength',
-    outcome: 'Consistent 6 days/week',
-    time: '6 days ago',
-    text: 'I truly enjoy doing my sessions with Fitness Mukkiyam. The coaches are well versed with their art.',
-  },
-  {
-    name: 'Shwetha Farsinavis',
-    city: 'Bengaluru',
-    category: 'Fat Loss',
-    outcome: 'Sustainable home-food fat loss',
-    time: '1 month ago',
-    text: 'Losing weight and staying fit is almost everyone’s dream and mine too. How to lose weight with home made food and daily exercise is what Fitness Mukkiyam teaches us.',
-  },
-  {
-    name: 'Haritha Mandavilli',
-    city: 'Hyderabad',
-    category: 'Strength',
-    outcome: 'Measurable strength gain',
-    time: '1 month ago',
-    text: 'Fitness Mukkiyam offers a wide range of workout options that cater to different fitness levels and interests. The variety keeps my routine fresh and engaging.',
-  },
-  {
-    name: 'Tanya Maheshwari',
-    city: 'Delhi',
-    category: 'Fat Loss',
-    outcome: 'High-energy morning habit',
-    time: '4 days ago',
-    text: "Pankaj Sir's classes and Puja Ma'am are very effective and keep every batch energetic.",
-  },
-  {
-    name: 'Harsha Swami',
-    city: 'Mumbai',
-    category: 'Strength',
-    outcome: 'Long-term repeat member',
-    time: '1 month ago',
-    text: "I'm an old member of the Fitness Mukkiyam team. Loving the energy and vibe, and feeling the burn in a good way every single morning.",
-  },
-  {
-    name: 'Ritika Sharma',
-    city: 'Jaipur',
-    category: 'Yoga',
-    outcome: 'Improved spine flexibility',
-    time: '1 month ago',
-    text: 'Fitness Mukkiyam offers a wonderful yoga experience. The classes are well-structured, calm, and suitable for all levels.',
-  },
-];
-
 const REVIEW_FILTERS = ['All', 'Fat Loss', 'Yoga', 'Strength'];
 
 const ABOUT_METRICS = [
@@ -148,6 +97,12 @@ const ABOUT_METRICS = [
 ];
 
 export default function Home() {
+  const {
+    trainingPlans,
+    pricing,
+    reviews: liveReviews,
+    blogs: liveBlogs,
+  } = useStudioData();
   const [schedulePeriod, setSchedulePeriod] = useState('morning');
   const [activePlanIndex, setActivePlanIndex] = useState(0);
   const [reviewFilter, setReviewFilter] = useState('All');
@@ -163,12 +118,26 @@ export default function Home() {
   });
 
   const activeBatches = schedulePeriod === 'morning' ? MORNING_BATCHES : EVENING_BATCHES;
-  const activeTrainingPlan = TRAINING_PLANS[activePlanIndex];
-  const visibleReviews =
-    reviewFilter === 'All' ? REVIEWS : REVIEWS.filter((r) => r.category === reviewFilter);
-  const featuredBlogs = BLOG_POSTS.slice(0, 3);
+  const activeTrainingPlan = trainingPlans[activePlanIndex] || trainingPlans[0];
+  const workoutPlans = pricing.filter((p) => p.category === 'workout');
+  const displayPlans = workoutPlans.length > 0 ? workoutPlans : PLANS;
 
-  const handleContactSubmit = (e) => {
+  const normalizedReviews = liveReviews.map((r) => ({
+    ...r,
+    shortCat: r.category?.includes('Fat Loss')
+      ? 'Fat Loss'
+      : r.category?.includes('Yoga')
+      ? 'Yoga'
+      : 'Strength',
+  }));
+  const visibleReviews = (
+    reviewFilter === 'All'
+      ? normalizedReviews
+      : normalizedReviews.filter((r) => r.shortCat === reviewFilter)
+  ).slice(0, 6);
+  const featuredBlogs = liveBlogs.slice(0, 3);
+
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
     const digits = contactForm.phone.replace(/\D/g, '');
     if (digits.length < 10) {
@@ -180,6 +149,11 @@ export default function Home() {
       return;
     }
     setContactError('');
+    try {
+      await api.createInquiry(contactForm);
+    } catch {
+      // Allow UI confirmation even if backend is offline
+    }
     setContactSubmitted(true);
   };
 
@@ -336,7 +310,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 border border-black/15 bg-[#F5F4F0]">
             <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-black/15 divide-y divide-black/15">
-              {TRAINING_PLANS.map((plan, idx) => {
+              {trainingPlans.map((plan, idx) => {
                 const isSelected = idx === activePlanIndex;
                 return (
                   <button
@@ -665,23 +639,26 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/20 divide-y md:divide-y-0 md:divide-x divide-white/20">
-            {PLANS.map((plan) => (
+            {displayPlans.map((plan) => {
+              const isFeatured = Boolean(plan.featured || plan.inverted);
+              const breakdown = plan.breakdown || plan.monthlyBreakdown;
+              return (
               <div
                 key={plan.name}
                 className={`p-7 flex flex-col justify-between space-y-8 ${
-                  plan.featured ? 'bg-white text-[#070707]' : 'bg-[#0E0E0E] text-white'
+                  isFeatured ? 'bg-white text-[#070707]' : 'bg-[#0E0E0E] text-white'
                 }`}
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between font-mono text-xs">
                     <span className="font-bold text-[#FF5500]">{plan.name}</span>
                     {plan.note && (
-                      <span className={plan.featured ? 'text-[#070707] font-bold' : 'text-neutral-300'}>
+                      <span className={isFeatured ? 'text-[#070707] font-bold' : 'text-neutral-300'}>
                         {plan.note}
                       </span>
                     )}
                   </div>
-                  <p className={`text-sm font-semibold ${plan.featured ? 'text-neutral-700' : 'text-neutral-300'}`}>
+                  <p className={`text-sm font-semibold ${isFeatured ? 'text-neutral-700' : 'text-neutral-300'}`}>
                     {plan.duration}
                   </p>
 
@@ -691,26 +668,26 @@ export default function Home() {
                         {plan.price}
                       </span>
                       <span className="text-xs text-neutral-500 line-through tabular-nums">
-                        {plan.original}
+                        {plan.original || plan.originalPrice}
                       </span>
                     </div>
                     <p
                       className={`font-mono text-xs mt-1 tabular-nums ${
-                        plan.featured ? 'text-[#FF5500] font-semibold' : 'text-neutral-400'
+                        isFeatured ? 'text-[#FF5500] font-semibold' : 'text-neutral-400'
                       }`}
                     >
-                      {plan.breakdown}
+                      {breakdown}
                     </p>
                   </div>
 
                   <ul
                     className={`space-y-2.5 pt-4 border-t text-xs ${
-                      plan.featured
+                      isFeatured
                         ? 'border-black/15 text-neutral-800'
                         : 'border-white/15 text-neutral-300'
                     }`}
                   >
-                    {plan.features.map((feat) => (
+                    {(plan.features || []).map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
                         <FaCheck className="text-[#FF5500] mt-0.5 shrink-0" />
                         <span>{feat}</span>
@@ -722,7 +699,7 @@ export default function Home() {
                 <Link
                   to="/pricing"
                   className={`w-full py-3 px-4 text-center text-xs font-bold transition-colors whitespace-nowrap ${
-                    plan.featured
+                    isFeatured
                       ? 'bg-[#FF5500] hover:bg-[#070707] text-white'
                       : 'bg-white/10 hover:bg-[#FF5500] text-white'
                   }`}
@@ -730,7 +707,8 @@ export default function Home() {
                   Enroll Now
                 </Link>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

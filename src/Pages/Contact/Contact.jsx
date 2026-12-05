@@ -7,6 +7,7 @@ import {
   FaCheckCircle,
   FaPaperPlane,
 } from 'react-icons/fa';
+import { api } from '../../services/api';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -23,7 +24,7 @@ export default function Contact() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const digits = formData.phone.replace(/\D/g, '');
     if (digits.length < 10) {
@@ -35,6 +36,11 @@ export default function Contact() {
       return;
     }
     setErrorMsg('');
+    try {
+      await api.createInquiry(formData);
+    } catch {
+      // Allow UI confirmation even if backend is offline
+    }
     setSubmitted(true);
   };
 
