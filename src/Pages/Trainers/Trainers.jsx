@@ -1,108 +1,107 @@
 import { Link } from 'react-router-dom';
-import { FaInstagram, FaLinkedinIn, FaCertificate } from 'react-icons/fa';
+import { FaCertificate, FaArrowRight } from 'react-icons/fa';
+
+const TRAINERS = [
+  {
+    name: 'Karthik Raja',
+    role: 'Head Strength & Conditioning Coach',
+    experience: '9+ Years Experience',
+    certifications: 'CSCS, ACE Certified Master Trainer',
+    bio: 'Former competitive powerlifter focused on injury-free strength progression and form biomechanics.',
+  },
+  {
+    name: 'Ananya Sharma',
+    role: 'Functional & HIIT Specialist',
+    experience: '6+ Years Experience',
+    certifications: 'CrossFit L2, ACSM Certified',
+    bio: 'Passionate about high-intensity metabolic workouts that build cardiovascular longevity and stamina.',
+  },
+  {
+    name: 'Vignesh Kumar',
+    role: 'Senior Bodybuilding & Transformation Coach',
+    experience: '8+ Years Experience',
+    certifications: 'ISSA Master Trainer, Sports Nutritionist',
+    bio: 'Helped over 400 individuals achieve sustainable physical transformations through science-backed nutrition and progressive overload.',
+  },
+  {
+    name: 'Pooja Sundaram',
+    role: 'Yoga & Mindful Movement Instructor',
+    experience: '5+ Years Experience',
+    certifications: 'RYT 500 Yoga Alliance Certified',
+    bio: 'Blending traditional breathwork with athletic mobility to accelerate recovery and relieve chronic back and joint stiffness.',
+  },
+];
 
 export default function Trainers() {
-  const trainers = [
-    {
-      name: 'Karthik Raja',
-      role: 'Head Strength & Conditioning Coach',
-      experience: '9+ Years Experience',
-      certifications: 'CSCS, ACE Certified Master Trainer',
-      specialty: 'Powerlifting, Hypertrophy & Athletic Rebuilding',
-      bio: 'Former competitive powerlifter focused on injury-free strength progression and form biomechanics.',
-    },
-    {
-      name: 'Ananya Sharma',
-      role: 'Functional & HIIT Specialist',
-      experience: '6+ Years Experience',
-      certifications: 'CrossFit L2, ACSM Certified',
-      specialty: 'Fat Loss, Endurance & Mobility',
-      bio: 'Passionate about high-intensity metabolic workouts that build cardiovascular longevity and stamina.',
-    },
-    {
-      name: 'Vignesh Kumar',
-      role: 'Senior Bodybuilding & Transformation Coach',
-      experience: '8+ Years Experience',
-      certifications: 'ISSA Master Trainer, Sports Nutritionist',
-      specialty: 'Body Recomposition & Macro Diet Plans',
-      bio: 'Helped over 400 individuals achieve dramatic physical transformations through science-backed macros and progressive overload.',
-    },
-    {
-      name: 'Pooja Sundaram',
-      role: 'Yoga & Mindful Movement Instructor',
-      experience: '5+ Years Experience',
-      certifications: 'RYT 500 Yoga Alliance Certified',
-      specialty: 'Ashtanga, Flexibility & Breathwork',
-      bio: 'Blending traditional breathwork with athletic mobility to accelerate recovery and eliminate chronic back and joint stiffness.',
-    },
-  ];
-
   return (
-    <div className="bg-gray-950 text-white min-h-screen py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-red-500">
-            Meet the Masters
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-black mt-2">
-            CERTIFIED <span className="text-red-500">FITNESS COACHES</span>
+    <div className="bg-[#070707] text-white min-h-screen">
+      <section className="py-16 lg:py-20 border-b border-white/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <p className="font-mono text-xs font-semibold text-[#FF5500]">MEET THE COACHES</p>
+          <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9]">
+            Certified Fitness Educators
           </h1>
-          <p className="text-gray-400 mt-4 text-base sm:text-lg">
-            Our trainers aren&apos;t just motivators — they are qualified fitness educators committed
-            to keeping you safe, accountable, and steadily progressing.
+          <p className="text-base sm:text-lg text-neutral-300 max-w-2xl">
+            Our trainers aren&apos;t just motivators — they are qualified fitness coaches committed
+            to keeping you safe, accountable, and steadily progressing on live 2-way video.
           </p>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {trainers.map((trainer, idx) => (
-            <div
-              key={idx}
-              className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-red-500/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-            >
-              <div className="p-6">
-                <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-red-600 to-orange-500 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-red-600/20 mb-4">
-                  {trainer.name
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')}
-                </div>
-
-                <div className="text-center mb-4">
-                  <h3 className="text-xl font-bold text-white">{trainer.name}</h3>
-                  <p className="text-xs text-red-400 font-semibold mt-0.5">{trainer.role}</p>
-                  <p className="text-xs text-gray-400 mt-1">{trainer.experience}</p>
-                </div>
-
-                <div className="border-t border-gray-800 pt-4 space-y-2 text-xs text-gray-400">
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <FaCertificate className="text-red-500 flex-shrink-0" />
-                    <span className="font-medium">{trainer.certifications}</span>
+      <section className="py-16 lg:py-20 bg-white text-[#070707]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-black/15 divide-y md:divide-y-0 md:divide-x divide-black/15 bg-[#F5F4F0]">
+            {TRAINERS.map((trainer, index) => (
+              <article
+                key={trainer.name}
+                className="p-7 flex flex-col justify-between space-y-6 bg-white"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-12 h-12 bg-[#070707] text-[#FF5500] font-display text-2xl font-extrabold flex items-center justify-center">
+                      {trainer.name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')}
+                    </div>
+                    <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                      0{index + 1}
+                    </span>
                   </div>
-                  <p className="leading-relaxed pt-1">{trainer.bio}</p>
-                </div>
-              </div>
 
-              <div className="p-4 bg-gray-950/60 border-t border-gray-800 flex items-center justify-between">
-                <div className="flex space-x-2 text-gray-400">
-                  <span className="p-2 hover:text-red-500 cursor-pointer transition-colors">
-                    <FaInstagram />
-                  </span>
-                  <span className="p-2 hover:text-red-500 cursor-pointer transition-colors">
-                    <FaLinkedinIn />
-                  </span>
+                  <div>
+                    <h2 className="font-display text-3xl font-bold text-[#070707]">
+                      {trainer.name}
+                    </h2>
+                    <p className="text-xs font-semibold text-[#FF5500] mt-0.5">{trainer.role}</p>
+                    <p className="font-mono text-xs text-neutral-500 mt-1 tabular-nums">
+                      {trainer.experience}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-black/10 space-y-2.5 text-xs text-neutral-700">
+                    <div className="flex items-start gap-2 font-semibold text-[#070707]">
+                      <FaCertificate className="text-[#FF5500] mt-0.5 shrink-0" />
+                      <span>{trainer.certifications}</span>
+                    </div>
+                    <p className="text-neutral-600 leading-relaxed">{trainer.bio}</p>
+                  </div>
                 </div>
-                <Link
-                  to="/contact"
-                  className="text-xs font-bold text-red-400 hover:text-red-300 underline"
-                >
-                  Book 1-on-1
-                </Link>
-              </div>
-            </div>
-          ))}
+
+                <div className="pt-4 border-t border-black/10">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5500] transition-colors"
+                  >
+                    <span>Book a Trial Session</span>
+                    <FaArrowRight className="text-[10px]" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
-

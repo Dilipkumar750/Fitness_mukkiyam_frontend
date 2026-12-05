@@ -1,288 +1,199 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { FaWhatsapp, FaStar, FaVideo, FaFire, FaCalendarAlt, FaBolt, FaDumbbell } from 'react-icons/fa';
-import FitnessLiveStreamVisualizer from '../../Components/FitnessLiveStreamVisualizer';
+import { FaWhatsapp, FaArrowRight } from 'react-icons/fa';
+import ImageWithFallback from '../../Components/ImageWithFallback';
 
-/* animated counter hook */
-function useCountUp(target, duration = 2200, start = false) {
-  const [value, setValue] = useState(0);
+function useCountUp(target, duration = 1600, start = false) {
+  const [value, setValue] = useState(target);
   useEffect(() => {
-    if (!start) return;
+    if (!start || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     let startTime = null;
+    let rafId = null;
     const step = (ts) => {
       if (!startTime) startTime = ts;
       const progress = Math.min((ts - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(Math.floor(eased * target));
-      if (progress < 1) requestAnimationFrame(step);
-      else setValue(target);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setValue(target);
+      }
     };
-    requestAnimationFrame(step);
+    rafId = requestAnimationFrame(step);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [target, duration, start]);
   return value;
 }
 
-export default function Hero() {
-  const heroRef      = useRef(null);
-  const badgeRef     = useRef(null);
-  const word1Ref     = useRef(null);
-  const word2Ref     = useRef(null);
-  const word3Ref     = useRef(null);
-  const subtextRef   = useRef(null);
-  const ctaRef       = useRef(null);
-  const liveRef      = useRef(null);
-  const statsRef     = useRef(null);
-  const orb1Ref      = useRef(null);
-  const orb2Ref      = useRef(null);
-  const orb3Ref      = useRef(null);
-  const lineRef      = useRef(null);
+const QUICK_SLOTS = ['6:00 AM', '7:00 AM', '6:00 PM', '7:00 PM'];
 
-  const [statsVisible, setStatsVisible] = useState(false);
-  const membersCount  = useCountUp(30000, 2500, statsVisible);
-  const reviewCount   = useCountUp(500,   2000, statsVisible);
-  const coachCount    = useCountUp(25,    1800, statsVisible);
-  const kcalCount     = useCountUp(520,   2200, statsVisible);
+export default function Hero() {
+  const heroRef = useRef(null);
+  const [selectedSlot, setSelectedSlot] = useState('7:00 AM');
+  const [animateStats, setAnimateStats] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  const membersCount = useCountUp(30000, 1600, animateStats);
+  const reviewCount = useCountUp(500, 1400, animateStats);
+  const coachCount = useCountUp(25, 1200, animateStats);
+  const kcalCount = useCountUp(520, 1500, animateStats);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
-      /* ── Orb floating loops ── */
-      gsap.to(orb1Ref.current, { y: -28, x: 14, scale: 1.15, duration: 6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-      gsap.to(orb2Ref.current, { y: 20,  x: -10, scale: 0.9, duration: 8, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.5 });
-      gsap.to(orb3Ref.current, { y: -15, x: 20, scale: 1.2, duration: 5, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 3 });
-
-      /* ── Orange scan line across hero ── */
-      if (lineRef.current) {
-        gsap.fromTo(lineRef.current,
-          { top: '-2%', opacity: 0.8 },
-          { top: '102%', opacity: 0, duration: 3.5, repeat: -1, ease: 'none', delay: 1 }
-        );
-      }
-
-      /* ── Main entrance timeline ── */
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-
-      tl.from(badgeRef.current, { y: -30, opacity: 0, duration: 0.6 })
-        // Headline words fly in one by one
-        .from(word1Ref.current, { y: 60, opacity: 0, skewY: 4, duration: 0.7 }, '-=0.2')
-        .from(word2Ref.current, { y: 80, opacity: 0, skewY: 6, duration: 0.75, ease: 'back.out(1.4)' }, '-=0.45')
-        .from(word3Ref.current, { y: 60, opacity: 0, skewY: 4, duration: 0.7 }, '-=0.5')
-        // Subtext
-        .from(subtextRef.current, { y: 25, opacity: 0, duration: 0.65 }, '-=0.3')
-        // CTA buttons with scale bounce
-        .from(ctaRef.current?.children ? Array.from(ctaRef.current.children) : [], {
-          y: 20, opacity: 0, scale: 0.88, duration: 0.6, stagger: 0.12, ease: 'back.out(1.6)',
-        }, '-=0.4')
-        // Live strip
-        .from(liveRef.current, { y: 20, opacity: 0, duration: 0.6 }, '-=0.3')
-        // Stats
-        .from(statsRef.current?.children ? Array.from(statsRef.current.children) : [], {
-          y: 30, opacity: 0, scale: 0.9, duration: 0.55, stagger: 0.12, ease: 'back.out(1.4)',
-          onComplete: () => setStatsVisible(true),
-        }, '-=0.2');
-
-      /* ── CTA pulse loop ── */
-      if (ctaRef.current?.children?.[0]) {
-        gsap.to(ctaRef.current.children[0], {
-          boxShadow: '0 0 40px rgba(255,102,0,0.9), 0 0 70px rgba(255,59,0,0.4)',
-          duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 2,
-        });
-      }
+      gsap.from('.hero-stagger', {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        onComplete: () => setAnimateStats(true),
+      });
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
 
+  const stats = [
+    { value: `${membersCount.toLocaleString()}+`, label: 'Active Members Worldwide' },
+    { value: '4.9 / 5', label: `${reviewCount}+ Verified Google Reviews` },
+    { value: `${coachCount}+`, label: 'Certified Live Coaches' },
+    { value: `${kcalCount} kcal`, label: 'Avg Burn per Session' },
+  ];
+
+  const trialUrl = `https://wa.me/918637488702?text=${encodeURIComponent(
+    `Hi Fitness Mukkiyam! I want to book my ₹1 trial class for the ${selectedSlot} live batch.`
+  )}`;
+
   return (
-    <section
-      ref={heroRef}
-      className="relative overflow-hidden bg-[#000000] text-white py-14 lg:py-20 border-b border-[#2a2a2a] scan-line section-texture"
-    >
-      {/* ── Animated background gradient orbs ── */}
-      <div
-        ref={orb1Ref}
-        className="absolute top-[-60px] right-[-40px] w-[480px] h-[480px] rounded-full blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(255,102,0,0.22) 0%, rgba(255,59,0,0.08) 60%, transparent 100%)' }}
-      />
-      <div
-        ref={orb2Ref}
-        className="absolute bottom-[-40px] left-[-60px] w-[400px] h-[400px] rounded-full blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(255,102,0,0.15) 0%, rgba(255,133,51,0.06) 60%, transparent 100%)' }}
-      />
-      <div
-        ref={orb3Ref}
-        className="absolute top-[40%] left-[40%] w-[260px] h-[260px] rounded-full blur-2xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(255,102,0,0.10) 0%, transparent 70%)' }}
-      />
-
-      {/* ── GSAP scan line element ── */}
-      <div
-        ref={lineRef}
-        className="absolute left-0 w-full h-[2px] pointer-events-none z-10"
-        style={{ background: 'linear-gradient(90deg, transparent, rgba(255,102,0,0.9), rgba(255,133,51,0.6), transparent)' }}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* ── Top badges ── */}
-        <div ref={badgeRef} className="flex flex-wrap items-center gap-3 mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#ff6600]/60 bg-[#0d0d0d] text-white text-xs font-bold uppercase tracking-widest shadow-lg shadow-[#ff6600]/10">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff6600] animate-pulse orange-pulse" />
-            DAILY MOVEMENT • REAL PROGRESS
-          </div>
-          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1a0500]/80 text-orange-300 border border-[#ff6600]/30 text-xs font-bold tracking-wider">
-            <FaVideo className="text-[#ff6600] text-sm" />
-            Live 2-Way Interactive Sessions
-          </div>
-          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0a0a0a] border border-[#333] text-gray-400 text-xs font-semibold">
-            <FaBolt className="text-yellow-400 text-xs" />
-            7 Days A Week
-          </div>
-        </div>
-
-        {/* ── Main Grid ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-          {/* ── Left: Headline + CTA ── */}
-          <div className="lg:col-span-7 space-y-7 text-left">
-
-            {/* KINETIC HEADLINE */}
-            <div className="space-y-1">
-              <div
-                ref={word1Ref}
-                className="font-display-gym text-[72px] sm:text-[96px] lg:text-[108px] leading-[0.9] text-white uppercase"
-              >
-                Move to
+    <section ref={heroRef} className="bg-[#070707] text-white border-b border-white/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-14">
+        {/* Asymmetric Poster Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch pb-12 lg:pb-16">
+          {/* Left: High-Impact Condensed Poster Lockup */}
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
+            <div className="space-y-6">
+              <div className="hero-stagger flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-400">
+                <span className="text-[#FF5500] font-semibold">Live Online Studio</span>
+                <span aria-hidden="true">/</span>
+                <span>2-Way Video Coaching</span>
+                <span aria-hidden="true">/</span>
+                <span>Mon–Sun All 7 Days</span>
               </div>
-              <div
-                ref={word2Ref}
-                className="font-display-gym text-[72px] sm:text-[100px] lg:text-[120px] leading-[0.88] uppercase shimmer-text"
-              >
-                TRANSFORM
-              </div>
-              <div
-                ref={word3Ref}
-                className="font-display-gym text-[60px] sm:text-[80px] lg:text-[96px] leading-[0.92] text-gray-300 uppercase"
-              >
-                Your Health
-              </div>
-            </div>
 
-            <p
-              ref={subtextRef}
-              className="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed font-body"
-            >
-              Welcome to{' '}
-              <strong className="text-white font-gym-heading text-lg uppercase tracking-wide">Fitness Mukkiyam</strong>.
-              Daily live interactive workouts designed for real Indian routines.
-              Zero gym commute — certified coaches correcting your form through live 2-way video.
-            </p>
-
-            {/* CTAs */}
-            <div ref={ctaRef} className="flex flex-wrap items-center gap-4 pt-1">
-              <a
-                href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-orange-animate inline-flex items-center gap-3 px-8 py-4 text-white font-gym-heading text-base uppercase tracking-wider rounded-full shadow-2xl"
+              <h1
+                className="hero-stagger font-display font-extrabold text-white leading-[0.88] tracking-tight text-balance"
+                style={{ fontSize: 'clamp(3.25rem, 6vw, 5.5rem)' }}
               >
-                <FaWhatsapp className="text-xl" />
-                <span>Book ₹1 Trial Class</span>
-              </a>
+                Move daily. <br className="hidden sm:inline" />
+                <span className="text-[#FF5500]">Transform</span> your health from home.
+              </h1>
 
-              <Link
-                to="/programs"
-                className="px-8 py-4 bg-[#111111] hover:bg-[#1f1f1f] text-white font-gym-heading text-base uppercase tracking-wider rounded-full border border-[#444] transition-all duration-300 hover:border-[#ff6600]/60 hover:shadow-lg hover:shadow-[#ff6600]/10 card-lift"
-              >
-                Explore Programs
-              </Link>
-            </div>
+              <p className="hero-stagger text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl">
+                Interactive live classes in Yoga, HIIT, Zumba, and Strength Training designed for
+                real Indian routines. Certified coaches watch your posture and correct every rep on
+                live 2-way video.
+              </p>
 
-            {/* Live Schedule Strip */}
-            <div
-              ref={liveRef}
-              className="p-5 rounded-2xl border border-[#2a2a2a] bg-gradient-to-r from-[#111] via-[#0d0d0d] to-[#111] grid grid-cols-1 sm:grid-cols-2 gap-5 shadow-xl"
-            >
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#ff6600]/15 border border-[#ff6600]/30 flex items-center justify-center flex-shrink-0">
-                  <FaCalendarAlt className="text-[#ff6600] text-sm" />
+              {/* Interactive Quick Slot Selector */}
+              <div className="hero-stagger space-y-2.5 pt-1">
+                <p className="text-xs font-mono text-neutral-400">
+                  Pick a live batch for your ₹1 trial:
+                </p>
+                <div className="inline-flex flex-wrap border border-white/20 bg-[#111111]">
+                  {QUICK_SLOTS.map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => setSelectedSlot(slot)}
+                      className={`px-4 py-2.5 font-mono text-xs font-semibold tabular-nums transition-colors whitespace-nowrap ${
+                        selectedSlot === slot
+                          ? 'bg-[#FF5500] text-white'
+                          : 'text-neutral-300 hover:bg-white/5 hover:text-white'
+                      }`}
+                    >
+                      {slot}
+                    </button>
+                  ))}
                 </div>
+              </div>
+
+              <div className="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href={trialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2.5 transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  <FaWhatsapp className="text-lg" />
+                  <span>Book {selectedSlot} Trial — ₹1</span>
+                </a>
+
+                <Link
+                  to="/programs"
+                  className="px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm inline-flex items-center gap-2 transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  <span>Explore Programs</span>
+                  <FaArrowRight className="text-xs text-[#FF5500]" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Sharp Studio Frame Plate */}
+          <div className="lg:col-span-5 hero-stagger flex flex-col">
+            <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] border border-white/20 bg-[#111111] overflow-hidden">
+              <ImageWithFallback
+                src="/src/assets/images/hero_live_workout_1796481094833.jpg"
+                alt="Fitness Mukkiyam coach leading a live two-way interactive workout session"
+                fallbackTitle="Live 2-Way Studio Coaching"
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none" />
+
+              {/* Crisp Corner Registration Marks */}
+              <span className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#FF5500] pointer-events-none" />
+              <span className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#FF5500] pointer-events-none" />
+
+              <div className="absolute bottom-0 inset-x-0 border-t border-white/15 bg-[#070707]/90 backdrop-blur-sm p-4 sm:p-5 flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-gym-heading text-white text-sm block uppercase">Mon–Sun, All 7 Days Live</span>
-                  <span className="text-gray-400 text-xs mt-0.5 block">5:00 AM – 10:30 AM &amp; 4:00 PM – 8:00 PM</span>
+                  <p className="font-mono text-[11px] text-[#FF5500] font-semibold">
+                    Zoom HD · Form Check
+                  </p>
+                  <p className="font-display text-2xl font-bold text-white leading-tight">
+                    Real Coaches. Real Results.
+                  </p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#ff6600]/15 border border-[#ff6600]/30 flex items-center justify-center flex-shrink-0">
-                  <FaFire className="text-[#ff6600] text-sm" />
-                </div>
-                <div>
-                  <span className="font-gym-heading text-white text-sm block uppercase">HIIT &amp; 500+ Calorie Burn</span>
-                  <span className="text-gray-400 text-xs mt-0.5 block">30–45 min high-metabolic afterburn sessions</span>
+                <div className="text-right font-mono text-xs text-neutral-300 tabular-nums shrink-0">
+                  <span className="block text-white font-semibold">60 Min</span>
+                  <span>Zero Equipment</span>
                 </div>
               </div>
             </div>
           </div>
-
-          {/* ── Right: Animated HUD ── */}
-          <div className="lg:col-span-5 flex justify-center float-anim">
-            <FitnessLiveStreamVisualizer />
-          </div>
         </div>
 
-        {/* ── Stats Strip ── */}
-        <div
-          ref={statsRef}
-          className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-16 pt-10 border-t border-[#1f1f1f]"
-        >
-          {/* Members */}
-          <div className="text-center p-5 rounded-2xl bg-[#0d0d0d] border border-[#1f1f1f] card-lift group">
-            <p className="font-display-gym text-4xl sm:text-5xl text-orange-gradient-animated">
-              {statsVisible ? membersCount.toLocaleString() : '0'}+
-            </p>
-            <p className="text-xs text-gray-400 mt-2 uppercase tracking-wider font-gym-heading">Active Members Worldwide</p>
-            <div className="mt-2 h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-[#ff6600] to-transparent transition-all duration-500 mx-auto rounded-full" />
-          </div>
-
-          {/* Rating */}
-          <div className="text-center p-5 rounded-2xl bg-[#0d0d0d] border border-[#1f1f1f] card-lift group">
-            <div className="flex items-center justify-center gap-1.5">
-              <span className="font-display-gym text-4xl sm:text-5xl text-[#ff6600] gym-text-glow">
-                {statsVisible ? '4.9' : '0.0'}
-              </span>
-              <FaStar className="text-yellow-400 text-2xl" />
+        {/* Full-Width 4-Column Architectural Rule Bar */}
+        <div className="border-t border-x border-white/15 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-white/15">
+          {stats.map((stat, idx) => (
+            <div key={idx} className="p-5 sm:p-6 bg-[#070707]">
+              <p className="font-display text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
+                {stat.value}
+              </p>
+              <p className="text-xs sm:text-sm text-neutral-400 mt-1">{stat.label}</p>
             </div>
-            <p className="text-xs text-gray-400 mt-2 uppercase tracking-wider font-gym-heading">{reviewCount}+ Verified Reviews</p>
-            <div className="mt-2 h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-[#ff6600] to-transparent transition-all duration-500 mx-auto rounded-full" />
-          </div>
-
-          {/* Coaches */}
-          <div className="text-center p-5 rounded-2xl bg-[#0d0d0d] border border-[#1f1f1f] card-lift group">
-            <p className="font-display-gym text-4xl sm:text-5xl text-orange-gradient-animated">
-              {statsVisible ? coachCount : '0'}+
-            </p>
-            <p className="text-xs text-gray-400 mt-2 uppercase tracking-wider font-gym-heading">Certified Coaches</p>
-            <div className="mt-2 h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-[#ff6600] to-transparent transition-all duration-500 mx-auto rounded-full" />
-          </div>
-
-          {/* Avg Burn */}
-          <div className="text-center p-5 rounded-2xl bg-[#0d0d0d] border border-[#1f1f1f] card-lift group relative overflow-hidden">
-            <div className="absolute inset-0 animated-gradient-bg opacity-[0.07] rounded-2xl" />
-            <p className="font-display-gym text-4xl sm:text-5xl text-[#ff6600] relative">
-              {statsVisible ? kcalCount : '0'}
-            </p>
-            <p className="text-xs text-gray-400 mt-2 uppercase tracking-wider font-gym-heading relative">kcal / Session</p>
-            <div className="mt-2 h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-[#ff6600] to-transparent transition-all duration-500 mx-auto rounded-full" />
-          </div>
-        </div>
-
-        {/* ── Bottom trust tagline ── */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-gray-500 font-gym-heading uppercase tracking-widest border-t border-[#1a1a1a] pt-6">
-          <span className="flex items-center gap-2"><FaDumbbell className="text-[#ff6600]" /> Real Coaches. Real Results.</span>
-          <span className="text-[#333]">|</span>
-          <span className="flex items-center gap-2"><FaFire className="text-[#ff6600]" /> Fat Burn Guaranteed</span>
-          <span className="text-[#333]">|</span>
-          <span className="flex items-center gap-2"><FaBolt className="text-yellow-400" /> Zero Equipment Needed</span>
+          ))}
         </div>
       </div>
     </section>

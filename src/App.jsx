@@ -10,6 +10,7 @@ import Pricing from './Pages/Pricing/Pricing';
 import Transformation from './Pages/Transformation/Transformation';
 import Schedule from './Pages/Schedule/Schedule';
 import Testimonials from './Pages/Testimonials/Testimonials';
+import Trainers from './Pages/Trainers/Trainers';
 import About from './Pages/About/About';
 import Contact from './Pages/Contact/Contact';
 import NotFound from './Pages/NotFound';
@@ -18,7 +19,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#ff6600] selection:text-white">
+      <div className="min-h-screen flex flex-col bg-[#0A0A0A] text-white font-sans antialiased selection:bg-[#FF5A00] selection:text-white">
         <Header />
         <main className="flex-grow">
           <Routes>
@@ -30,6 +31,7 @@ function App() {
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/reviews" element={<Testimonials />} />
             <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/trainers" element={<Trainers />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

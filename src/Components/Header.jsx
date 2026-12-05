@@ -1,136 +1,101 @@
 import { useState } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
-import { FaBars, FaTimes, FaWhatsapp, FaDumbbell, FaPhoneAlt } from 'react-icons/fa';
+import { NavLink, Link } from 'react-router-dom';
+import { FaBars, FaTimes, FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
+
+const PRIMARY_NAV = [
+  { name: 'Programs', path: '/programs' },
+  { name: 'Schedule', path: '/schedule' },
+  { name: 'Transformation', path: '/transformation' },
+  { name: 'Pricing', path: '/pricing' },
+  { name: 'Reviews', path: '/reviews' },
+];
+
+const MOBILE_NAV = [
+  { name: 'Home', path: '/' },
+  { name: 'Programs', path: '/programs' },
+  { name: 'Schedule', path: '/schedule' },
+  { name: 'Transformation', path: '/transformation' },
+  { name: 'Pricing', path: '/pricing' },
+  { name: 'Reviews', path: '/reviews' },
+  { name: 'Coaches', path: '/trainers' },
+  { name: 'About', path: '/about' },
+  { name: 'Contact', path: '/contact' },
+];
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
-
-  const isTransformationActive = location.pathname.startsWith('/transformation');
-
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Programs', path: '/programs' },
-    { name: 'Pricing', path: '/pricing' },
-    { name: 'Reviews', path: '/reviews' },
-    { name: 'Schedule', path: '/schedule' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
-  ];
 
   return (
-    <header className="sticky top-0 z-50 shadow-2xl backdrop-blur-md bg-black/95">
-      {/* Top ₹1 Trial Announcement Bar — animated gradient */}
-      <div className="animated-gradient-bg text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center flex flex-wrap items-center justify-center gap-2 shadow-md">
-        <span className="bg-black/90 text-white text-[10px] sm:text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full font-black shadow-inner">
-          TRIAL CLASS
-        </span>
-        <span className="font-medium">
-          Start your fitness journey today with a trial class at just ₹1.
-        </span>
-        <a
-          href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline font-black hover:text-black transition-colors ml-1 inline-flex items-center gap-1"
+    <header className="sticky top-0 z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <Link
+          to="/"
+          onClick={() => setIsOpen(false)}
+          className="font-display text-2xl sm:text-[28px] font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 uppercase"
         >
-          Book Now &gt;
-        </a>
-        <span className="hidden lg:inline-block text-black font-extrabold mx-2">•</span>
-        <a
-          href="tel:+918637488702"
-          className="hidden lg:inline-flex items-center gap-1 font-bold text-black/90 hover:text-white"
+          Fitness <span className="text-[#FF5500]">Mukkiyam</span>
+        </Link>
+
+        {/* Zone 2: 5 concise single-line nav links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300"
         >
-          <FaPhoneAlt className="text-[10px]" />
-          <span>+91 86374 88702</span>
-        </a>
-      </div>
+          {PRIMARY_NAV.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  isActive
+                    ? 'text-white font-semibold after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[#FF5500]'
+                    : 'hover:text-white after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[#FF5500] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left'
+                }`
+              }
+            >
+              {item.name}
+            </NavLink>
+          ))}
+        </nav>
 
-      {/* Main Brand & Tab Bar */}
-      <div className="bg-[#000000] text-white px-4 sm:px-6 lg:px-8 border-b border-[#333333]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between h-16 sm:h-20">
-          {/* Logo with Gradient */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-tr from-[#ff6600] via-[#ff3b00] to-[#ff944d] rounded-xl flex items-center justify-center text-white text-xl font-black shadow-lg shadow-[#ff6600]/30 transform -skew-x-6 group-hover:scale-105 group-hover:rotate-1 transition-all duration-300">
-              <FaDumbbell className="text-white text-lg transform skew-x-6" />
-            </div>
-            <div className="leading-tight">
-              <span className="font-display-gym text-xl sm:text-3xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-[#ff6600] gym-text-glow">
-                FITNESS <span className="text-orange-gradient">MUKKIYAM</span>
-              </span>
-              <span className="text-[9px] font-gym-heading tracking-widest text-gray-400 block -mt-1 uppercase">
-                Online Live Workout Studio
-              </span>
-            </div>
-          </Link>
+        {/* Zone 3: 1 primary sharp action + mobile menu toggle */}
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            Book ₹1 Trial
+          </a>
 
-          {/* Top Switcher Tabs (Fitness vs Transformation) */}
-          <div className="hidden md:flex items-center space-x-8 text-xs font-black tracking-widest">
-            <Link
-              to="/"
-              className={`py-5 border-b-2 transition-all duration-200 ${
-                !isTransformationActive
-                  ? 'border-[#ff6600] text-[#ff6600] drop-shadow-[0_0_8px_rgba(255,102,0,0.6)]'
-                  : 'border-transparent text-gray-400 hover:text-white'
-              }`}
-            >
-              FITNESS
-            </Link>
-            <Link
-              to="/transformation"
-              className={`py-5 border-b-2 transition-all duration-200 ${
-                isTransformationActive
-                  ? 'border-[#ff6600] text-[#ff6600] drop-shadow-[0_0_8px_rgba(255,102,0,0.6)]'
-                  : 'border-transparent text-gray-400 hover:text-white'
-              }`}
-            >
-              TRANSFORMATION
-            </Link>
-          </div>
-
-          {/* Right Action */}
-          <div className="flex items-center gap-3">
-            <a
-              href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20at%20just%20%E2%82%B91."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-500 hover:to-emerald-400 text-white rounded-full text-xs font-black shadow-md transition-all duration-200"
-            >
-              <FaWhatsapp className="text-sm" />
-              <span>₹1 Trial</span>
-            </a>
-            <Link
-              to="/pricing"
-              className="px-5 sm:px-6 py-2.5 btn-orange-animate text-white text-xs sm:text-sm font-gym-heading uppercase rounded-full shadow-lg shadow-[#ff6600]/30 tracking-wider"
-            >
-              JOIN NOW
-            </Link>
-
-            {/* Mobile menu toggle */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 text-gray-300 hover:text-white"
-              aria-label="Toggle navigation menu"
-            >
-              {isOpen ? <FaTimes className="text-xl" /> : <FaBars className="text-xl" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="md:hidden w-11 h-11 inline-flex items-center justify-center text-white border border-white/20 hover:border-[#FF5500] transition-colors"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
+          </button>
         </div>
       </div>
 
-      {/* Sub-Navbar */}
-      <div className="bg-[#ffffff] border-b border-gray-200 hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center justify-center space-x-8 h-11 text-sm font-semibold">
-            {navLinks.map((item) => (
+      {/* Mobile Navigation Drawer */}
+      {isOpen && (
+        <div className="md:hidden bg-[#070707] border-t border-white/15 px-4 py-5 space-y-4">
+          <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-px bg-white/15 border border-white/15">
+            {MOBILE_NAV.map((item) => (
               <NavLink
-                key={item.name}
+                key={item.path}
                 to={item.path}
+                onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
-                  `transition-colors py-2.5 border-b-2 font-bold ${
+                  `px-3.5 py-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'border-[#ff6600] text-[#ff6600]'
-                      : 'border-transparent text-[#333333] hover:text-[#ff6600]'
+                      ? 'bg-[#FF5500] text-white font-semibold'
+                      : 'bg-[#070707] text-neutral-200 hover:bg-[#141414]'
                   }`
                 }
               >
@@ -138,65 +103,27 @@ export default function Header() {
               </NavLink>
             ))}
           </nav>
-        </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <div className="md:hidden bg-[#000000] border-b border-[#333333] px-6 py-5 space-y-3">
-          <div className="flex border-b border-[#333333] pb-3 mb-2 gap-4 text-xs font-bold">
-            <Link
-              to="/"
+          <div className="pt-2 space-y-3">
+            <a
+              href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className={`flex-1 text-center py-2 rounded ${
-                !isTransformationActive ? 'bg-[#ff6600] text-white' : 'text-gray-400'
-              }`}
+              className="w-full py-3.5 px-4 bg-[#FF5500] hover:bg-[#E04B00] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
-              FITNESS
-            </Link>
-            <Link
-              to="/transformation"
-              onClick={() => setIsOpen(false)}
-              className={`flex-1 text-center py-2 rounded ${
-                isTransformationActive ? 'bg-[#ff6600] text-white' : 'text-gray-400'
-              }`}
-            >
-              TRANSFORMATION
-            </Link>
+              <FaWhatsapp className="text-base" />
+              <span>Book ₹1 Trial on WhatsApp</span>
+            </a>
+
+            <div className="flex items-center justify-between text-xs text-neutral-400 font-mono tabular-nums">
+              <a href="tel:+918637488702" className="inline-flex items-center gap-1.5 hover:text-white">
+                <FaPhoneAlt className="text-[#FF5A00]" />
+                <span>+91 86374 88702</span>
+              </a>
+              <span>Mon–Sun Live</span>
+            </div>
           </div>
-
-          {navLinks.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              onClick={() => setIsOpen(false)}
-              className={({ isActive }) =>
-                `block px-3 py-2 text-sm font-semibold rounded-md ${
-                  isActive ? 'bg-[#ff6600] text-white' : 'text-gray-200 hover:bg-[#333333]'
-                }`
-              }
-            >
-              {item.name}
-            </NavLink>
-          ))}
-
-          <div className="pt-2 border-t border-[#333333] space-y-2 text-xs text-gray-300">
-            <p className="flex items-center gap-2">
-              <FaPhoneAlt className="text-[#ff6600]" />
-              <span>+91 86374 88702 / +91 95975 57006</span>
-            </p>
-            <p className="text-gray-400">nknandhu.fitness@gmail.com</p>
-          </div>
-
-          <a
-            href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20at%20just%20%E2%82%B91."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full mt-2 py-2.5 bg-gradient-to-r from-green-600 to-emerald-500 text-white rounded-xl text-center font-bold text-sm flex items-center justify-center gap-2 shadow-lg"
-          >
-            <FaWhatsapp className="text-lg" />
-            <span>Book ₹1 Trial on WhatsApp</span>
-          </a>
         </div>
       )}
     </header>

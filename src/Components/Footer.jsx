@@ -1,205 +1,167 @@
 import { Link } from 'react-router-dom';
-import { FaDumbbell, FaWhatsapp, FaInstagram, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="bg-[#000000] text-[#ffffff] border-t border-[#333333]">
-      {/* Top Banner inside Footer */}
-      <div className="bg-gradient-to-r from-[#ff6600] via-[#ff3b00] to-[#ff8533] text-black py-8 px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-3">
-          <span className="text-xs uppercase font-extrabold tracking-widest bg-black text-white px-3 py-1 rounded-full shadow-sm">
-            Limited Seats This Week · ₹1 Offer Ends Sunday
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-white">
-            Welcome to the Fitness Mukkiyam Family
-          </h2>
-          <p className="text-white/95 text-sm sm:text-base font-semibold">
-            Where sweat, support, and success intertwine. Join thousands already transformed.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link
-              to="/pricing"
-              className="px-6 py-2.5 bg-black hover:bg-[#333333] text-white font-extrabold rounded-full transition-colors text-sm shadow-md"
-            >
-              Enroll Now →
-            </Link>
+    <footer className="bg-[#070707] text-white border-t border-white/15">
+      {/* Bold Signal-Orange Conversion Band */}
+      <div className="bg-[#FF5500] text-[#070707] border-b border-black/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="max-w-2xl space-y-1.5">
+            <p className="font-mono text-xs font-semibold text-black/75">
+              Online Live Studio · Mon–Sun All 7 Days
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#070707] leading-none text-balance">
+              Start your 60-minute live trial class for ₹1.
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/918637488702?text=Hi!%20I%20just%20visited%20your%20website%20and%20I%20want%20to%20book%20a%20trial%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
+              href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 bg-white hover:bg-gray-100 text-black font-extrabold rounded-full transition-colors text-sm inline-flex items-center gap-2 shadow-md"
+              className="px-6 py-3.5 bg-[#070707] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
-              <FaWhatsapp className="text-green-600 text-lg" />
-              <span>Book a Trial at Just ₹1</span>
+              <FaWhatsapp className="text-base text-[#FF5500]" />
+              <span>Book ₹1 Trial</span>
             </a>
+            <Link
+              to="/pricing"
+              className="px-6 py-3.5 bg-white text-[#070707] hover:bg-[#070707] hover:text-white font-bold text-sm transition-colors whitespace-nowrap"
+            >
+              View Plans
+            </Link>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand Info */}
+      {/* Main Architectural Footer */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 bg-gradient-to-tr from-[#ff6600] to-[#ff3b00] rounded-xl flex items-center justify-center text-white shadow-md shadow-[#ff6600]/30">
-                <FaDumbbell className="text-base" />
-              </div>
-              <span className="text-xl font-black tracking-wider">
-                FITNESS <span className="text-[#ff6600]">MUKKIYAM</span>
-              </span>
-            </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Where sweat, support, and success intertwine. High-performance live online classes
-              in Yoga, HIIT, Zumba &amp; Strength Training tailored for real daily routines.
+            <Link to="/" className="font-display text-3xl font-extrabold tracking-tight text-white inline-block uppercase">
+              Fitness <span className="text-[#FF5500]">Mukkiyam</span>
+            </Link>
+            <p className="text-sm text-neutral-400 leading-relaxed">
+              Interactive live online classes in Yoga, HIIT, Zumba, Pilates, and Strength Training
+              tailored for real daily routines.
             </p>
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-2 pt-1">
               <a
                 href="https://wa.me/918637488702"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ff6600] border border-[#333333] flex items-center justify-center text-white transition-colors"
                 aria-label="WhatsApp Support"
+                className="w-10 h-10 bg-[#111111] border border-white/15 hover:border-[#FF5500] hover:bg-[#FF5500] hover:text-white flex items-center justify-center text-neutral-300 transition-colors"
               >
-                <FaWhatsapp className="text-lg" />
+                <FaWhatsapp />
               </a>
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ff6600] border border-[#333333] flex items-center justify-center text-white transition-colors"
                 aria-label="Instagram"
+                className="w-10 h-10 bg-[#111111] border border-white/15 hover:border-[#FF5500] hover:bg-[#FF5500] hover:text-white flex items-center justify-center text-neutral-300 transition-colors"
               >
-                <FaInstagram className="text-lg" />
+                <FaInstagram />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#ff6600] mb-4">
-              Quick Links
+            <h3 className="text-xs font-mono font-semibold text-[#FF5500] mb-4">
+              Programs &amp; Plans
             </h3>
-            <ul className="space-y-2.5 text-sm text-gray-300">
+            <ul className="space-y-2.5 text-sm text-neutral-400">
               <li>
-                <Link to="/" className="hover:text-[#ff6600] transition-colors">
-                  Home
+                <Link to="/programs" className="hover:text-white transition-colors">
+                  Workout Programs
                 </Link>
               </li>
               <li>
-                <Link to="/programs" className="hover:text-[#ff6600] transition-colors">
-                  Programs
-                </Link>
-              </li>
-              <li>
-                <Link to="/pricing" className="hover:text-[#ff6600] transition-colors">
-                  Plans &amp; Pricing
-                </Link>
-              </li>
-              <li>
-                <Link to="/transformation" className="hover:text-[#ff6600] transition-colors">
-                  90-Day Transformation
-                </Link>
-              </li>
-              <li>
-                <Link to="/schedule" className="hover:text-[#ff6600] transition-colors">
+                <Link to="/schedule" className="hover:text-white transition-colors">
                   Live Class Schedule
                 </Link>
               </li>
               <li>
-                <Link to="/reviews" className="hover:text-[#ff6600] transition-colors">
-                  Reviews &amp; Transformations
+                <Link to="/transformation" className="hover:text-white transition-colors">
+                  90-Day Transformation
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#ff6600] transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-[#ff6600] transition-colors">
-                  Contact
+                <Link to="/pricing" className="hover:text-white transition-colors">
+                  Membership Pricing
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Policies */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#ff6600] mb-4">
-              Policies
+            <h3 className="text-xs font-mono font-semibold text-[#FF5500] mb-4">
+              Studio &amp; Community
             </h3>
-            <ul className="space-y-2.5 text-sm text-gray-300">
+            <ul className="space-y-2.5 text-sm text-neutral-400">
               <li>
-                <Link to="/contact" className="hover:text-[#ff6600] transition-colors">
-                  Terms &amp; Conditions
+                <Link to="/reviews" className="hover:text-white transition-colors">
+                  Member Stories
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#ff6600] transition-colors">
-                  Privacy Policy
+                <Link to="/trainers" className="hover:text-white transition-colors">
+                  Certified Coaches
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#ff6600] transition-colors">
-                  Cancellation &amp; Refund
+                <Link to="/about" className="hover:text-white transition-colors">
+                  About Fitness Mukkiyam
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#ff6600] transition-colors">
-                  Shipping Policy
+                <Link to="/contact" className="hover:text-white transition-colors">
+                  Contact &amp; Support
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact Details */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#ff6600] mb-4">
-              Get In Touch
+            <h3 className="text-xs font-mono font-semibold text-[#FF5500] mb-4">
+              Direct Contact
             </h3>
-            <ul className="space-y-3.5 text-sm text-gray-300">
-              <li className="flex items-start gap-3">
-                <FaPhoneAlt className="text-[#ff6600] mt-1 flex-shrink-0" />
-                <div>
-                  <a href="tel:+918637488702" className="hover:text-[#ff6600] block font-bold">
+            <ul className="space-y-3 text-sm text-neutral-400">
+              <li className="flex items-start gap-2.5">
+                <FaPhoneAlt className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                <div className="tabular-nums font-mono text-xs space-y-1">
+                  <a href="tel:+918637488702" className="block text-neutral-200 hover:text-white font-semibold">
                     +91 86374 88702
                   </a>
-                  <a href="tel:+919597557006" className="hover:text-[#ff6600] block font-bold text-gray-400 hover:text-white">
+                  <a href="tel:+919597557006" className="block hover:text-white">
                     +91 95975 57006
                   </a>
                 </div>
               </li>
-              <li className="flex items-center gap-3">
-                <FaWhatsapp className="text-green-500 flex-shrink-0 text-base" />
-                <a
-                  href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-green-400 font-semibold"
-                >
-                  WhatsApp Booking Support
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <FaEnvelope className="text-[#ff6600] flex-shrink-0" />
+              <li className="flex items-center gap-2.5">
+                <FaEnvelope className="text-[#FF5500] shrink-0 text-xs" />
                 <a
                   href="mailto:nknandhu.fitness@gmail.com"
-                  className="hover:text-[#ff6600] text-xs sm:text-sm break-all font-medium"
+                  className="hover:text-white break-all text-xs font-mono"
                 >
                   nknandhu.fitness@gmail.com
                 </a>
+              </li>
+              <li className="text-xs text-neutral-500 pt-1">
+                Morning 5:00 AM – 10:30 AM · Evening 4:00 PM – 8:00 PM IST
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-[#333333] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+        <div className="border-t border-white/15 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-3 font-mono">
           <p>© {CURRENT_YEAR} Fitness Mukkiyam. All rights reserved.</p>
-          <p className="text-gray-400">
-            India&apos;s Premier Online Fitness Studio • Mon-Sun, All 7 Days Live
-          </p>
+          <p>India · UAE · UK · USA — 100% Live Virtual Studio</p>
         </div>
       </div>
     </footer>

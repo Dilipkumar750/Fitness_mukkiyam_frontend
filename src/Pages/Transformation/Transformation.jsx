@@ -1,14 +1,55 @@
 import { useState } from 'react';
-import {
-  FaCheck,
-  FaWhatsapp,
-  FaPhoneAlt,
-  FaQuoteLeft,
-} from 'react-icons/fa';
+import { FaCheck, FaWhatsapp, FaPhoneAlt, FaCheckCircle } from 'react-icons/fa';
 import FAQSection from '../../Components/FAQSection';
+import ImageWithFallback from '../../Components/ImageWithFallback';
+
+const HOW_IT_WORKS = [
+  {
+    num: '01',
+    title: 'Clean & Healthy Eating',
+    desc: 'No supplements, no shakes, no crash diets. We build sustainable habits through real, wholesome food that fuels your body properly.',
+  },
+  {
+    num: '02',
+    title: 'All Live Classes Included',
+    desc: 'Unlimited access to Zumba, Bolly-Bhangra Fit, Yoga, Aerobics, Pilates, and HIIT — live with your coaches every single day.',
+  },
+  {
+    num: '03',
+    title: 'Personal Dietician',
+    desc: 'Your own dietician creates a personalised Fat Loss Diet Plan matched to your goals, lifestyle, and body for lasting results.',
+  },
+  {
+    num: '04',
+    title: 'Expert Class Guidance',
+    desc: 'Our coaches guide you on exactly which classes to attend based on your goals, so every session moves you closer to transformation.',
+  },
+];
+
+const MEMBER_STORIES = [
+  {
+    name: 'Akanksha S.',
+    outcome: '12kg lost in 90 days',
+    quote:
+      'The plan was realistic from day one. I became stronger, more consistent, and I finally felt like I was doing this for myself.',
+  },
+  {
+    name: 'Riya K.',
+    outcome: '8kg lost in 45 days',
+    quote:
+      'I had tried so many diets before but nothing worked long-term. Fitness Mukkiyam gave me real structure and a coach who actually cared.',
+  },
+  {
+    name: 'Pooja M.',
+    outcome: '>3in off waist',
+    quote:
+      'My energy levels are through the roof. The live sessions kept me accountable and the diet plan never felt like a punishment.',
+  },
+];
 
 export default function Transformation() {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [callbackData, setCallbackData] = useState({
     name: '',
     phone: '',
@@ -18,177 +59,146 @@ export default function Transformation() {
 
   const handleCallbackSubmit = (e) => {
     e.preventDefault();
+    const digits = callbackData.phone.replace(/\D/g, '');
+    if (digits.length < 10) {
+      setErrorMsg('Please enter a valid 10-digit phone number.');
+      return;
+    }
+    setErrorMsg('');
     setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
-      setCallbackData({
-        name: '',
-        phone: '',
-        goal: 'Weight management',
-        problem: '',
-      });
-    }, 4000);
+  };
+
+  const handleReset = () => {
+    setFormSubmitted(false);
+    setCallbackData({
+      name: '',
+      phone: '',
+      goal: 'Weight management',
+      problem: '',
+    });
   };
 
   return (
-    <div className="bg-[#000000] text-white min-h-screen">
-      {/* Hero with Gradient */}
-      <section className="py-20 lg:py-28 bg-gradient-to-b from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border-b border-[#333333] px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-6">
-          <span className="px-4 py-1.5 rounded-full bg-[#ff6600]/20 border border-[#ff6600]/40 text-[#ff6600] text-xs font-black uppercase tracking-widest inline-block shadow-sm">
-            90-DAY COACH-LED TRANSFORMATION • FITNESS MUKKIYAM
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-black text-white leading-tight">
-            Become your{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6600] via-[#ff8533] to-amber-300">
-              strongest self.
-            </span>
-          </h1>
-          <p className="text-gray-300 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed">
-            A 90-day, coach-led transformation designed around your body, your goals, and the life
-            you actually live.
-          </p>
+    <div className="bg-[#070707] text-white min-h-screen">
+      {/* Split Poster Hero */}
+      <section className="py-16 lg:py-24 border-b border-white/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
+              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                90-DAY COACH-LED TRANSFORMATION · 25,000+ TRAINED
+              </p>
+              <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9] text-balance">
+                Become your <span className="text-[#FF5500]">strongest self.</span>
+              </h1>
+              <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl">
+                A 90-day, coach-led transformation built around your body, your goals, and the
+                home-cooked routine you actually live.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#callback-form"
+                  className="px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
+                >
+                  Start Your Transformation
+                </a>
+                <a
+                  href="#how-it-works"
+                  className="px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm transition-colors whitespace-nowrap"
+                >
+                  How It Works
+                </a>
+              </div>
+            </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <a
-              href="#callback-form"
-              className="px-8 py-4 bg-gradient-to-r from-[#ff6600] to-[#ff3b00] hover:from-[#e65c00] hover:to-[#cc2f00] text-white font-extrabold rounded-full shadow-lg shadow-[#ff6600]/30 transition-transform hover:scale-105 uppercase tracking-wider text-sm"
-            >
-              Start your transformation ↗
-            </a>
-            <a
-              href="#how-it-works"
-              className="px-8 py-4 bg-[#1a1a1a] hover:bg-[#333333] text-white font-bold rounded-full border border-gray-700 transition-colors uppercase tracking-wider text-sm"
-            >
-              Explore the program ↓
-            </a>
+            <div className="lg:col-span-6">
+              <div className="h-full min-h-[320px] sm:min-h-[380px] overflow-hidden border border-white/20 bg-[#111111]">
+                <ImageWithFallback
+                  src="/src/assets/images/transformation_coaching_1796481097682.jpg"
+                  alt="Online nutrition and transformation coach reviewing meal plans"
+                  fallbackTitle="90-Day Transformation Coaching"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
           </div>
-
-          <p className="text-xs text-gray-400 pt-4">
-            ★ 25,000+ members trained live with Fitness Mukkiyam
-          </p>
         </div>
       </section>
 
-      {/* How it Works */}
-      <section id="how-it-works" className="py-20 bg-[#ffffff] text-[#333333] border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#ff6600]">
-              How It Works
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-black mt-2">
-              No Shortcuts. No Crash Diets.
-            </h2>
-            <p className="text-gray-600 mt-2 text-base">
-              Just a real plan designed around your body, your goals, and your life.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between hover:border-orange-200 transition-all duration-300">
-              <div>
-                <span className="text-3xl font-black text-[#ff6600]">01</span>
-                <h3 className="text-xl font-black text-black mt-3 mb-2">Clean &amp; Healthy Eating</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  No supplements, no shakes, no crash diets. We build sustainable habits through real,
-                  wholesome food that fuels your body properly.
-                </p>
-              </div>
+      {/* How It Works */}
+      <section id="how-it-works" className="py-20 bg-white text-[#070707] border-b border-black/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-2">
+              <p className="font-mono text-xs font-semibold text-[#FF5500]">HOW IT WORKS</p>
+              <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707] leading-tight">
+                No Shortcuts. No Crash Diets.
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600">
+                Just a real plan designed around your body, your goals, and your daily schedule.
+              </p>
             </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between hover:border-orange-200 transition-all duration-300">
-              <div>
-                <span className="text-3xl font-black text-[#ff6600]">02</span>
-                <h3 className="text-xl font-black text-black mt-3 mb-2">All Live Classes Included</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Unlimited access to Zumba, Bolly Bhangra Fit, Yoga, Aerobics, Pilates, and HIIT —
-                  live with your coaches every single day.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between hover:border-orange-200 transition-all duration-300">
-              <div>
-                <span className="text-3xl font-black text-[#ff6600]">03</span>
-                <h3 className="text-xl font-black text-black mt-3 mb-2">Personal Dietician</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Your own dietician creates a personalised Fat Loss Diet Plan matched to your goals,
-                  lifestyle, and body — for faster, lasting results.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between hover:border-orange-200 transition-all duration-300">
-              <div>
-                <span className="text-3xl font-black text-[#ff6600]">04</span>
-                <h3 className="text-xl font-black text-black mt-3 mb-2">Expert Class Guidance</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Our coaches guide you on exactly which classes to attend based on your goals, so
-                  every session moves you closer to your transformation.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-center mt-12">
             <a
               href="tel:+918637488702"
-              className="inline-flex items-center gap-2 text-black font-extrabold hover:text-[#ff6600] text-sm uppercase tracking-wider"
+              className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#070707] hover:text-[#FF5500] transition-colors tabular-nums shrink-0"
             >
-              <FaPhoneAlt className="text-[#ff6600]" />
-              <span>Call Us: +91 86374 88702 / +91 95975 57006 ↗</span>
+              <FaPhoneAlt className="text-[#FF5500]" />
+              <span>+91 86374 88702 / +91 95975 57006</span>
             </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-black/15 divide-y md:divide-y-0 md:divide-x divide-black/15 bg-[#F5F4F0]">
+            {HOW_IT_WORKS.map((item) => (
+              <div key={item.num} className="p-7 space-y-4">
+                <span className="font-display text-4xl font-extrabold text-[#FF5500] tabular-nums block">
+                  {item.num}
+                </span>
+                <h3 className="font-display text-2xl font-bold text-[#070707]">{item.title}</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Transformation Pricing Packs */}
-      <section className="py-20 bg-gradient-to-b from-[#000000] via-[#0d0d0d] to-[#141414] text-white border-b border-[#333333]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#ff6600]">
-              Start Your Transformation Today
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white mt-2">
-              Life-Changing Results
+      {/* Transformation Packs */}
+      <section className="py-20 bg-[#070707] text-white border-b border-white/15">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-2xl space-y-2">
+            <p className="font-mono text-xs font-semibold text-[#FF5500]">TRANSFORMATION PACKS</p>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight">
+              Pick what fits your commitment level.
             </h2>
-            <p className="text-gray-400 mt-2 text-sm sm:text-base">
-              Pick what fits your commitment level with Fitness Mukkiyam.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* 1 Month */}
-            <div className="bg-[#1a1a1a] border border-[#333333] rounded-3xl p-8 flex flex-col justify-between">
-              <div>
-                <span className="text-xs font-black text-gray-400 uppercase tracking-widest">
+          <div className="grid grid-cols-1 md:grid-cols-2 border border-white/20 divide-y md:divide-y-0 md:divide-x divide-white/20">
+            <div className="bg-[#0E0E0E] p-8 flex flex-col justify-between space-y-8">
+              <div className="space-y-4">
+                <span className="font-mono text-xs font-semibold text-neutral-400">
                   1 MONTH TRANSFORMATION
                 </span>
-                <div className="my-4">
-                  <span className="text-4xl font-black text-white">₹3,500</span>
-                  <span className="text-sm text-gray-500 line-through ml-2">₹4,000</span>
-                  <p className="text-xs text-gray-400 mt-1">5% GST Excluded</p>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-5xl font-extrabold text-white tabular-nums">
+                    ₹3,500
+                  </span>
+                  <span className="text-sm text-neutral-500 line-through tabular-nums">₹4,000</span>
                 </div>
-                <ul className="space-y-3 text-xs sm:text-sm text-gray-300 border-t border-[#333333] pt-5">
+                <p className="font-mono text-xs text-neutral-400">5% GST Excluded</p>
+
+                <ul className="space-y-2.5 text-sm text-neutral-300 border-t border-white/15 pt-5">
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Unlimited Live Classes
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Content Library
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Customized Diet
+                    <FaCheck className="text-[#FF5500] text-xs" /> Unlimited Live Classes
                   </li>
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Weekly Monitoring
-                  </li>
-                  <li className="flex items-center gap-2 text-gray-400">
-                    ✕ No Pause Option
+                    <FaCheck className="text-[#FF5500] text-xs" /> Content Library
                   </li>
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Priority Support
+                    <FaCheck className="text-[#FF5500] text-xs" /> Customized Home-Food Diet
                   </li>
+                  <li className="flex items-center gap-2">
+                    <FaCheck className="text-[#FF5500] text-xs" /> Weekly Monitoring &amp; Priority Support
+                  </li>
+                  <li className="text-neutral-500 text-xs pt-1">No Pause Option</li>
                 </ul>
               </div>
 
@@ -196,46 +206,47 @@ export default function Transformation() {
                 href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20start%20the%201%20Month%20Transformation%20with%20Fitness%20Mukkiyam."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full mt-8 py-3.5 bg-[#333333] hover:bg-[#ff6600] text-white font-extrabold rounded-full text-center text-xs sm:text-sm uppercase tracking-wider block transition-colors"
+                className="w-full py-3.5 bg-white/10 hover:bg-[#FF5500] text-white font-bold text-center text-sm block transition-colors whitespace-nowrap"
               >
-                Start My Transformation →
+                Start 1-Month Plan
               </a>
             </div>
 
-            {/* 90 Days */}
-            <div className="bg-[#1a1a1a] border border-[#ff6600] rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl shadow-[#ff6600]/25">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#ff6600] to-[#ff3b00] text-white text-[10px] uppercase font-black px-4 py-0.5 rounded-full whitespace-nowrap shadow-md">
-                ⭐ 50% OFF — Most Results
-              </span>
-
-              <div>
-                <span className="text-xs font-black text-[#ff6600] uppercase tracking-widest">
-                  90-DAY TRANSFORMATION
-                </span>
-                <div className="my-4">
-                  <span className="text-4xl font-black text-white">₹6,000</span>
-                  <span className="text-sm text-gray-500 line-through ml-2">₹12,000</span>
-                  <p className="text-xs text-[#ff6600] font-bold mt-1">Only ₹2,000/month</p>
-                  <p className="text-xs text-gray-400">5% GST Excluded</p>
+            <div className="bg-white text-[#070707] p-8 flex flex-col justify-between space-y-8">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between font-mono text-xs">
+                  <span className="font-bold text-[#FF5500]">90-DAY TRANSFORMATION</span>
+                  <span className="font-bold text-[#070707]">50% OFF · MOST RESULTS</span>
                 </div>
-                <ul className="space-y-3 text-xs sm:text-sm text-gray-300 border-t border-[#333333] pt-5">
+                <div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-5xl font-extrabold text-[#070707] tabular-nums">
+                      ₹6,000
+                    </span>
+                    <span className="text-sm text-neutral-500 line-through tabular-nums">
+                      ₹12,000
+                    </span>
+                  </div>
+                  <p className="font-mono text-xs text-[#FF5500] font-semibold mt-1 tabular-nums">
+                    Only ₹2,000 / month · 5% GST Excluded
+                  </p>
+                </div>
+
+                <ul className="space-y-2.5 text-sm text-neutral-800 border-t border-black/15 pt-5">
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Customized Diet + Daily Tracking
+                    <FaCheck className="text-[#FF5500] text-xs" /> Customized Diet + Daily Tracking
                   </li>
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Weekly Counselling
+                    <FaCheck className="text-[#FF5500] text-xs" /> Weekly Video Counselling
                   </li>
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> 15 Days Pause
+                    <FaCheck className="text-[#FF5500] text-xs" /> 15 Days Pause Facility
                   </li>
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Unlimited Live Classes
+                    <FaCheck className="text-[#FF5500] text-xs" /> Unlimited Live Classes + Content Library
                   </li>
                   <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Content Library
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <FaCheck className="text-[#ff6600]" /> Priority Support
+                    <FaCheck className="text-[#FF5500] text-xs" /> Priority VIP Coach Support
                   </li>
                 </ul>
               </div>
@@ -244,225 +255,197 @@ export default function Transformation() {
                 href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20enroll%20in%20the%2090-Day%20Transformation%20at%2050%25%20off%20with%20Fitness%20Mukkiyam."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full mt-8 py-3.5 bg-gradient-to-r from-[#ff6600] to-[#ff3b00] hover:from-[#e65c00] hover:to-[#cc2f00] text-white font-extrabold rounded-full text-center text-xs sm:text-sm uppercase tracking-wider block transition-colors shadow-lg"
+                className="w-full py-3.5 bg-[#FF5500] hover:bg-[#070707] text-white font-bold text-center text-sm block transition-colors whitespace-nowrap"
               >
-                Start My Transformation →
+                Start 90-Day Transformation
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Member Transformation Stories */}
-      <section className="py-20 bg-[#ffffff] text-[#333333] border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#ff6600]">
-              What Our Members Say
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-black mt-2">
-              Real Members. Real Results.
-            </h2>
-            <p className="text-gray-600 mt-2 text-base">
-              Stories from members who committed to the 90-day program and changed their lives with Fitness Mukkiyam.
+      {/* Member Stories + Comparison Table */}
+      <section className="py-20 bg-[#F5F4F0] text-[#070707] border-b border-black/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div>
+            <div className="max-w-2xl mb-10 space-y-2">
+              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                REAL MEMBERS. REAL RESULTS.
+              </p>
+              <h2 className="font-display text-4xl font-extrabold text-[#070707]">
+                Verified 90-day outcomes from home.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 border border-black/15 divide-y md:divide-y-0 md:divide-x divide-black/15 bg-white">
+              {MEMBER_STORIES.map((story) => (
+                <article key={story.name} className="p-7 flex flex-col justify-between space-y-6">
+                  <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
+                    &ldquo;{story.quote}&rdquo;
+                  </p>
+                  <div className="pt-4 border-t border-black/10 flex items-center justify-between text-xs">
+                    <span className="font-bold text-[#070707]">{story.name}</span>
+                    <span className="font-mono font-bold text-[#FF5500] tabular-nums">
+                      {story.outcome}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="text-xs text-neutral-500 mt-4">
+              * Individual results vary. Our coaches focus on sustainable, health-led progress.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between">
-              <div>
-                <FaQuoteLeft className="text-2xl text-[#ff6600]/30 mb-4" />
-                <p className="text-gray-700 text-sm leading-relaxed italic mb-6">
-                  &ldquo;The plan was realistic from day one. I became stronger, more consistent, and I
-                  finally felt like I was doing this for myself.&rdquo;
-                </p>
-              </div>
-              <div className="border-t border-gray-100 pt-4 flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-black text-sm">Akanksha S.</h4>
-                  <p className="text-[11px] text-gray-500">Fitness Mukkiyam Member</p>
-                </div>
-                <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full font-black text-xs">
-                  12kg lost in 90 days
-                </span>
-              </div>
+          <div className="max-w-4xl mx-auto space-y-6">
+            <h3 className="font-display text-3xl font-extrabold text-[#070707]">
+              Fitness Mukkiyam vs Other Weight Loss Programs
+            </h3>
+
+            <div className="bg-white border border-black/15 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-[#070707] text-white font-mono text-xs">
+                  <tr>
+                    <th className="py-4 px-6 font-semibold">FEATURE</th>
+                    <th className="py-4 px-6 font-semibold text-[#FF5500]">FITNESS MUKKIYAM</th>
+                    <th className="py-4 px-6 font-semibold text-neutral-400">OTHER PROGRAMS</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-black/15">
+                  <tr>
+                    <td className="py-4 px-6 font-semibold">Weight Loss Approach</td>
+                    <td className="py-4 px-6 text-[#070707] font-semibold">
+                      Lasting weight loss with home food
+                    </td>
+                    <td className="py-4 px-6 text-neutral-500">Crash diets &amp; starvation</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-semibold">Coach Accessibility</td>
+                    <td className="py-4 px-6 text-[#070707] font-semibold">
+                      Unlimited WhatsApp chat &amp; calls
+                    </td>
+                    <td className="py-4 px-6 text-neutral-500">Generic bot emails</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-semibold">1-on-1 Guidance</td>
+                    <td className="py-4 px-6 text-[#070707] font-semibold">
+                      Scheduled video counselling
+                    </td>
+                    <td className="py-4 px-6 text-neutral-500">None / Extra charges</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-semibold">Nutrition Support</td>
+                    <td className="py-4 px-6 text-[#070707] font-semibold">
+                      Tailored home-meal plans
+                    </td>
+                    <td className="py-4 px-6 text-neutral-500">Unrealistic calorie counting</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-semibold">Workouts</td>
+                    <td className="py-4 px-6 text-[#070707] font-semibold">
+                      Progressive 2-way live video workouts
+                    </td>
+                    <td className="py-4 px-6 text-neutral-500">Pre-recorded videos</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-
-            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between">
-              <div>
-                <FaQuoteLeft className="text-2xl text-[#ff6600]/30 mb-4" />
-                <p className="text-gray-700 text-sm leading-relaxed italic mb-6">
-                  &ldquo;I had tried so many diets before but nothing worked long-term. Fitness Mukkiyam gave me
-                  real structure and a coach who actually cared.&rdquo;
-                </p>
-              </div>
-              <div className="border-t border-gray-100 pt-4 flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-black text-sm">Riya K.</h4>
-                  <p className="text-[11px] text-gray-500">Fitness Mukkiyam Member</p>
-                </div>
-                <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full font-black text-xs">
-                  8kg lost in 45 days
-                </span>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between">
-              <div>
-                <FaQuoteLeft className="text-2xl text-[#ff6600]/30 mb-4" />
-                <p className="text-gray-700 text-sm leading-relaxed italic mb-6">
-                  &ldquo;My energy levels are through the roof. The live sessions kept me accountable and
-                  the diet plan never felt like a punishment.&rdquo;
-                </p>
-              </div>
-              <div className="border-t border-gray-100 pt-4 flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-black text-sm">Pooja M.</h4>
-                  <p className="text-[11px] text-gray-500">Fitness Mukkiyam Member</p>
-                </div>
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full font-black text-xs">
-                  &gt;3in off waist
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <p className="text-center text-xs text-gray-500 mt-8 italic">
-            * Individual results vary. Our coaches focus on sustainable, health-led progress.
-          </p>
-        </div>
-      </section>
-
-      {/* Comparison Table */}
-      <section className="py-20 bg-[#ffffff] text-[#333333] border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-black text-black">
-              Fitness Mukkiyam Transformation vs Other Weight Loss Programs
-            </h2>
-          </div>
-
-          <div className="border border-gray-200 rounded-3xl overflow-hidden shadow-lg">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-[#000000] text-white">
-                <tr>
-                  <th className="py-4 px-6 text-xs uppercase font-black">Feature</th>
-                  <th className="py-4 px-6 text-xs uppercase font-black text-[#ff6600]">
-                    FITNESS MUKKIYAM
-                  </th>
-                  <th className="py-4 px-6 text-xs uppercase font-black text-gray-400">
-                    OTHER PROGRAMS
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 bg-white">
-                <tr>
-                  <td className="py-4 px-6 font-semibold">Weight Loss Approach</td>
-                  <td className="py-4 px-6 text-[#ff6600] font-bold">Lasting weight loss with home food</td>
-                  <td className="py-4 px-6 text-gray-500">Crash diets &amp; starvation</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-semibold">Coach Accessibility</td>
-                  <td className="py-4 px-6 text-[#ff6600] font-bold">Unlimited WhatsApp chat &amp; calls</td>
-                  <td className="py-4 px-6 text-gray-500">Generic bot emails</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-semibold">1-on-1 Guidance</td>
-                  <td className="py-4 px-6 text-[#ff6600] font-bold">Scheduled video counselling</td>
-                  <td className="py-4 px-6 text-gray-500">None / Extra charges</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-semibold">Nutrition Support</td>
-                  <td className="py-4 px-6 text-[#ff6600] font-bold">Tailored home-meal plans</td>
-                  <td className="py-4 px-6 text-gray-500">Unrealistic calorie counting</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-semibold">Workouts</td>
-                  <td className="py-4 px-6 text-[#ff6600] font-bold">Progressive 2-way live video workouts</td>
-                  <td className="py-4 px-6 text-gray-500">Boring pre-recorded videos</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
 
-      {/* Callback request form */}
-      <section id="callback-form" className="py-20 bg-[#000000] text-white border-b border-[#333333]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#ff6600]">
-              Take Action
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white mt-1">
-              Your next chapter starts with one small yes.
+      {/* Callback Form */}
+      <section id="callback-form" className="py-20 bg-[#070707] text-white border-b border-white/15">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-3">
+            <p className="font-mono text-xs font-semibold text-[#FF5500]">TAKE ACTION</p>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white">
+              Your next chapter starts with one conversation.
             </h2>
-            <p className="text-gray-400 mt-2 text-sm sm:text-base">
-              Tell us what you&apos;re working toward. A Fitness Mukkiyam coach will help you find the right
-              starting point.
+            <p className="text-sm sm:text-base text-neutral-400">
+              Tell us what you&apos;re working toward. A Fitness Mukkiyam coach will reach out to
+              find the right starting point.
             </p>
-            <div className="mt-3">
-              <a
-                href="https://wa.me/918637488702"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5"
-              >
-                <FaWhatsapp className="text-sm" />
-                <span>Prefer WhatsApp? Chat with us at +91 86374 88702 ↗</span>
-              </a>
-            </div>
+            <a
+              href="https://wa.me/918637488702"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs font-semibold text-[#FF5500] hover:text-white inline-flex items-center gap-1.5 transition-colors tabular-nums"
+            >
+              <FaWhatsapp />
+              <span>Prefer WhatsApp? Chat at +91 86374 88702</span>
+            </a>
           </div>
 
-          <div className="bg-gradient-to-b from-[#1a1a1a] to-[#111111] p-8 rounded-3xl border border-[#333333] shadow-2xl">
+          <div className="bg-[#111111] border border-white/15 p-6 sm:p-8">
             {formSubmitted ? (
-              <div className="bg-green-600/20 border border-green-500/40 text-green-300 p-6 rounded-2xl text-center">
-                <h3 className="font-bold text-lg">Callback Requested!</h3>
-                <p className="text-xs text-green-200 mt-1">
-                  A certified Fitness Mukkiyam transformation coach will call you within a few hours.
-                </p>
+              <div className="space-y-4 py-4">
+                <div className="flex items-start gap-3 text-white">
+                  <FaCheckCircle className="text-[#FF5500] text-2xl mt-0.5 shrink-0" />
+                  <div>
+                    <h3 className="font-display text-3xl font-bold">Callback Requested</h3>
+                    <p className="text-sm text-neutral-300 mt-1">
+                      Thank you, {callbackData.name}. A certified Fitness Mukkiyam coach will call{' '}
+                      <span className="font-mono">{callbackData.phone}</span> shortly.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="px-4 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold transition-colors"
+                >
+                  Submit Another Request
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleCallbackSubmit} className="space-y-4">
-                <div>
-                  <label htmlFor="user-name" className="block text-xs uppercase font-extrabold text-gray-300 mb-1">
-                    Your name
-                  </label>
-                  <input
-                    id="user-name"
-                    type="text"
-                    required
-                    placeholder="Enter your full name"
-                    value={callbackData.name}
-                    onChange={(e) => setCallbackData({ ...callbackData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#000000] text-white rounded-xl border border-gray-700 focus:outline-none focus:border-[#ff6600]"
-                  />
+              <form onSubmit={handleCallbackSubmit} className="space-y-5">
+                {errorMsg && (
+                  <p className="text-xs font-semibold text-[#FF5500] bg-[#FF5500]/10 border border-[#FF5500]/30 px-3.5 py-2.5">
+                    {errorMsg}
+                  </p>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="user-name" className="block font-mono text-xs font-semibold text-neutral-300 mb-1.5">
+                      YOUR NAME
+                    </label>
+                    <input
+                      id="user-name"
+                      type="text"
+                      required
+                      placeholder="Enter your full name"
+                      value={callbackData.name}
+                      onChange={(e) => setCallbackData({ ...callbackData, name: e.target.value })}
+                      className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="user-phone" className="block font-mono text-xs font-semibold text-neutral-300 mb-1.5">
+                      PHONE NUMBER
+                    </label>
+                    <input
+                      id="user-phone"
+                      type="tel"
+                      required
+                      placeholder="+91 86374 88702"
+                      value={callbackData.phone}
+                      onChange={(e) => setCallbackData({ ...callbackData, phone: e.target.value })}
+                      className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label htmlFor="user-phone" className="block text-xs uppercase font-extrabold text-gray-300 mb-1">
-                    Phone number
-                  </label>
-                  <input
-                    id="user-phone"
-                    type="tel"
-                    required
-                    placeholder="e.g. +91 86374 88702"
-                    value={callbackData.phone}
-                    onChange={(e) => setCallbackData({ ...callbackData, phone: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#000000] text-white rounded-xl border border-gray-700 focus:outline-none focus:border-[#ff6600]"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="user-goal" className="block text-xs uppercase font-extrabold text-gray-300 mb-1">
-                    What would you like to work on?
+                  <label htmlFor="user-goal" className="block font-mono text-xs font-semibold text-neutral-300 mb-1.5">
+                    PRIMARY GOAL
                   </label>
                   <select
                     id="user-goal"
                     value={callbackData.goal}
                     onChange={(e) => setCallbackData({ ...callbackData, goal: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#000000] text-white rounded-xl border border-gray-700 focus:outline-none focus:border-[#ff6600]"
+                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
                   >
                     <option value="Weight management">Weight management</option>
                     <option value="Strength & fitness">Strength &amp; fitness</option>
@@ -472,35 +455,31 @@ export default function Transformation() {
                 </div>
 
                 <div>
-                  <label htmlFor="user-problem" className="block text-xs uppercase font-extrabold text-gray-300 mb-1">
-                    Describe your problem in your own words (optional)
+                  <label htmlFor="user-problem" className="block font-mono text-xs font-semibold text-neutral-300 mb-1.5">
+                    ROUTINE OR CHALLENGE (OPTIONAL)
                   </label>
                   <textarea
                     id="user-problem"
                     rows="3"
-                    placeholder="e.g., Struggling with belly fat after pregnancy or busy desk job..."
+                    placeholder="e.g., Struggling with belly fat or busy desk job..."
                     value={callbackData.problem}
                     onChange={(e) => setCallbackData({ ...callbackData, problem: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#000000] text-white rounded-xl border border-gray-700 focus:outline-none focus:border-[#ff6600] resize-none"
-                  ></textarea>
+                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500] resize-none"
+                  />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-gradient-to-r from-[#ff6600] to-[#ff3b00] hover:from-[#e65c00] hover:to-[#cc2f00] text-white font-extrabold rounded-full uppercase tracking-wider text-sm transition-colors shadow-lg shadow-[#ff6600]/30"
+                  className="w-full py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors"
                 >
-                  Request a callback ↗
+                  Request a Callback
                 </button>
-                <p className="text-[11px] text-gray-400 text-center">
-                  By continuing, you agree to be contacted by Fitness Mukkiyam about its Transformation program.
-                </p>
               </form>
             )}
           </div>
         </div>
       </section>
 
-      {/* FAQ on Transformation */}
       <FAQSection />
     </div>
   );

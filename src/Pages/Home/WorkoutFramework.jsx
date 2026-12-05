@@ -1,160 +1,211 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { HiSparkles } from 'react-icons/hi';
-import { FaHeartbeat, FaUsers, FaClock, FaCheckCircle } from 'react-icons/fa';
+import { useState } from 'react';
+import { FaWhatsapp, FaClock, FaCheck } from 'react-icons/fa';
+
+const PILLARS = [
+  {
+    num: '01',
+    title: 'Smarter Training',
+    desc: 'Real-time form correction by certified fitness coaches during live Zoom sessions. No more guessing if your squats or planks are straining your lower back.',
+    metric: '100% Live Posture Check',
+  },
+  {
+    num: '02',
+    title: 'Custom Workouts',
+    desc: 'Switch freely between Yoga, HIIT, Zumba, Strength Training, Pilates, and Aerobics based on your recovery, schedule, and energy each day.',
+    metric: '6 Disciplines · 1 Pass',
+  },
+  {
+    num: '03',
+    title: 'Strong Community',
+    desc: 'Train alongside members across India who keep you consistent. Daily attendance check-ins and coaches who notice when you miss a session.',
+    metric: '94% Monthly Consistency',
+  },
+];
+
+const SESSION_PREVIEWS = [
+  {
+    id: 'yoga',
+    tab: 'Power Yoga',
+    title: 'Morning Power Yoga',
+    time: '7:00 AM – 8:00 AM IST',
+    coach: 'Coach Mamta B.',
+    batch: 'Batch #3',
+    burn: '340 kcal',
+    focus: 'Spine mobility, core stability, and Surya Namaskar flow',
+    streakPct: 80,
+    completed: '4 of 5 Sessions Completed',
+  },
+  {
+    id: 'hiit',
+    tab: 'Fat Blast HIIT',
+    title: 'Metabolic Fat Blast Circuit',
+    time: '8:00 AM – 9:00 AM IST',
+    coach: 'Coach Puja V.',
+    batch: 'Batch #4',
+    burn: '520 kcal',
+    focus: 'High-metabolic bodyweight intervals for stubborn fat loss',
+    streakPct: 90,
+    completed: '4.5 of 5 Weekly Goal',
+  },
+  {
+    id: 'zumba',
+    tab: 'Zumba Fit',
+    title: 'Bolly-Bhangra Zumba Fit',
+    time: '9:00 AM – 10:00 AM IST',
+    coach: 'Coach Sneha P.',
+    batch: 'Batch #5',
+    burn: '560 kcal',
+    focus: 'High-energy rhythm cardio with beginner-friendly footwork',
+    streakPct: 85,
+    completed: '4 of 5 Weekly Goal',
+  },
+];
 
 export default function WorkoutFramework() {
-  const cardsRef = useRef(null);
-  const streakBarRef = useRef(null);
+  const [activePillar, setActivePillar] = useState('01');
+  const [selectedSession, setSelectedSession] = useState('yoga');
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate progress streak bar on render
-      if (streakBarRef.current) {
-        gsap.fromTo(
-          streakBarRef.current,
-          { width: '0%' },
-          {
-            width: '80%',
-            duration: 1.5,
-            ease: 'power2.out',
-            delay: 0.3,
-          }
-        );
-      }
-    }, cardsRef);
-
-    return () => ctx.revert();
-  }, []);
+  const session =
+    SESSION_PREVIEWS.find((item) => item.id === selectedSession) || SESSION_PREVIEWS[0];
 
   return (
-    <section ref={cardsRef} className="py-20 bg-[#ffffff] text-[#333333] border-b border-gray-200">
+    <section className="py-20 lg:py-24 bg-white text-[#070707] border-b border-black/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-[#ff6600] to-orange-600">
-            PROVEN WORKOUT FRAMEWORK
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-black mt-2">
-            Achieve Your Health Objectives in 1-2-3
-          </h2>
-          <p className="text-gray-600 mt-3 text-base">
-            A disciplined, coach-monitored system engineered to keep you consistent without burnout.
-          </p>
+        {/* Editorial Heading Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-black/15">
+          <div className="lg:col-span-7 space-y-2">
+            <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              01 / Proven Workout Framework
+            </p>
+            <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-[#070707] leading-[0.95] text-balance">
+              Achieve your health goals in three steady habits.
+            </h2>
+          </div>
+          <div className="lg:col-span-5 flex items-end">
+            <p className="text-base text-neutral-600 leading-relaxed">
+              A structured, coach-monitored system designed to build lasting consistency from your
+              living room without burnout or expensive gym memberships.
+            </p>
+          </div>
         </div>
 
-        {/* 2x2 Grid exactly as depicted in the screenshot */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* STEP 01 - Smarter Training */}
-          <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-100 hover:shadow-2xl hover:border-orange-200 transition-all duration-300">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-11 h-11 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-xl shadow-sm">
-                <HiSparkles />
-              </div>
-              <span className="text-xs font-bold uppercase tracking-widest text-rose-500">
-                STEP 01
-              </span>
-            </div>
-            <h3 className="text-2xl font-black text-black mb-3">Smarter Training</h3>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-              Real-time form correction by certified fitness coaches during live Zoom sessions.
-              No more guessing if your squats or planks are hurting your lower back.
-            </p>
-          </div>
-
-          {/* STEP 03 - Strong Community */}
-          <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-100 hover:shadow-2xl hover:border-orange-200 transition-all duration-300">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl shadow-sm">
-                <FaUsers />
-              </div>
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-500">
-                STEP 03
-              </span>
-            </div>
-            <h3 className="text-2xl font-black text-black mb-3">Strong Community</h3>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-              Work out alongside friendly members across India who keep you inspired.
-              High-fives, daily attendance badges, and coaches who notice when you miss a day.
-            </p>
-          </div>
-
-          {/* STEP 02 - Custom Workouts */}
-          <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-100 hover:shadow-2xl hover:border-orange-200 transition-all duration-300">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-11 h-11 rounded-2xl bg-amber-50 text-[#ff6600] flex items-center justify-center text-xl shadow-sm">
-                <FaHeartbeat />
-              </div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#ff6600]">
-                STEP 02
-              </span>
-            </div>
-            <h3 className="text-2xl font-black text-black mb-3">Custom Workouts</h3>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-              Switch freely between Yoga, HIIT, Zumba, Strength Training, Pilates &amp; Aerobics
-              based on your recovery, schedule, and mood each day.
-            </p>
-          </div>
-
-          {/* Next Upcoming Batch Card (as shown in screenshot) */}
-          <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-100 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-600">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>Next Upcoming Batch</span>
-                </div>
-                <span className="px-2.5 py-1 bg-rose-50 text-rose-500 font-extrabold text-[10px] rounded-full uppercase tracking-wider">
-                  LIVE TODAY
-                </span>
-              </div>
-
-              <div className="p-5 bg-gray-50/80 rounded-2xl border border-gray-100 flex items-center justify-between">
-                <div>
-                  <h4 className="text-base font-black text-black">Morning Power Yoga</h4>
-                  <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
-                    <FaClock className="text-gray-400" />
-                    <span>7:00 AM - 8:00 AM • Coach Mamta B.</span>
+        {/* Broadsheet Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-black/15">
+          {/* Left: Interactive Index List */}
+          <div className="lg:col-span-7 divide-y divide-black/15 lg:border-r border-black/15">
+            {PILLARS.map((pillar) => {
+              const isSelected = activePillar === pillar.num;
+              return (
+                <button
+                  key={pillar.num}
+                  type="button"
+                  onClick={() => setActivePillar(pillar.num)}
+                  className={`w-full text-left py-8 px-4 sm:px-6 flex items-start gap-6 sm:gap-8 transition-colors ${
+                    isSelected ? 'bg-[#F5F4F0]' : 'bg-white hover:bg-[#F5F4F0]/60'
+                  }`}
+                >
+                  <span
+                    className={`font-display text-4xl sm:text-5xl font-extrabold tabular-nums leading-none shrink-0 ${
+                      isSelected ? 'text-[#FF5500]' : 'text-neutral-300'
+                    }`}
+                  >
+                    {pillar.num}
+                  </span>
+                  <div className="space-y-2 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#070707]">
+                        {pillar.title}
+                      </h3>
+                      <span className="font-mono text-xs font-semibold text-[#FF5500]">
+                        {pillar.metric}
+                      </span>
+                    </div>
+                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                      {pillar.desc}
+                    </p>
                   </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Inverted Obsidian Studio Monitor */}
+          <div className="lg:col-span-5 bg-[#070707] text-white p-6 sm:p-8 flex flex-col justify-between space-y-8">
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-[#FF5500]">Live Studio Preview</p>
+                <div className="grid grid-cols-3 border border-white/15 bg-[#111111]">
+                  {SESSION_PREVIEWS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setSelectedSession(item.id)}
+                      className={`py-2.5 px-2 text-xs font-semibold transition-colors whitespace-nowrap truncate ${
+                        selectedSession === item.id
+                          ? 'bg-[#FF5500] text-white'
+                          : 'text-neutral-400 hover:text-white'
+                      }`}
+                    >
+                      {item.tab}
+                    </button>
+                  ))}
                 </div>
-                <span className="px-3 py-1 bg-white border border-gray-200 text-black text-xs font-bold rounded-lg shadow-sm">
-                  Batch #4
-                </span>
+              </div>
+
+              <div className="border border-white/15 bg-[#111111] p-5 space-y-4">
+                <div className="flex items-center justify-between font-mono text-xs text-neutral-400 tabular-nums">
+                  <span className="text-[#FF5500] font-semibold">{session.batch}</span>
+                  <span>Est. Burn: {session.burn}</span>
+                </div>
+
+                <h4 className="font-display text-3xl font-bold text-white leading-tight">
+                  {session.title}
+                </h4>
+
+                <p className="text-sm text-neutral-300 leading-relaxed">{session.focus}</p>
+
+                <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-300 tabular-nums">
+                  <span className="inline-flex items-center gap-1.5 text-white">
+                    <FaClock className="text-[#FF5500]" />
+                    {session.time}
+                  </span>
+                  <span aria-hidden="true">/</span>
+                  <span>{session.coach}</span>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex justify-between text-xs font-mono tabular-nums">
+                  <span className="text-neutral-400">{session.completed}</span>
+                  <span className="text-[#FF5500] font-semibold">{session.streakPct}% Streak</span>
+                </div>
+                <div className="w-full h-2 bg-white/10 overflow-hidden">
+                  <div
+                    className="h-full bg-[#FF5500] transition-all duration-300"
+                    style={{ width: `${session.streakPct}%` }}
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-gray-100 space-y-2">
-              <div className="flex justify-between text-xs font-bold">
-                <span className="text-gray-600">Weekly Goal: 4 of 5 Completed</span>
-                <span className="text-[#ff6600]">80% Streak 🔥</span>
+            <div className="pt-4 border-t border-white/15 space-y-3">
+              <div className="flex items-center gap-2 text-xs text-neutral-300">
+                <FaCheck className="text-[#FF5500] shrink-0" />
+                <span>Zero commute — 100% interactive live instruction from home.</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden p-0.5">
-                <div
-                  ref={streakBarRef}
-                  className="bg-gradient-to-r from-[#ff6600] to-amber-500 h-full rounded-full transition-all duration-500 shadow-sm"
-                  style={{ width: '80%' }}
-                ></div>
-              </div>
+              <a
+                href={`https://wa.me/918637488702?text=${encodeURIComponent(
+                  `Hi Fitness Mukkiyam! I want to book a ₹1 trial for ${session.title} (${session.time}).`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+              >
+                <FaWhatsapp className="text-base" />
+                <span>Book {session.tab} for ₹1</span>
+              </a>
             </div>
           </div>
-        </div>
-
-        {/* Bottom banner for framework */}
-        <div className="mt-12 p-6 bg-gradient-to-r from-orange-50 via-white to-orange-50 rounded-2xl border border-orange-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-center gap-3 text-sm text-gray-800">
-            <FaCheckCircle className="text-[#ff6600] text-xl flex-shrink-0" />
-            <span>
-              <strong>Zero gym commute.</strong> Enjoy 100% interactive live instruction from your living room with <strong>Fitness Mukkiyam</strong>.
-            </span>
-          </div>
-          <a
-            href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-2.5 bg-gradient-to-r from-[#ff6600] to-[#ff3b00] hover:from-[#e65c00] hover:to-[#cc2f00] text-white text-xs sm:text-sm font-extrabold uppercase rounded-full shadow-md transition-all whitespace-nowrap"
-          >
-            Start with ₹1 Trial →
-          </a>
         </div>
       </div>
     </section>
