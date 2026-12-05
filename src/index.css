@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   FITNESS MUKKIYAM — MOTION SITE ANIMATION CSS
+   ============================================= */
+
+/* Base typography */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* =============================================
+   ANIMATED GRADIENT KEYFRAMES
+   ============================================= */
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes gradientRotate {
+  0%   { background-position: 0% 0%; }
+  25%  { background-position: 100% 0%; }
+  50%  { background-position: 100% 100%; }
+  75%  { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+@keyframes orangePulse {
+  0%, 100% { opacity: 1; filter: brightness(1) saturate(1); }
+  50%       { opacity: 0.82; filter: brightness(1.5) saturate(1.3); }
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(255,102,0,0.5),
+      0 0 20px rgba(255,102,0,0.2);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(255,102,0,1),
+      0 0 50px rgba(255,59,0,0.8),
+      0 0 90px rgba(255,133,51,0.4);
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,102,0,0.4), inset 0 0 8px rgba(255,102,0,0.1); }
+  50%       { box-shadow: 0 0 25px rgba(255,102,0,0.9), inset 0 0 15px rgba(255,102,0,0.2); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(0.5deg); }
+  66%       { transform: translateY(-6px) rotate(-0.5deg); }
+}
+
+@keyframes scanLine {
+  0%   { top: -4%; opacity: 1; }
+  80%  { opacity: 1; }
+  100% { top: 104%; opacity: 0; }
+}
+
+@keyframes glitchX {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+  20%       { clip-path: inset(10% 0 70% 0); transform: translateX(-6px); }
+  40%       { clip-path: inset(60% 0 20% 0); transform: translateX(6px); }
+  60%       { clip-path: inset(30% 0 50% 0); transform: translateX(-3px); }
+  80%       { clip-path: inset(80% 0 5%  0); transform: translateX(3px); }
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%       { transform: scale(1.3); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes neonBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* =============================================
+   UTILITY CLASSES — MOTION SITE SYSTEM
+   ============================================= */
+
+/* Animated gradient backgrounds */
+.animated-gradient-bg {
+  background: linear-gradient(270deg, #ff6600, #ff3b00, #ff8533, #cc2f00, #ff6600);
+  background-size: 400% 400%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.animated-gradient-bg-dark {
+  background: linear-gradient(270deg, #000000, #1a0800, #ff6600 40%, #ff3b00, #000000);
+  background-size: 500% 500%;
+  animation: gradientShift 10s ease infinite;
+}
+
+/* Gym-style glow text */
+.gym-text-glow {
+  animation: textGlow 2.5s ease-in-out infinite;
+}
+
+/* Orange pulse */
+.orange-pulse {
+  animation: orangePulse 2s ease-in-out infinite;
+}
+
+/* Border glow */
+.border-glow {
+  animation: borderGlow 2s ease-in-out infinite;
+}
+
+/* Floating */
+.float-anim {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #ff6600 0%,
+    #ffaa00 25%,
+    #ff8533 50%,
+    #ffaa00 75%,
+    #ff6600 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Scan line overlay */
+.scan-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255,102,0,0.9), transparent);
+  animation: scanLine 3.5s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Orb pulse */
+.orb-pulse {
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+/* Neon blink */
+.neon-blink {
+  animation: neonBlink 1.4s ease-in-out infinite;
+}
+
+/* Gym heading — Bebas Neue display font */
+.font-display-gym {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.06em;
+}
+
+/* Section heading — Oswald bold */
+.font-gym-heading {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Orange gradient text */
+.text-orange-gradient {
+  background: linear-gradient(90deg, #ff6600, #ff8533, #ffaa00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-orange-gradient-animated {
+  background: linear-gradient(90deg, #ff6600, #ff8533, #ffaa00, #ff6600);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(255,102,0,0.25), 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* CTA button animated gradient */
+.btn-orange-animate {
+  background: linear-gradient(90deg, #ff6600, #ff3b00, #ff8533, #ff6600);
+  background-size: 300% auto;
+  animation: shimmer 4s linear infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-orange-animate:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 35px rgba(255,102,0,0.5);
+}
+
+/* Noise texture overlay for sections */
+.section-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Orange animated underline */
+.orange-underline {
+  position: relative;
+}
+.orange-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #ff6600, #ff8533, #ffaa00, #ff6600);
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+  border-radius: 2px;
+}
+
+/* Kinetic entrance helpers */
+.kinetic-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.kinetic-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.2, 0.64, 1);
+}

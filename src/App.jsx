@@ -1,0 +1,45 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './Components/Header';
+import Footer from './Components/Footer';
+import ScrollToTop from './Components/ScrollToTop';
+import FloatingActions from './Components/FloatingActions';
+
+import Home from './Pages/Home/Home';
+import Trainings from './Pages/Trainings/Trainings';
+import Pricing from './Pages/Pricing/Pricing';
+import Transformation from './Pages/Transformation/Transformation';
+import Schedule from './Pages/Schedule/Schedule';
+import Testimonials from './Pages/Testimonials/Testimonials';
+import About from './Pages/About/About';
+import Contact from './Pages/Contact/Contact';
+import NotFound from './Pages/NotFound';
+
+function App() {
+  return (
+    <Router>
+      <ScrollToTop />
+      <div className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#ff6600] selection:text-white">
+        <Header />
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/programs" element={<Trainings />} />
+            <Route path="/trainings" element={<Trainings />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/transformation" element={<Transformation />} />
+            <Route path="/schedule" element={<Schedule />} />
+            <Route path="/reviews" element={<Testimonials />} />
+            <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+        <FloatingActions />
+      </div>
+    </Router>
+  );
+}
+
+export default App;
