@@ -3,23 +3,30 @@ import { NavLink, Link } from 'react-router-dom';
 import { FaBars, FaTimes, FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 
 const PRIMARY_NAV = [
+  { name: 'Home', path: '/' },
   { name: 'Programs', path: '/programs' },
-  { name: 'Schedule', path: '/schedule' },
-  { name: 'Transformation', path: '/transformation' },
+  { name: 'Training Plans', path: '/training-plans' },
   { name: 'Pricing', path: '/pricing' },
   { name: 'Reviews', path: '/reviews' },
+  { name: 'Blogs', path: '/blogs' },
+  { name: 'About', path: '/about' },
+  { name: 'Contact', path: '/contact' },
+  { name: 'Donate', path: '/donate' },
 ];
 
 const MOBILE_NAV = [
   { name: 'Home', path: '/' },
   { name: 'Programs', path: '/programs' },
+  { name: 'Training Plans', path: '/training-plans' },
   { name: 'Schedule', path: '/schedule' },
   { name: 'Transformation', path: '/transformation' },
   { name: 'Pricing', path: '/pricing' },
   { name: 'Reviews', path: '/reviews' },
+  { name: 'Blogs', path: '/blogs' },
   { name: 'Coaches', path: '/trainers' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Donate', path: '/donate' },
 ];
 
 export default function Header() {
@@ -27,25 +34,26 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Single-line Brand Wordmark */}
         <Link
           to="/"
           onClick={() => setIsOpen(false)}
-          className="font-display text-2xl sm:text-[28px] font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 uppercase"
+          className="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 uppercase"
         >
           Fitness <span className="text-[#FF5500]">Mukkiyam</span>
         </Link>
 
-        {/* Zone 2: 5 concise single-line nav links */}
+        {/* Zone 2: Single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-[13px] font-medium text-neutral-300"
         >
           {PRIMARY_NAV.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
+              end={item.path === '/'}
               className={({ isActive }) =>
                 `relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
@@ -59,13 +67,13 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary sharp action + mobile menu toggle */}
+        {/* Zone 3: Primary sharp action + mobile menu toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             Book ₹1 Trial
           </a>
@@ -73,7 +81,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className="md:hidden w-11 h-11 inline-flex items-center justify-center text-white border border-white/20 hover:border-[#FF5500] transition-colors"
+            className="lg:hidden w-11 h-11 inline-flex items-center justify-center text-white border border-white/20 hover:border-[#FF5500] transition-colors"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
           >
@@ -82,14 +90,15 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {isOpen && (
-        <div className="md:hidden bg-[#070707] border-t border-white/15 px-4 py-5 space-y-4">
-          <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-px bg-white/15 border border-white/15">
+        <div className="lg:hidden bg-[#070707] border-t border-white/15 px-4 py-5 space-y-4">
+          <nav aria-label="Mobile navigation" className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-white/15 border border-white/15">
             {MOBILE_NAV.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
+                end={item.path === '/'}
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `px-3.5 py-3 text-sm font-medium transition-colors ${

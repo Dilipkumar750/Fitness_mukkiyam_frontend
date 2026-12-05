@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FaWhatsapp, FaInstagram, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaPhoneAlt, FaEnvelope, FaHeart } from 'react-icons/fa';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -29,10 +29,17 @@ export default function Footer() {
               <span>Book ₹1 Trial</span>
             </a>
             <Link
-              to="/pricing"
+              to="/training-plans"
               className="px-6 py-3.5 bg-white text-[#070707] hover:bg-[#070707] hover:text-white font-bold text-sm transition-colors whitespace-nowrap"
             >
-              View Plans
+              Training Plans
+            </Link>
+            <Link
+              to="/donate"
+              className="px-6 py-3.5 bg-[#070707]/15 border border-black/25 text-[#070707] hover:bg-[#070707] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+            >
+              <FaHeart className="text-xs" />
+              <span>Donate</span>
             </Link>
           </div>
         </div>
@@ -82,6 +89,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/training-plans" className="hover:text-white transition-colors">
+                  Multi-Week Training Plans
+                </Link>
+              </li>
+              <li>
                 <Link to="/schedule" className="hover:text-white transition-colors">
                   Live Class Schedule
                 </Link>
@@ -110,8 +122,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/blogs" className="hover:text-white transition-colors">
+                  Fitness Journal &amp; Blogs
+                </Link>
+              </li>
+              <li>
                 <Link to="/trainers" className="hover:text-white transition-colors">
                   Certified Coaches
+                </Link>
+              </li>
+              <li>
+                <Link to="/donate" className="hover:text-white transition-colors">
+                  Donate / Community Fund
                 </Link>
               </li>
               <li>
@@ -159,9 +181,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/15 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-3 font-mono">
+        <div className="border-t border-white/15 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4 font-mono">
           <p>© {CURRENT_YEAR} Fitness Mukkiyam. All rights reserved.</p>
-          <p>India · UAE · UK · USA — 100% Live Virtual Studio</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="hidden md:inline text-neutral-600">
+              India · UAE · UK · USA — 100% Live Virtual Studio
+            </span>
+          </div>
         </div>
       </div>
     </footer>

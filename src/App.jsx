@@ -6,6 +6,7 @@ import FloatingActions from './Components/FloatingActions';
 
 import Home from './Pages/Home/Home';
 import Trainings from './Pages/Trainings/Trainings';
+import TrainingPlans from './Pages/TrainingPlans/TrainingPlans';
 import Pricing from './Pages/Pricing/Pricing';
 import Transformation from './Pages/Transformation/Transformation';
 import Schedule from './Pages/Schedule/Schedule';
@@ -13,27 +14,39 @@ import Testimonials from './Pages/Testimonials/Testimonials';
 import Trainers from './Pages/Trainers/Trainers';
 import About from './Pages/About/About';
 import Contact from './Pages/Contact/Contact';
+import Donate from './Pages/Donate/Donate';
+import Blogs from './Pages/Blogs/Blogs';
+import Terms from './Pages/Legal/Terms';
+import PrivacyPolicy from './Pages/Legal/PrivacyPolicy';
 import NotFound from './Pages/NotFound';
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#0A0A0A] text-white font-sans antialiased selection:bg-[#FF5A00] selection:text-white">
+      <div className="min-h-screen flex flex-col bg-[#070707] text-white font-sans antialiased selection:bg-[#FF5500] selection:text-white">
         <Header />
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/programs" element={<Trainings />} />
             <Route path="/trainings" element={<Trainings />} />
+            <Route path="/training-plans" element={<TrainingPlans />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/transformation" element={<Transformation />} />
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/reviews" element={<Testimonials />} />
             <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/blogs/:slug" element={<Blogs />} />
             <Route path="/trainers" element={<Trainers />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/donate" element={<Donate />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/terms-and-conditions" element={<Terms />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

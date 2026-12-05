@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaWhatsapp, FaCheck, FaArrowRight } from 'react-icons/fa';
 import ImageWithFallback from '../../Components/ImageWithFallback';
+import { ONLINE_PROGRAMMING_PILLARS } from '../../data/programmingData';
 
 const PROGRAMS = [
   {
@@ -147,6 +148,13 @@ export default function Trainings() {
               <span>Book ₹1 Trial Class</span>
             </a>
             <Link
+              to="/training-plans"
+              className="px-6 py-4 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+            >
+              <span>Explore Training Plans</span>
+              <FaArrowRight className="text-xs" />
+            </Link>
+            <Link
               to="/schedule"
               className="px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
@@ -240,6 +248,43 @@ export default function Trainings() {
                   </a>
                 </div>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Online Programming Pillars */}
+      <section className="py-16 bg-[#111111] text-white border-b border-white/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                PROGRAMMING ARCHITECTURE
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                How every live stream follows progressive programming.
+              </h2>
+            </div>
+            <Link
+              to="/training-plans"
+              className="text-xs sm:text-sm font-bold text-[#FF5500] hover:text-white inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Inspect 4–12 Week Training Plans</span>
+              <FaArrowRight />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/15 divide-y md:divide-y-0 md:divide-x divide-white/15 bg-[#070707]">
+            {ONLINE_PROGRAMMING_PILLARS.map((pillar) => (
+              <div key={pillar.num} className="p-6 space-y-2.5">
+                <span className="font-display text-3xl font-extrabold text-[#FF5500] tabular-nums block">
+                  {pillar.num}
+                </span>
+                <h3 className="font-display text-2xl font-bold text-white">{pillar.title}</h3>
+                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                  {pillar.detail}
+                </p>
+              </div>
             ))}
           </div>
         </div>

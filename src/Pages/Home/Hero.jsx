@@ -141,10 +141,10 @@ export default function Hero() {
                 </a>
 
                 <Link
-                  to="/programs"
+                  to="/training-plans"
                   className="px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm inline-flex items-center gap-2 transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
-                  <span>Explore Programs</span>
+                  <span>Explore Training Plans</span>
                   <FaArrowRight className="text-xs text-[#FF5500]" />
                 </Link>
               </div>

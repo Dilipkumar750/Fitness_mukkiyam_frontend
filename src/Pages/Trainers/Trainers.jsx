@@ -7,28 +7,48 @@ const TRAINERS = [
     role: 'Head Strength & Conditioning Coach',
     experience: '9+ Years Experience',
     certifications: 'CSCS, ACE Certified Master Trainer',
-    bio: 'Former competitive powerlifter focused on injury-free strength progression and form biomechanics.',
+    specialty: '12-Week Strength & Calisthenics Lead',
+    bio: 'Former competitive powerlifter focused on injury-free strength progression, tempo control, and clean biomechanics from home.',
+  },
+  {
+    name: 'Pankaj Kumar',
+    role: 'Senior Functional & Calisthenics Coach',
+    experience: '8+ Years Experience',
+    certifications: 'ISSA Master Trainer, Kettlebell & Bodyweight Specialist',
+    specialty: '6:00 AM & 6:00 PM Strength Batches',
+    bio: 'Known for energetic morning & evening functional strength batches that build real stamina, shoulder stability, and core power.',
+  },
+  {
+    name: 'Puja Verma',
+    role: 'Metabolic HIIT & Core Pilates Specialist',
+    experience: '7+ Years Experience',
+    certifications: 'ACSM Certified Trainer, Pre/Postnatal Pilates',
+    specialty: '8:00 AM, 4:00 PM & 7:00 PM Batches',
+    bio: 'Guides members through sustainable fat-loss HIIT circuits and diastasis-safe Pilates rebuild blocks with clear posture cues.',
+  },
+  {
+    name: 'Mamta Bhatt',
+    role: 'Lead Power Yoga & Mobility Educator',
+    experience: '7+ Years Experience',
+    certifications: 'RYT 500 Yoga Alliance Certified',
+    specialty: '5:00 AM, 7:00 AM, 10:30 AM & 8:00 PM Batches',
+    bio: 'Blends traditional Hatha breathwork with athletic spinal decompression to relieve desk stiffness and improve deep sleep.',
   },
   {
     name: 'Ananya Sharma',
-    role: 'Functional & HIIT Specialist',
+    role: 'Fat Loss & Sports Nutrition Strategist',
     experience: '6+ Years Experience',
-    certifications: 'CrossFit L2, ACSM Certified',
-    bio: 'Passionate about high-intensity metabolic workouts that build cardiovascular longevity and stamina.',
+    certifications: 'CrossFit L2, Clinical Sports Nutritionist',
+    specialty: '8-Week Metabolic Fat Blast & Diet Plans',
+    bio: 'Designs high-adherence Indian home-food nutrition routines paired with progressive interval conditioning.',
   },
   {
-    name: 'Vignesh Kumar',
-    role: 'Senior Bodybuilding & Transformation Coach',
-    experience: '8+ Years Experience',
-    certifications: 'ISSA Master Trainer, Sports Nutritionist',
-    bio: 'Helped over 400 individuals achieve sustainable physical transformations through science-backed nutrition and progressive overload.',
-  },
-  {
-    name: 'Pooja Sundaram',
-    role: 'Yoga & Mindful Movement Instructor',
-    experience: '5+ Years Experience',
-    certifications: 'RYT 500 Yoga Alliance Certified',
-    bio: 'Blending traditional breathwork with athletic mobility to accelerate recovery and relieve chronic back and joint stiffness.',
+    name: 'Sneha Patel',
+    role: 'Zumba & Rhythm Cardio Lead',
+    experience: '6+ Years Experience',
+    certifications: 'Licensed ZIN Instructor, Group Aerobics',
+    specialty: '9:00 AM Bolly-Bhangra Zumba Fit',
+    bio: 'Turns daily cardio into an uplifting 600-calorie rhythm session accessible to absolute beginners and experienced movers alike.',
   },
 ];
 
@@ -42,19 +62,20 @@ export default function Trainers() {
             Certified Fitness Educators
           </h1>
           <p className="text-base sm:text-lg text-neutral-300 max-w-2xl">
-            Our trainers aren&apos;t just motivators — they are qualified fitness coaches committed
-            to keeping you safe, accountable, and steadily progressing on live 2-way video.
+            Our trainers aren&apos;t just motivators — they are qualified fitness programmers
+            committed to keeping you safe, accountable, and steadily progressing on live 2-way
+            video.
           </p>
         </div>
       </section>
 
       <section className="py-16 lg:py-20 bg-white text-[#070707]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-black/15 divide-y md:divide-y-0 md:divide-x divide-black/15 bg-[#F5F4F0]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-black/15 divide-y md:divide-y-0 md:divide-x divide-black/15 bg-[#F5F4F0]">
             {TRAINERS.map((trainer, index) => (
               <article
                 key={trainer.name}
-                className="p-7 flex flex-col justify-between space-y-6 bg-white"
+                className="p-7 flex flex-col justify-between space-y-6 bg-white border-b border-black/15"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -75,7 +96,7 @@ export default function Trainers() {
                     </h2>
                     <p className="text-xs font-semibold text-[#FF5500] mt-0.5">{trainer.role}</p>
                     <p className="font-mono text-xs text-neutral-500 mt-1 tabular-nums">
-                      {trainer.experience}
+                      {trainer.experience} · {trainer.specialty}
                     </p>
                   </div>
 
@@ -88,13 +109,19 @@ export default function Trainers() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-black/10">
+                <div className="pt-4 border-t border-black/10 flex items-center justify-between">
                   <Link
-                    to="/contact"
+                    to="/schedule"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5500] transition-colors"
                   >
-                    <span>Book a Trial Session</span>
+                    <span>See Live Batches</span>
                     <FaArrowRight className="text-[10px]" />
+                  </Link>
+                  <Link
+                    to="/training-plans"
+                    className="font-mono text-[11px] font-semibold text-neutral-500 hover:text-[#070707]"
+                  >
+                    Training Plans →
                   </Link>
                 </div>
               </article>

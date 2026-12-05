@@ -118,6 +118,12 @@ export default function About() {
             >
               Explore Our Programs
             </Link>
+            <Link
+              to="/blogs"
+              className="px-7 py-4 bg-white border border-black/20 hover:border-[#070707] text-[#070707] font-bold text-sm transition-colors whitespace-nowrap"
+            >
+              Read Fitness Blogs
+            </Link>
           </div>
         </div>
       </section>

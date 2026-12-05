@@ -52,7 +52,7 @@ export default function BMI() {
           <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-8 lg:border-r border-black/15">
             <div className="space-y-3">
               <p className="font-mono text-xs font-semibold text-[#FF5500]">
-                03 / BMI &amp; Program Prescription Lab
+                BMI &amp; Program Prescription Lab
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707] leading-[0.95] text-balance">
                 Calculate your BMI &amp; starting track.

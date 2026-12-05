@@ -58,6 +58,14 @@ const FAQS = [
     q: 'What makes Fitness Mukkiyam different?',
     a: 'Unlike pre-recorded fitness apps or unattended gyms, Fitness Mukkiyam features real-time 2-way live video instruction where coaches actively correct your form, monitor attendance, and keep you accountable every single day.',
   },
+  {
+    q: 'Are structured multi-week training plans included?',
+    a: 'Yes! Every member follows a periodized 4-week, 6-week, 8-week, or 12-week Training Plan tailored to Beginner, Intermediate, or Advanced scaling—ensuring steady fat loss, strength progression, and zero workout plateaus.',
+  },
+  {
+    q: 'How does the Community Access Fund Donate program work?',
+    a: 'Anyone can sponsor a student, senior citizen (60+), or postnatal mother through our Donate page starting at ₹299. 100% of contributed funds go directly into subsidizing live class memberships.',
+  },
 ];
 
 export default function FAQSection() {

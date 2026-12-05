@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { FaWhatsapp, FaVideo } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { FaWhatsapp, FaVideo, FaArrowRight } from 'react-icons/fa';
 
 const MORNING_CLASSES = [
   {
@@ -304,7 +305,7 @@ export default function Schedule() {
             Book our ₹1 trial class on WhatsApp. A coach will assess your goals and assign the ideal
             starting time.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap justify-center gap-4">
             <a
               href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
               target="_blank"
@@ -314,6 +315,13 @@ export default function Schedule() {
               <FaWhatsapp className="text-lg" />
               <span>Book ₹1 Trial on WhatsApp</span>
             </a>
+            <Link
+              to="/training-plans"
+              className="inline-flex items-center gap-2 px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm transition-colors whitespace-nowrap"
+            >
+              <span>Inspect Weekly Training Plans</span>
+              <FaArrowRight className="text-xs text-[#FF5500]" />
+            </Link>
           </div>
         </div>
       </section>

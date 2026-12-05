@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { FaCheck } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { FaCheck, FaHeart } from 'react-icons/fa';
 import FAQSection from '../../Components/FAQSection';
 
 const WORKOUT_PLANS = [
@@ -145,14 +146,14 @@ export default function Pricing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="font-mono text-xs font-bold text-black/80">
-              GREAT FESTIVE FIT SALE · VALID TILL 9TH NOVEMBER
+              SEASONAL FIT OFFER · BUY NOW, START LATER
             </p>
             <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white leading-none">
               Buy Now, Start Later — Up to 50% OFF
             </h1>
             <p className="text-sm sm:text-base text-white/95 font-medium">
-              Book your spot today and activate when ready. Renew by 31st Oct to receive the
-              21-Day Fat to Fit Challenge free.
+              Lock in your membership today and activate whenever ready. Every multi-month pack
+              includes full multi-week Training Plans and the 21-Day Fat to Fit Challenge.
             </p>
           </div>
           <div className="bg-[#070707] text-white p-5 space-y-1 shrink-0 font-mono text-xs tabular-nums">
@@ -435,8 +436,29 @@ export default function Pricing() {
           </div>
         )}
 
-        <p className="font-mono text-xs text-neutral-500 mt-10">
-          * All plans include community support. Terms &amp; Conditions apply.
+        <div className="mt-12 bg-[#111111] border border-white/15 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-1 max-w-xl">
+            <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              SPONSOR A MEMBERSHIP
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              Donate to help a student or senior citizen join live classes free.
+            </h3>
+            <p className="text-xs text-neutral-400">
+              Contributions starting at ₹299 go directly into tuition scholarships.
+            </p>
+          </div>
+          <Link
+            to="/donate"
+            className="px-6 py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+          >
+            <FaHeart className="text-xs" />
+            <span>Donate Now</span>
+          </Link>
+        </div>
+
+        <p className="font-mono text-xs text-neutral-500 mt-8">
+          * All plans include community support and structured training tracks. 5% GST excluded.
         </p>
       </section>
 
