@@ -11,6 +11,10 @@ export default function Sidebar({
   onCloseMobile,
 }) {
   const countMap = {
+    members: counts.members,
+    'workout-plans': counts.workoutPlans,
+    'diet-plans': counts.dietPlans,
+    payments: counts.payments,
     programs: counts.programs,
     pricing: counts.pricing,
     'training-plans': counts.trainingPlans,

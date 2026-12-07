@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { FaBars, FaTimes, FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
+import { FaBars, FaTimes, FaWhatsapp, FaPhoneAlt, FaUser } from 'react-icons/fa';
+import { getMemberToken } from '../services/api';
 
 const PRIMARY_NAV = [
   { name: 'Home', path: '/' },
@@ -31,6 +32,7 @@ const MOBILE_NAV = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const isMemberLoggedIn = Boolean(getMemberToken());
 
   return (
     <header className="sticky top-0 z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/15">
@@ -68,7 +70,15 @@ export default function Header() {
         </nav>
 
         {/* Zone 3: Primary sharp action + mobile menu toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Link
+            to={isMemberLoggedIn ? '/member' : '/login'}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/25 hover:border-[#FF5500] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+          >
+            <FaUser className="text-[#FF5500] text-[11px]" />
+            <span>{isMemberLoggedIn ? 'My Dashboard' : 'Member Login'}</span>
+          </Link>
+
           <a
             href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
             target="_blank"
@@ -114,6 +124,15 @@ export default function Header() {
           </nav>
 
           <div className="pt-2 space-y-3">
+            <Link
+              to={isMemberLoggedIn ? '/member' : '/login'}
+              onClick={() => setIsOpen(false)}
+              className="w-full py-3 px-4 border border-white/25 hover:border-[#FF5500] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <FaUser className="text-[#FF5500] text-xs" />
+              <span>{isMemberLoggedIn ? 'Open Member Dashboard' : 'Member Login / Register'}</span>
+            </Link>
+
             <a
               href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
               target="_blank"

@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaCheck, FaHeart } from 'react-icons/fa';
+import { FaCheck, FaHeart, FaLock } from 'react-icons/fa';
 import FAQSection from '../../Components/FAQSection';
+import CheckoutModal from '../../Components/CheckoutModal';
 import { useStudioData } from '../../context/useStudioData';
 
 export default function Pricing() {
   const { pricing } = useStudioData();
   const [activeTab, setActiveTab] = useState('workout');
+  const [checkoutPkg, setCheckoutPkg] = useState(null);
 
   const WORKOUT_PLANS = pricing.filter((p) => p.category === 'workout');
   const TRANSFORMATION_PLANS = pricing.filter((p) => p.category === 'transformation');
@@ -150,20 +152,32 @@ export default function Pricing() {
                       plan.inverted ? 'border-black/15' : 'border-white/15'
                     }`}
                   >
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutPkg(plan)}
+                      className={`w-full py-3.5 px-4 bg-[#FF5500] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                        plan.inverted
+                          ? 'hover:bg-[#070707] hover:text-white'
+                          : 'hover:bg-white hover:text-[#070707]'
+                      }`}
+                    >
+                      <FaLock className="text-[11px]" />
+                      <span>Pay Online &amp; Activate</span>
+                    </button>
                     <a
                       href={getWhatsAppEnrollUrl(plan.name, plan.price)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full py-3.5 px-4 font-bold text-center text-xs sm:text-sm block transition-colors whitespace-nowrap ${
+                      className={`w-full py-2.5 px-4 font-bold text-center text-xs block border transition-colors whitespace-nowrap ${
                         plan.inverted
-                          ? 'bg-[#FF5500] hover:bg-[#070707] text-white'
-                          : 'bg-white/10 hover:bg-[#FF5500] text-white'
+                          ? 'border-black/20 text-[#070707] hover:bg-[#070707] hover:text-white'
+                          : 'border-white/20 text-neutral-300 hover:bg-white/10 hover:text-white'
                       }`}
                     >
-                      Enroll Now
+                      Enroll via WhatsApp
                     </a>
                     <span className="block text-[11px] text-center text-neutral-500 font-mono">
-                      UPI · Cards · Wallets
+                      UPI · Cards · Netbanking · Wallets
                     </span>
                   </div>
                 </div>
@@ -245,20 +259,32 @@ export default function Pricing() {
                       plan.inverted ? 'border-black/15' : 'border-white/15'
                     }`}
                   >
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutPkg(plan)}
+                      className={`w-full py-3.5 px-4 bg-[#FF5500] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                        plan.inverted
+                          ? 'hover:bg-[#070707] hover:text-white'
+                          : 'hover:bg-white hover:text-[#070707]'
+                      }`}
+                    >
+                      <FaLock className="text-[11px]" />
+                      <span>Pay Online &amp; Activate</span>
+                    </button>
                     <a
                       href={getWhatsAppEnrollUrl(plan.name, plan.price)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full py-3.5 px-4 font-bold text-center text-xs sm:text-sm block transition-colors whitespace-nowrap ${
+                      className={`w-full py-2.5 px-4 font-bold text-center text-xs block border transition-colors whitespace-nowrap ${
                         plan.inverted
-                          ? 'bg-[#FF5500] hover:bg-[#070707] text-white'
-                          : 'bg-white/10 hover:bg-[#FF5500] text-white'
+                          ? 'border-black/20 text-[#070707] hover:bg-[#070707] hover:text-white'
+                          : 'border-white/20 text-neutral-300 hover:bg-white/10 hover:text-white'
                       }`}
                     >
-                      Enroll Now
+                      Enroll via WhatsApp
                     </a>
                     <span className="block text-[11px] text-center text-neutral-500 font-mono">
-                      UPI · Cards · Wallets
+                      UPI · Cards · Netbanking · Wallets
                     </span>
                   </div>
                 </div>
@@ -308,14 +334,22 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <div className="pt-4 border-t border-black/15">
+              <div className="pt-4 border-t border-black/15 flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={() => setCheckoutPkg(FAMILY_PLAN)}
+                  className="flex-1 py-4 px-6 bg-[#FF5500] hover:bg-[#070707] text-white font-bold text-center text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <FaLock className="text-xs" />
+                  <span>Pay Online &amp; Activate Family Plan</span>
+                </button>
                 <a
                   href={getWhatsAppEnrollUrl(FAMILY_PLAN.name, FAMILY_PLAN.price)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-6 bg-[#FF5500] hover:bg-[#070707] text-white font-bold text-center text-sm block transition-colors whitespace-nowrap"
+                  className="py-4 px-6 border border-black/20 hover:bg-[#070707] hover:text-white text-[#070707] font-bold text-center text-sm block transition-colors whitespace-nowrap"
                 >
-                  Secure Family Spot &amp; Enroll Now
+                  Enroll via WhatsApp
                 </a>
               </div>
             </div>
@@ -349,6 +383,12 @@ export default function Pricing() {
       </section>
 
       <FAQSection />
+
+      <CheckoutModal
+        pkg={checkoutPkg}
+        isOpen={Boolean(checkoutPkg)}
+        onClose={() => setCheckoutPkg(null)}
+      />
     </div>
   );
 }

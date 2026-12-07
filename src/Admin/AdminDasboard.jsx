@@ -9,6 +9,9 @@ import {
   FaArrowRight,
   FaSyncAlt,
   FaTrash,
+  FaUsers,
+  FaRupeeSign,
+  FaRunning,
 } from 'react-icons/fa';
 import { api } from '../services/api';
 
@@ -88,6 +91,30 @@ export default function AdminDashboard({ onNavigate, onNotify, onDashboardData }
 
   const counts = stats?.counts || {};
   const kpiCards = [
+    {
+      label: 'Members',
+      value: counts.members ?? '—',
+      sub: `${counts.activeMembers ?? 0} active memberships`,
+      icon: FaUsers,
+      tab: 'members',
+    },
+    {
+      label: 'Verified Revenue',
+      value: counts.totalRevenue !== undefined ? `₹${counts.totalRevenue.toLocaleString('en-IN')}` : '—',
+      sub: `${counts.paidPayments ?? 0} paid transactions`,
+      icon: FaRupeeSign,
+      tab: 'payments',
+    },
+    {
+      label: 'Workout & Diet Plans',
+      value:
+        counts.workoutPlans !== undefined
+          ? `${counts.workoutPlans} / ${counts.dietPlans ?? 0}`
+          : '—',
+      sub: 'Personalized workout / diet templates',
+      icon: FaRunning,
+      tab: 'workout-plans',
+    },
     {
       label: 'Programs',
       value: counts.programs ?? '—',
@@ -212,6 +239,10 @@ export default function AdminDashboard({ onNavigate, onNotify, onDashboardData }
         </div>
         <div className="flex flex-wrap gap-2.5">
           {[
+            { id: 'members', label: '+ Members' },
+            { id: 'workout-plans', label: '+ Workout Plans' },
+            { id: 'diet-plans', label: '+ Diet Plans' },
+            { id: 'payments', label: 'Payments' },
             { id: 'programs', label: '+ Programs' },
             { id: 'pricing', label: '+ Pricing' },
             { id: 'training-plans', label: '+ Training Plans' },

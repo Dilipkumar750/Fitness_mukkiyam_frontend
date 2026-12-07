@@ -18,6 +18,8 @@ import Contact from './Pages/Contact/Contact';
 import Donate from './Pages/Donate/Donate';
 import Blogs from './Pages/Blogs/Blogs';
 import Admin from './Pages/Admin/Admin';
+import MemberAuth from './Pages/Member/MemberAuth';
+import MemberDashboard from './Pages/Member/MemberDashboard';
 import Terms from './Pages/Legal/Terms';
 import PrivacyPolicy from './Pages/Legal/PrivacyPolicy';
 import NotFound from './Pages/NotFound';
@@ -55,6 +57,9 @@ function AppLayout() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/donate" element={<Donate />} />
+          <Route path="/login" element={<MemberAuth initialMode="login" />} />
+          <Route path="/register" element={<MemberAuth initialMode="register" />} />
+          <Route path="/member" element={<MemberDashboard />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/terms-and-conditions" element={<Terms />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />

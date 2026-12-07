@@ -12,6 +12,10 @@ import PricingManager from './sections/PricingManager';
 import TrainingPlansManager from './sections/TrainingPlansManager';
 import ReviewsManager from './sections/ReviewsManager';
 import BlogsManager from './sections/BlogsManager';
+import MembersManager from './sections/MembersManager';
+import WorkoutPlansManager from './sections/WorkoutPlansManager';
+import DietPlansManager from './sections/DietPlansManager';
+import PaymentsManager from './sections/PaymentsManager';
 
 const VALID_TABS = new Set(ADMIN_NAV_ITEMS.map((item) => item.id));
 
@@ -174,6 +178,16 @@ export default function AdminPanel() {
               onDashboardData={handleDashboardData}
             />
           )}
+          {activeTab === 'members' && (
+            <MembersManager onNotify={notify} onDataChanged={handleDataChanged} />
+          )}
+          {activeTab === 'workout-plans' && (
+            <WorkoutPlansManager onNotify={notify} onDataChanged={handleDataChanged} />
+          )}
+          {activeTab === 'diet-plans' && (
+            <DietPlansManager onNotify={notify} onDataChanged={handleDataChanged} />
+          )}
+          {activeTab === 'payments' && <PaymentsManager onNotify={notify} />}
           {activeTab === 'programs' && (
             <ProgramsManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
