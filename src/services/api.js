@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
+const API_BASE =
+  rawApiUrl.endsWith('/api') || rawApiUrl === '/api' ? rawApiUrl : `${rawApiUrl}/api`;
 const ADMIN_TOKEN_KEY = 'fm_admin_token';
 const MEMBER_TOKEN_KEY = 'fm_member_token';
 
@@ -37,6 +39,7 @@ export function setMemberToken(token) {
     } else {
       localStorage.removeItem(MEMBER_TOKEN_KEY);
     }
+    window.dispatchEvent(new Event('fm-auth-change'));
   } catch {
     // Ignore storage errors
   }

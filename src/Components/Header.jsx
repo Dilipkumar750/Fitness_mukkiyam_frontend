@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes, FaWhatsapp, FaPhoneAlt, FaUser } from 'react-icons/fa';
 import { getMemberToken } from '../services/api';
 
@@ -32,7 +32,20 @@ const MOBILE_NAV = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const isMemberLoggedIn = Boolean(getMemberToken());
+  const { pathname } = useLocation();
+  const [hasToken, setHasToken] = useState(() => Boolean(getMemberToken()));
+
+  useEffect(() => {
+    const syncAuth = () => setHasToken(Boolean(getMemberToken()));
+    window.addEventListener('fm-auth-change', syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener('fm-auth-change', syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
+  }, []);
+
+  const isMemberLoggedIn = hasToken || Boolean(pathname && getMemberToken());
 
   return (
     <header className="sticky top-0 z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/15">
