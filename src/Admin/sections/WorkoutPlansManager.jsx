@@ -318,6 +318,25 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
 
             {form.schedule.map((dayObj, dIdx) => (
               <div key={dIdx} className="p-4 bg-[#141414] border border-white/15 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-neutral-400">
+                    DAY #{dIdx + 1}
+                  </span>
+                  {form.schedule.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          schedule: prev.schedule.filter((_, i) => i !== dIdx),
+                        }))
+                      }
+                      className="text-xs text-red-400 hover:text-red-300"
+                    >
+                      Remove Day
+                    </button>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                   <input
                     type="text"
@@ -344,6 +363,23 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
 
                 {(dayObj.exercises || []).map((ex, eIdx) => (
                   <div key={eIdx} className="p-3 bg-[#0B0B0B] border border-white/10 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] text-neutral-500">
+                        EXERCISE #{eIdx + 1}
+                      </span>
+                      {(dayObj.exercises || []).length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextEx = (dayObj.exercises || []).filter((_, i) => i !== eIdx);
+                            updateDay(dIdx, 'exercises', nextEx);
+                          }}
+                          className="text-[11px] text-red-400 hover:text-red-300"
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                       <input
                         type="text"

@@ -1,10 +1,31 @@
-import { useEffect, useState } from 'react';
-import { FaRupeeSign, FaCheckCircle, FaExclamationTriangle, FaUsers } from 'react-icons/fa';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  FaRupeeSign,
+  FaCheckCircle,
+  FaExclamationTriangle,
+  FaUsers,
+  FaSearch,
+  FaTrash,
+} from 'react-icons/fa';
 import { api } from '../../services/api';
 
 export default function PaymentsManager({ onNotify }) {
   const [payload, setPayload] = useState({ payments: [], summary: {} });
   const [loading, setLoading] = useState(true);
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [search, setSearch] = useState('');
+
+  const loadPayments = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await api.getAllPaymentsAdmin();
+      if (res.data) setPayload(res.data);
+    } catch (err) {
+      onNotify(err.message || 'Failed to load payment records', 'error');
+    } finally {
+      setLoading(false);
+    }
+  }, [onNotify]);
 
   useEffect(() => {
     let active = true;
@@ -24,7 +45,32 @@ export default function PaymentsManager({ onNotify }) {
     };
   }, [onNotify]);
 
+  const handleDeletePayment = async (pay) => {
+    if (!window.confirm(`Delete payment record "${pay.orderId}"?`)) return;
+    try {
+      await api.deletePaymentAdmin(pay.id);
+      onNotify('Payment record deleted.');
+      loadPayments();
+    } catch (err) {
+      onNotify(err.message || 'Delete failed', 'error');
+    }
+  };
+
   const { payments = [], summary = {} } = payload;
+
+  const visiblePayments = payments.filter((p) => {
+    if (statusFilter !== 'all' && p.status !== statusFilter) return false;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      return (
+        p.memberName?.toLowerCase().includes(q) ||
+        p.memberEmail?.toLowerCase().includes(q) ||
+        p.orderId?.toLowerCase().includes(q) ||
+        p.packageName?.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
 
   return (
     <div className="space-y-6">
@@ -109,6 +155,37 @@ export default function PaymentsManager({ onNotify }) {
         </div>
       )}
 
+      {/* Filter & Search */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="inline-flex flex-wrap border border-white/15 bg-[#0E0E0E]">
+          {['all', 'paid', 'failed', 'pending'].map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={`px-4 py-2.5 text-xs font-semibold uppercase transition-colors ${
+                statusFilter === st
+                  ? 'bg-[#FF5500] text-white'
+                  : 'text-neutral-300 hover:text-white'
+              }`}
+            >
+              {st}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full md:w-72">
+          <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 text-xs" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search member, order ID..."
+            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5500]"
+          />
+        </div>
+      </div>
+
       {/* Full Transaction Log */}
       {loading ? (
         <div className="p-12 text-center font-mono text-xs text-neutral-400 border border-white/15 bg-[#0E0E0E]">
@@ -126,10 +203,11 @@ export default function PaymentsManager({ onNotify }) {
                 <th className="py-3.5 px-5">Method</th>
                 <th className="py-3.5 px-5">Amount</th>
                 <th className="py-3.5 px-5">Status</th>
+                <th className="py-3.5 px-5 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
-              {payments.map((pay) => (
+              {visiblePayments.map((pay) => (
                 <tr key={pay.id} className="hover:bg-white/[0.02]">
                   <td className="py-3.5 px-5 font-mono text-xs text-neutral-300 whitespace-nowrap">
                     {new Date(pay.paidAt || pay.createdAt).toLocaleDateString()}
@@ -158,8 +236,25 @@ export default function PaymentsManager({ onNotify }) {
                       {pay.status}
                     </span>
                   </td>
+                  <td className="py-3.5 px-5 text-right">
+                    <button
+                      type="button"
+                      onClick={() => handleDeletePayment(pay)}
+                      className="p-2 text-neutral-500 hover:text-red-400 transition-colors"
+                      title="Delete transaction"
+                    >
+                      <FaTrash />
+                    </button>
+                  </td>
                 </tr>
               ))}
+              {visiblePayments.length === 0 && (
+                <tr>
+                  <td colSpan="8" className="py-8 text-center text-xs text-neutral-500">
+                    No matching payment transactions found.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

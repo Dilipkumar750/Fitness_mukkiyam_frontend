@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { FaCheck, FaWhatsapp, FaPhoneAlt, FaCheckCircle } from 'react-icons/fa';
+import { FaCheck, FaWhatsapp, FaPhoneAlt, FaCheckCircle, FaLock } from 'react-icons/fa';
 import FAQSection from '../../Components/FAQSection';
 import ImageWithFallback from '../../Components/ImageWithFallback';
+import CheckoutModal from '../../Components/CheckoutModal';
+import { useStudioData } from '../../context/useStudioData';
+import { api } from '../../services/api';
 
 const HOW_IT_WORKS = [
   {
@@ -48,7 +51,22 @@ const MEMBER_STORIES = [
 ];
 
 export default function Transformation() {
+  const { pricing } = useStudioData();
+  const [checkoutPkg, setCheckoutPkg] = useState(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const oneMonthPack = pricing.find((p) => p.id === 'transformation-1m') || {
+    id: 'transformation-1m',
+    name: '1 MONTH TRANSFORMATION',
+    duration: '1 Month',
+    price: '₹3,500',
+  };
+  const ninetyDayPack = pricing.find((p) => p.id === 'transformation-90d') || {
+    id: 'transformation-90d',
+    name: '90-DAY TRANSFORMATION',
+    duration: '90 Days',
+    price: '₹6,000',
+  };
   const [errorMsg, setErrorMsg] = useState('');
   const [callbackData, setCallbackData] = useState({
     name: '',
@@ -57,7 +75,7 @@ export default function Transformation() {
     problem: '',
   });
 
-  const handleCallbackSubmit = (e) => {
+  const handleCallbackSubmit = async (e) => {
     e.preventDefault();
     const digits = callbackData.phone.replace(/\D/g, '');
     if (digits.length < 10) {
@@ -65,6 +83,16 @@ export default function Transformation() {
       return;
     }
     setErrorMsg('');
+    try {
+      await api.createInquiry({
+        name: callbackData.name,
+        phone: callbackData.phone,
+        program: `90-Day Transformation (${callbackData.goal})`,
+        message: callbackData.problem,
+      });
+    } catch {
+      // Allow UI confirmation even if offline
+    }
     setFormSubmitted(true);
   };
 
@@ -202,14 +230,24 @@ export default function Transformation() {
                 </ul>
               </div>
 
-              <a
-                href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20start%20the%201%20Month%20Transformation%20with%20Fitness%20Mukkiyam."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 bg-white/10 hover:bg-[#FF5500] text-white font-bold text-center text-sm block transition-colors whitespace-nowrap"
-              >
-                Start 1-Month Plan
-              </a>
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setCheckoutPkg(oneMonthPack)}
+                  className="w-full py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-center text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <FaLock className="text-xs" />
+                  <span>Pay Online &amp; Activate ({oneMonthPack.price})</span>
+                </button>
+                <a
+                  href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20start%20the%201%20Month%20Transformation%20with%20Fitness%20Mukkiyam."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 bg-white/10 hover:bg-[#FF5500] text-white font-bold text-center text-xs block transition-colors whitespace-nowrap"
+                >
+                  Enroll via WhatsApp
+                </a>
+              </div>
             </div>
 
             <div className="bg-white text-[#070707] p-8 flex flex-col justify-between space-y-8">
@@ -251,14 +289,24 @@ export default function Transformation() {
                 </ul>
               </div>
 
-              <a
-                href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20enroll%20in%20the%2090-Day%20Transformation%20at%2050%25%20off%20with%20Fitness%20Mukkiyam."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 bg-[#FF5500] hover:bg-[#070707] text-white font-bold text-center text-sm block transition-colors whitespace-nowrap"
-              >
-                Start 90-Day Transformation
-              </a>
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setCheckoutPkg(ninetyDayPack)}
+                  className="w-full py-3.5 bg-[#FF5500] hover:bg-[#070707] text-white font-bold text-center text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <FaLock className="text-xs" />
+                  <span>Pay Online &amp; Activate ({ninetyDayPack.price})</span>
+                </button>
+                <a
+                  href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20enroll%20in%20the%2090-Day%20Transformation%20at%2050%25%20off%20with%20Fitness%20Mukkiyam."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 border border-black/20 hover:bg-[#070707] hover:text-white text-[#070707] font-bold text-center text-xs block transition-colors whitespace-nowrap"
+                >
+                  Enroll via WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -481,6 +529,12 @@ export default function Transformation() {
       </section>
 
       <FAQSection />
+
+      <CheckoutModal
+        pkg={checkoutPkg}
+        isOpen={Boolean(checkoutPkg)}
+        onClose={() => setCheckoutPkg(null)}
+      />
     </div>
   );
 }

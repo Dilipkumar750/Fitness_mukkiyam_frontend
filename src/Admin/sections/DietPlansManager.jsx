@@ -326,36 +326,61 @@ export default function DietPlansManager({ onNotify, onDataChanged }) {
             {form.meals.map((meal, idx) => (
               <div
                 key={idx}
-                className="p-3 bg-[#141414] border border-white/15 grid grid-cols-1 sm:grid-cols-12 gap-2"
+                className="p-3 bg-[#141414] border border-white/15 space-y-2"
               >
-                <input
-                  type="text"
-                  placeholder="8:30 AM"
-                  value={meal.time}
-                  onChange={(e) => updateMeal(idx, 'time', e.target.value)}
-                  className="sm:col-span-2 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs font-mono text-white"
-                />
-                <input
-                  type="text"
-                  placeholder="Breakfast"
-                  value={meal.slot}
-                  onChange={(e) => updateMeal(idx, 'slot', e.target.value)}
-                  className="sm:col-span-3 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs text-white"
-                />
-                <input
-                  type="text"
-                  placeholder="Meal items..."
-                  value={meal.items}
-                  onChange={(e) => updateMeal(idx, 'items', e.target.value)}
-                  className="sm:col-span-5 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs text-white"
-                />
-                <input
-                  type="text"
-                  placeholder="350 kcal"
-                  value={meal.calories}
-                  onChange={(e) => updateMeal(idx, 'calories', e.target.value)}
-                  className="sm:col-span-2 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs font-mono text-white"
-                />
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <input
+                    type="text"
+                    placeholder="8:30 AM"
+                    value={meal.time}
+                    onChange={(e) => updateMeal(idx, 'time', e.target.value)}
+                    className="sm:col-span-2 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs font-mono text-white"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Breakfast"
+                    value={meal.slot}
+                    onChange={(e) => updateMeal(idx, 'slot', e.target.value)}
+                    className="sm:col-span-3 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs text-white"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Meal items..."
+                    value={meal.items}
+                    onChange={(e) => updateMeal(idx, 'items', e.target.value)}
+                    className="sm:col-span-5 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs text-white"
+                  />
+                  <input
+                    type="text"
+                    placeholder="350 kcal"
+                    value={meal.calories}
+                    onChange={(e) => updateMeal(idx, 'calories', e.target.value)}
+                    className="sm:col-span-2 px-2.5 py-2 bg-[#070707] border border-white/15 text-xs font-mono text-white"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Coach notes (optional)..."
+                    value={meal.notes || ''}
+                    onChange={(e) => updateMeal(idx, 'notes', e.target.value)}
+                    className="flex-1 px-2.5 py-1.5 bg-[#070707] border border-white/15 text-xs text-white"
+                  />
+                  {form.meals.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          meals: prev.meals.filter((_, i) => i !== idx),
+                        }))
+                      }
+                      className="px-2.5 py-1.5 text-xs text-red-400 hover:text-red-300 border border-red-500/30"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>

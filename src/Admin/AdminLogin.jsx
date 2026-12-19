@@ -1,7 +1,25 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaLock, FaArrowLeft, FaBolt } from 'react-icons/fa';
+import { FaLock, FaArrowLeft } from 'react-icons/fa';
 import { api } from '../services/api';
+
+const QUICK_ACCOUNTS = [
+  {
+    label: 'Super Admin',
+    email: 'admin@fitnessmukkiyam.com',
+    pass: 'Admin@123',
+  },
+  {
+    label: 'Manager',
+    email: 'manager@fitnessmukkiyam.com',
+    pass: 'Manager@123',
+  },
+  {
+    label: 'Trainer',
+    email: 'trainer@fitnessmukkiyam.com',
+    pass: 'Trainer@123',
+  },
+];
 
 export default function AdminLogin({ onSuccess }) {
   const [email, setEmail] = useState('admin@fitnessmukkiyam.com');
@@ -27,9 +45,9 @@ export default function AdminLogin({ onSuccess }) {
     }
   };
 
-  const fillDemo = () => {
-    setEmail('admin@fitnessmukkiyam.com');
-    setPassword('Admin@123');
+  const fillAccount = (acct) => {
+    setEmail(acct.email);
+    setPassword(acct.pass);
     setError('');
   };
 
@@ -44,7 +62,9 @@ export default function AdminLogin({ onSuccess }) {
             <FaArrowLeft />
             <span>BACK TO STUDIO</span>
           </Link>
-          <span className="font-mono text-xs font-semibold text-[#FF5500]">ADMIN PORTAL</span>
+          <span className="font-mono text-xs font-semibold text-[#FF5500]">
+            STAFF &amp; ADMIN PORTAL
+          </span>
         </div>
 
         <div className="bg-[#0E0E0E] border border-white/15 p-7 sm:p-9 space-y-6">
@@ -53,10 +73,10 @@ export default function AdminLogin({ onSuccess }) {
               <FaLock />
             </div>
             <h1 className="font-display text-4xl font-extrabold text-white uppercase tracking-tight">
-              Fitness <span className="text-[#FF5500]">Mukkiyam</span> Admin
+              Fitness <span className="text-[#FF5500]">Mukkiyam</span> Portal
             </h1>
             <p className="text-xs sm:text-sm text-neutral-400">
-              Sign in to manage Programs, Pricing, Training Plans, Member Reviews, and Blogs.
+              Sign in as Admin, Manager, or Trainer to manage studio operations.
             </p>
           </div>
 
@@ -72,7 +92,7 @@ export default function AdminLogin({ onSuccess }) {
                 htmlFor="admin-email"
                 className="block font-mono text-xs font-semibold text-neutral-300 mb-1.5"
               >
-                ADMIN EMAIL
+                EMAIL ADDRESS
               </label>
               <input
                 id="admin-email"
@@ -98,7 +118,7 @@ export default function AdminLogin({ onSuccess }) {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter admin password"
+                placeholder="Enter password"
                 className="w-full px-4 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
               />
             </div>
@@ -112,19 +132,22 @@ export default function AdminLogin({ onSuccess }) {
             </button>
           </form>
 
-          <div className="pt-4 border-t border-white/15 flex items-center justify-between gap-3 text-xs">
-            <div className="font-mono text-neutral-400 space-y-0.5">
-              <p className="text-[11px] text-neutral-500">DEFAULT CREDENTIALS</p>
-              <p>admin@fitnessmukkiyam.com / Admin@123</p>
+          <div className="pt-4 border-t border-white/15 space-y-2.5">
+            <p className="font-mono text-[11px] text-neutral-500 uppercase">
+              Quick Fill Role Credentials
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              {QUICK_ACCOUNTS.map((acct) => (
+                <button
+                  key={acct.label}
+                  type="button"
+                  onClick={() => fillAccount(acct)}
+                  className="px-2.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white font-mono text-[11px] font-semibold transition-colors"
+                >
+                  {acct.label}
+                </button>
+              ))}
             </div>
-            <button
-              type="button"
-              onClick={fillDemo}
-              className="px-3 py-2 bg-white/10 hover:bg-[#FF5500] text-white font-mono text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors shrink-0"
-            >
-              <FaBolt className="text-[10px]" />
-              <span>Auto Fill</span>
-            </button>
           </div>
         </div>
       </div>

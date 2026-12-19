@@ -12,7 +12,27 @@ import {
   FaSignOutAlt,
   FaSyncAlt,
   FaExclamationCircle,
+  FaTrash,
+  FaExternalLinkAlt,
+  FaVideo,
 } from 'react-icons/fa';
+
+function getYoutubeEmbedUrl(url = '') {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('youtube.com')) {
+      const id = u.searchParams.get('v');
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+    if (u.hostname.includes('youtu.be')) {
+      const id = u.pathname.replace(/^\//, '');
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
 import { api, getMemberToken, setMemberToken } from '../../services/api';
 import { useStudioData } from '../../context/useStudioData';
 import ImageWithFallback from '../../Components/ImageWithFallback';
@@ -20,6 +40,7 @@ import CheckoutModal from '../../Components/CheckoutModal';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: FaTachometerAlt },
+  { id: 'live-batches', label: 'Live Classes', icon: FaVideo },
   { id: 'workouts', label: 'Workouts & Schedule', icon: FaDumbbell },
   { id: 'diet', label: 'Diet Plan', icon: FaAppleAlt },
   { id: 'progress', label: 'Progress Tracker', icon: FaChartLine },
@@ -43,6 +64,15 @@ export default function MemberDashboard() {
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
   const [checkoutPkg, setCheckoutPkg] = useState(null);
+  const [renewalCategory, setRenewalCategory] = useState('all');
+  const [todayIso] = useState(() => new Date().toISOString().slice(0, 10));
+  const [checkedExercises, setCheckedExercises] = useState({});
+  const [activeVideoKey, setActiveVideoKey] = useState('');
+  const [memberBatches, setMemberBatches] = useState({
+    isActiveMember: false,
+    preferredBatchId: '',
+    batches: [],
+  });
 
   const [progressForm, setProgressForm] = useState(() => ({
     date: new Date().toISOString().slice(0, 10),
@@ -88,8 +118,12 @@ export default function MemberDashboard() {
     setLoading(true);
     setError('');
     try {
-      const res = await api.getMemberDashboard();
+      const [res, batchRes] = await Promise.all([
+        api.getMemberDashboard(),
+        api.getMemberBatches().catch(() => ({ data: null })),
+      ]);
       setData(res.data);
+      if (batchRes?.data) setMemberBatches(batchRes.data);
       hydrateProfileForm(res.data?.member);
     } catch (err) {
       if (err.status === 401) {
@@ -109,11 +143,14 @@ export default function MemberDashboard() {
       return;
     }
     let active = true;
-    api
-      .getMemberDashboard()
-      .then((res) => {
+    Promise.all([
+      api.getMemberDashboard(),
+      api.getMemberBatches().catch(() => ({ data: null })),
+    ])
+      .then(([res, batchRes]) => {
         if (!active) return;
         setData(res.data);
+        if (batchRes?.data) setMemberBatches(batchRes.data);
         hydrateProfileForm(res.data?.member);
       })
       .catch((err) => {
@@ -193,6 +230,40 @@ export default function MemberDashboard() {
     }
   };
 
+  const handleDeleteProgress = async (id) => {
+    try {
+      await api.deleteMemberProgress(id);
+      setToast('Progress entry removed.');
+      loadDashboard();
+    } catch (err) {
+      setError(err.message || 'Failed to remove entry');
+    }
+  };
+
+  const handleDeleteWorkoutLog = async (id) => {
+    try {
+      await api.deleteMemberWorkoutLog(id);
+      setToast('Workout log removed.');
+      loadDashboard();
+    } catch (err) {
+      setError(err.message || 'Failed to remove workout log');
+    }
+  };
+
+  const toggleExerciseCheck = (key) => {
+    setCheckedExercises((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleSelectPreferredBatch = async (batchId) => {
+    try {
+      await api.updateMemberProfile({ preferredBatchId: batchId });
+      setMemberBatches((prev) => ({ ...prev, preferredBatchId: batchId }));
+      setToast('Preferred daily live batch saved!');
+    } catch (err) {
+      setError(err.message || 'Could not save preferred batch');
+    }
+  };
+
   if (loading && !data) {
     return (
       <div className="min-h-[70vh] bg-[#070707] text-white flex items-center justify-center font-mono text-xs text-neutral-400">
@@ -209,6 +280,16 @@ export default function MemberDashboard() {
   const progressLogs = data?.progressLogs || [];
   const workoutLogs = data?.workoutLogs || [];
 
+  const purchasedPackages = member.purchasedPackages || [];
+  const bmiValue =
+    member.heightCm && member.weightKg
+      ? (member.weightKg / Math.pow(member.heightCm / 100, 2)).toFixed(1)
+      : null;
+  const startingWeight =
+    progressLogs.length > 0 ? progressLogs[progressLogs.length - 1].weightKg : null;
+  const weightDelta =
+    startingWeight && member.weightKg ? (member.weightKg - startingWeight).toFixed(1) : null;
+
   const durationPct =
     membership.durationDays > 0
       ? Math.min(100, Math.max(0, Math.round((membership.daysRemaining / membership.durationDays) * 100)))
@@ -216,6 +297,11 @@ export default function MemberDashboard() {
 
   const renewalPackage =
     pricing.find((p) => p.id === membership.packageId) || pricing[0] || null;
+
+  const renewalOptions =
+    renewalCategory === 'all'
+      ? pricing
+      : pricing.filter((p) => p.category === renewalCategory);
 
   return (
     <div className="bg-[#070707] text-white min-h-screen py-10 lg:py-14">
@@ -358,10 +444,15 @@ export default function MemberDashboard() {
                 <p className="font-mono text-xs text-neutral-400">BODY WEIGHT PROGRESS</p>
                 <p className="font-display text-3xl font-extrabold text-white tabular-nums">
                   {member.weightKg ? `${member.weightKg} kg` : 'Not logged'}
+                  {weightDelta !== null && (
+                    <span className="text-sm font-mono text-[#FF5500] ml-2">
+                      ({Number(weightDelta) > 0 ? `+${weightDelta}` : weightDelta} kg)
+                    </span>
+                  )}
                 </p>
                 <p className="text-xs text-neutral-400">
                   Target: {member.targetWeightKg ? `${member.targetWeightKg} kg` : 'Set in Profile'} ·{' '}
-                  {progressLogs.length} check-ins
+                  {bmiValue ? `BMI ${bmiValue}` : `${progressLogs.length} check-ins`}
                 </p>
                 <button
                   type="button"
@@ -371,6 +462,63 @@ export default function MemberDashboard() {
                   Log Today&apos;s Weight
                 </button>
               </div>
+            </div>
+
+            {/* Purchased Training Packages */}
+            <div className="bg-[#0E0E0E] border border-white/15">
+              <div className="px-6 py-4 border-b border-white/15 bg-[#141414] flex items-center justify-between">
+                <h2 className="font-display text-2xl font-bold text-white">
+                  Purchased Training Packages
+                </h2>
+                <span className="font-mono text-xs text-neutral-400">
+                  {purchasedPackages.length} PACKAGE(S)
+                </span>
+              </div>
+              {purchasedPackages.length === 0 ? (
+                <div className="p-6 text-xs text-neutral-400 flex flex-wrap items-center justify-between gap-4">
+                  <span>No training packages purchased yet.</span>
+                  <Link
+                    to="/pricing"
+                    className="px-4 py-2 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold"
+                  >
+                    Browse Packages
+                  </Link>
+                </div>
+              ) : (
+                <div className="divide-y divide-white/10">
+                  {purchasedPackages.map((pkgItem, idx) => (
+                    <div
+                      key={`${pkgItem.packageId}-${idx}`}
+                      className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs"
+                    >
+                      <div>
+                        <p className="font-mono text-[11px] text-[#FF5500] uppercase">
+                          {pkgItem.category || 'workout'} · {pkgItem.durationDays} DAYS
+                        </p>
+                        <p className="font-display text-2xl font-bold text-white">
+                          {pkgItem.packageName}
+                        </p>
+                        <p className="font-mono text-neutral-400">
+                          Purchased: {pkgItem.purchasedAt ? new Date(pkgItem.purchasedAt).toLocaleDateString() : '—'}
+                          {pkgItem.expiresAt
+                            ? ` · Valid until ${new Date(pkgItem.expiresAt).toLocaleDateString()}`
+                            : ''}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono font-bold text-white">₹{pkgItem.amountPaid}</span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('workouts')}
+                          className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white font-bold"
+                        >
+                          Access Plan
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {membership.status !== 'active' && (
@@ -392,6 +540,96 @@ export default function MemberDashboard() {
                 </Link>
               </div>
             )}
+          </div>
+        )}
+
+        {/* TAB: LIVE CLASSES & ZOOM BATCHES */}
+        {activeTab === 'live-batches' && (
+          <div className="space-y-6">
+            <div className="bg-[#0E0E0E] border border-white/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                  MON–SUN · ALL 7 DAYS LIVE ON ZOOM
+                </p>
+                <h2 className="font-display text-3xl font-extrabold text-white mt-1">
+                  Daily Interactive Live Batches
+                </h2>
+                <p className="text-xs text-neutral-400 mt-1">
+                  {memberBatches.isActiveMember
+                    ? 'Your membership is active. Select your preferred batch and click Join Live Class.'
+                    : 'Activate a training package to unlock direct Zoom room links for all 11 daily batches.'}
+                </p>
+              </div>
+              {!memberBatches.isActiveMember && (
+                <Link
+                  to="/pricing"
+                  className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold shrink-0"
+                >
+                  Activate Membership
+                </Link>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-white/15 divide-y md:divide-y-0 md:divide-x divide-white/15 bg-[#0E0E0E]">
+              {(memberBatches.batches || []).map((b) => {
+                const isPreferred = memberBatches.preferredBatchId === b.id;
+                return (
+                  <div
+                    key={b.id}
+                    className={`p-5 flex flex-col justify-between space-y-4 border-b border-white/15 ${
+                      isPreferred ? 'bg-[#16120F]' : ''
+                    }`}
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between font-mono text-xs">
+                        <span className="font-bold text-[#FF5500]">{b.time}</span>
+                        <span className="uppercase text-[10px] text-neutral-400">
+                          {b.period} · {b.batch}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-2xl font-bold text-white">{b.name}</h3>
+                      <p className="text-xs text-neutral-400">
+                        {b.coach} · {b.level} · {b.intensity}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-white/10 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectPreferredBatch(b.id)}
+                        className={`px-3 py-2 text-xs font-bold border transition-colors ${
+                          isPreferred
+                            ? 'bg-[#FF5500]/20 border-[#FF5500] text-[#FF5500]'
+                            : 'border-white/20 text-neutral-300 hover:border-white'
+                        }`}
+                      >
+                        {isPreferred ? '✓ My Batch' : 'Set Preferred'}
+                      </button>
+
+                      {b.meetingLink ? (
+                        <a
+                          href={b.meetingLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 py-2 px-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold text-center inline-flex items-center justify-center gap-1.5 transition-colors"
+                        >
+                          <FaVideo className="text-[11px]" />
+                          <span>Join Live Class</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('payments')}
+                          className="flex-1 py-2 px-3 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold text-center transition-colors"
+                        >
+                          Unlock Link
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -422,7 +660,15 @@ export default function MemberDashboard() {
                   </div>
 
                   <div className="space-y-6">
-                    {(plan.schedule || []).map((dayObj, dIdx) => (
+                    {(plan.schedule || []).map((dayObj, dIdx) => {
+                      const isDoneToday = workoutLogs.some(
+                        (l) =>
+                          l.workoutPlanId === plan.id &&
+                          l.day === dayObj.day &&
+                          l.completedDate === todayIso &&
+                          l.status === 'completed'
+                      );
+                      return (
                       <div key={`${dayObj.day}-${dIdx}`} className="border border-white/15 bg-[#111111]">
                         <div className="px-5 py-4 border-b border-white/15 flex flex-wrap items-center justify-between gap-3 bg-[#161616]">
                           <div>
@@ -436,24 +682,43 @@ export default function MemberDashboard() {
                           <button
                             type="button"
                             onClick={() => handleLogWorkout(plan, dayObj)}
-                            className="px-4 py-2 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                            className={`px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
+                              isDoneToday
+                                ? 'bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white'
+                                : 'bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white'
+                            }`}
                           >
                             <FaCheckCircle />
-                            <span>Mark Day Completed</span>
+                            <span>{isDoneToday ? 'Completed Today (Log Again)' : 'Mark Day Completed'}</span>
                           </button>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15">
-                          {(dayObj.exercises || []).map((ex, eIdx) => (
-                            <div key={`${ex.name}-${eIdx}`} className="p-5 flex flex-col justify-between space-y-4">
+                          {(dayObj.exercises || []).map((ex, eIdx) => {
+                            const exKey = `${plan.id}-${dayObj.day}-${eIdx}`;
+                            const isChecked = Boolean(checkedExercises[exKey]);
+                            const embedUrl = getYoutubeEmbedUrl(ex.videoUrl);
+                            const showInlineVideo = activeVideoKey === exKey && embedUrl;
+
+                            return (
+                            <div key={exKey} className="p-5 flex flex-col justify-between space-y-4">
                               <div className="space-y-3">
                                 <div className="aspect-[16/9] bg-[#070707] border border-white/10 overflow-hidden">
-                                  <ImageWithFallback
-                                    src={ex.image}
-                                    alt={ex.name}
-                                    fallbackTitle={ex.name}
-                                    className="w-full h-full object-cover"
-                                  />
+                                  {showInlineVideo ? (
+                                    <iframe
+                                      src={embedUrl}
+                                      title={ex.name}
+                                      className="w-full h-full"
+                                      allowFullScreen
+                                    />
+                                  ) : (
+                                    <ImageWithFallback
+                                      src={ex.image}
+                                      alt={ex.name}
+                                      fallbackTitle={ex.name}
+                                      className="w-full h-full object-cover"
+                                    />
+                                  )}
                                 </div>
                                 <div className="flex items-center justify-between font-mono text-[11px] text-[#FF5500]">
                                   <span>
@@ -461,28 +726,58 @@ export default function MemberDashboard() {
                                   </span>
                                   <span className="text-neutral-400">REST {ex.rest}</span>
                                 </div>
-                                <h4 className="font-display text-2xl font-bold text-white">{ex.name}</h4>
+                                <div className="flex items-start justify-between gap-2">
+                                  <h4 className="font-display text-2xl font-bold text-white">{ex.name}</h4>
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleExerciseCheck(exKey)}
+                                    className={`px-2.5 py-1 text-[10px] font-mono uppercase border shrink-0 ${
+                                      isChecked
+                                        ? 'bg-emerald-600/20 border-emerald-500/40 text-emerald-300'
+                                        : 'bg-white/5 border-white/15 text-neutral-400 hover:text-white'
+                                    }`}
+                                  >
+                                    {isChecked ? '✓ Done' : 'Mark Done'}
+                                  </button>
+                                </div>
                                 <p className="text-xs text-neutral-300 leading-relaxed">
                                   {ex.instructions}
                                 </p>
                               </div>
 
                               {ex.videoUrl && (
-                                <a
-                                  href={ex.videoUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="py-2.5 px-3 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
-                                >
-                                  <FaPlayCircle />
-                                  <span>Watch Exercise Video</span>
-                                </a>
+                                <div className="flex gap-2">
+                                  {embedUrl && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setActiveVideoKey(showInlineVideo ? '' : exKey)
+                                      }
+                                      className="flex-1 py-2.5 px-3 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                                    >
+                                      <FaPlayCircle />
+                                      <span>{showInlineVideo ? 'Hide Video' : 'Play Video'}</span>
+                                    </button>
+                                  )}
+                                  <a
+                                    href={ex.videoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="py-2.5 px-3 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                                    title="Open in new tab"
+                                  >
+                                    <FaExternalLinkAlt className="text-[10px]" />
+                                    {!embedUrl && <span>Watch Video</span>}
+                                  </a>
+                                </div>
                               )}
                             </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               ))
@@ -505,6 +800,7 @@ export default function MemberDashboard() {
                       <th className="py-3 px-5">DAY / SESSION</th>
                       <th className="py-3 px-5">DURATION</th>
                       <th className="py-3 px-5">STATUS</th>
+                      <th className="py-3 px-5 text-right">ACTION</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
@@ -525,11 +821,21 @@ export default function MemberDashboard() {
                             {log.status}
                           </span>
                         </td>
+                        <td className="py-3 px-5 text-right">
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteWorkoutLog(log.id)}
+                            className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors"
+                            title="Delete workout log"
+                          >
+                            <FaTrash />
+                          </button>
+                        </td>
                       </tr>
                     ))}
                     {workoutLogs.length === 0 && (
                       <tr>
-                        <td colSpan="5" className="py-6 text-center text-xs text-neutral-500">
+                        <td colSpan="6" className="py-6 text-center text-xs text-neutral-500">
                           No completed workouts logged yet. Click &ldquo;Mark Day Completed&rdquo; above after finishing a session.
                         </td>
                       </tr>
@@ -729,6 +1035,7 @@ export default function MemberDashboard() {
                       <th className="py-3 px-4">BODY FAT</th>
                       <th className="py-3 px-4">ENERGY</th>
                       <th className="py-3 px-4">NOTES</th>
+                      <th className="py-3 px-4 text-right">ACTION</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
@@ -744,6 +1051,16 @@ export default function MemberDashboard() {
                         </td>
                         <td className="py-3 px-4 text-neutral-300">{log.energyLevel}</td>
                         <td className="py-3 px-4 text-neutral-400">{log.notes || '—'}</td>
+                        <td className="py-3 px-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteProgress(log.id)}
+                            className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors"
+                            title="Delete progress entry"
+                          >
+                            <FaTrash />
+                          </button>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -766,9 +1083,28 @@ export default function MemberDashboard() {
                     One-time fixed-duration checkout via Razorpay (UPI, Cards, Netbanking, Wallets). No recurring auto-debit.
                   </p>
                 </div>
+                <div className="inline-flex border border-white/15 bg-[#141414]">
+                  {[
+                    { id: 'all', label: 'All' },
+                    { id: 'workout', label: 'Workout' },
+                    { id: 'transformation', label: 'Workout + Diet' },
+                    { id: 'family', label: 'Family' },
+                  ].map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setRenewalCategory(cat.id)}
+                      className={`px-3 py-2 text-xs font-semibold ${
+                        renewalCategory === cat.id ? 'bg-[#FF5500] text-white' : 'text-neutral-300'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {pricing.slice(0, 4).map((pkg) => (
+                {renewalOptions.map((pkg) => (
                   <div
                     key={pkg.id}
                     className="p-4 bg-[#141414] border border-white/15 flex flex-col justify-between space-y-3"
@@ -785,7 +1121,7 @@ export default function MemberDashboard() {
                       onClick={() => setCheckoutPkg(pkg)}
                       className="w-full py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
                     >
-                      Pay &amp; {membership.status === 'active' ? 'Extend' : 'Activate'}
+                      Pay &amp; {membership.status === 'active' ? 'Extend / Upgrade' : 'Activate'}
                     </button>
                   </div>
                 ))}

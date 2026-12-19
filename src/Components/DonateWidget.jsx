@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FaHeart, FaCheckCircle, FaWhatsapp, FaShieldAlt } from 'react-icons/fa';
 import { DONATION_TIERS } from '../data/programmingData';
+import { api } from '../services/api';
 
 const BENEFICIARY_GROUPS = [
   'Senior Citizens Mobility & Yoga',
@@ -28,7 +29,7 @@ export default function DonateWidget({ compact = false }) {
     setErrorMsg('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!finalAmount || Number.isNaN(finalAmount) || finalAmount < 100) {
       setErrorMsg('Please select or enter a minimum contribution of ₹100.');
@@ -45,6 +46,16 @@ export default function DonateWidget({ compact = false }) {
 
     setErrorMsg('');
     const code = `FM-FUND-${String(finalAmount).padStart(4, '0')}-${Math.floor(100 + Math.random() * 900)}`;
+    try {
+      await api.createInquiry({
+        name: donorName.trim(),
+        phone: donorContact.trim(),
+        program: `Community Access Fund (${frequency === 'monthly' ? 'Monthly' : 'One-Time'} ₹${finalAmount})`,
+        message: `Ref: ${code} · Beneficiary: ${beneficiary}`,
+      });
+    } catch {
+      // Allow pledge confirmation even if offline
+    }
     setPledgeRef(code);
   };
 

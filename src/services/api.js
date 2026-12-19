@@ -82,6 +82,15 @@ export const api = {
   me: () => request('/auth/me'),
   getDashboard: () => request('/dashboard'),
 
+  // Staff / User Creation (Super Admin only)
+  getUsers: () => request('/users'),
+  createUser: (payload) => request('/users', { method: 'POST', body: JSON.stringify(payload) }),
+  updateUser: (id, payload) =>
+    request(`/users/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  toggleUserStatus: (id, isEnabled) =>
+    request(`/users/${id}/status`, { method: 'PATCH', body: JSON.stringify({ isEnabled }) }),
+  deleteUser: (id) => request(`/users/${id}`, { method: 'DELETE' }),
+
   // Member Auth & Portal
   registerMember: (payload) =>
     request('/members/register', { method: 'POST', body: JSON.stringify(payload) }, 'member'),
@@ -92,8 +101,12 @@ export const api = {
     request('/members/me', { method: 'PUT', body: JSON.stringify(payload) }, 'member'),
   addMemberProgress: (payload) =>
     request('/members/me/progress', { method: 'POST', body: JSON.stringify(payload) }, 'member'),
+  deleteMemberProgress: (id) =>
+    request(`/members/me/progress/${id}`, { method: 'DELETE' }, 'member'),
   addMemberWorkoutLog: (payload) =>
     request('/members/me/workouts', { method: 'POST', body: JSON.stringify(payload) }, 'member'),
+  deleteMemberWorkoutLog: (id) =>
+    request(`/members/me/workouts/${id}`, { method: 'DELETE' }, 'member'),
 
   // Payments (Member Checkout + Admin Reports)
   createPaymentOrder: (payload) =>
@@ -104,6 +117,7 @@ export const api = {
     request('/payments/fail', { method: 'POST', body: JSON.stringify(payload) }, 'member'),
   getMyPayments: () => request('/payments/my', {}, 'member'),
   getAllPaymentsAdmin: () => request('/payments', {}, 'admin'),
+  deletePaymentAdmin: (id) => request(`/payments/${id}`, { method: 'DELETE' }, 'admin'),
 
   // Admin Members Management
   getAdminMembers: () => request('/admin/members'),
@@ -129,6 +143,18 @@ export const api = {
   updateDietPlan: (id, payload) =>
     request(`/diet-plans/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteDietPlan: (id) => request(`/diet-plans/${id}`, { method: 'DELETE' }),
+
+  // Live Class Batches
+  getBatches: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return request(`/batches${qs ? `?${qs}` : ''}`);
+  },
+  getMemberBatches: () => request('/batches/member', {}, 'member'),
+  createBatch: (payload) =>
+    request('/batches', { method: 'POST', body: JSON.stringify(payload) }),
+  updateBatch: (id, payload) =>
+    request(`/batches/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteBatch: (id) => request(`/batches/${id}`, { method: 'DELETE' }),
 
   // Programs
   getPrograms: (params = {}) => {

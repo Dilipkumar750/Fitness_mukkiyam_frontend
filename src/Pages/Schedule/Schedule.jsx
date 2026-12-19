@@ -1,111 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaWhatsapp, FaVideo, FaArrowRight } from 'react-icons/fa';
-
-const MORNING_CLASSES = [
-  {
-    time: '5:00 AM – 6:00 AM',
-    name: 'Early Bird HIIT & Cardio Kick',
-    category: 'hiit',
-    coach: 'Coach Mamta B.',
-    batch: 'Batch #1',
-    intensity: 'High',
-    level: 'All Levels',
-  },
-  {
-    time: '6:00 AM – 7:00 AM',
-    name: 'Full Body Functional Strength',
-    category: 'strength',
-    coach: 'Coach Pankaj K.',
-    batch: 'Batch #2',
-    intensity: 'Medium–High',
-    level: 'Intermediate',
-  },
-  {
-    time: '7:00 AM – 8:00 AM',
-    name: 'Morning Power Yoga & Surya Namaskar',
-    category: 'yoga',
-    coach: 'Coach Mamta B.',
-    batch: 'Batch #3',
-    intensity: 'Moderate',
-    level: 'Beginner Friendly',
-  },
-  {
-    time: '8:00 AM – 9:00 AM',
-    name: 'Metabolic Fat Blast Circuit',
-    category: 'hiit',
-    coach: 'Coach Puja V.',
-    batch: 'Batch #4',
-    intensity: 'High',
-    level: 'All Levels',
-  },
-  {
-    time: '9:00 AM – 10:00 AM',
-    name: 'Bolly-Bhangra Zumba Dance Fit',
-    category: 'zumba',
-    coach: 'Coach Sneha P.',
-    batch: 'Batch #5',
-    intensity: 'High Energy',
-    level: 'Fun & Beginner',
-  },
-  {
-    time: '10:30 AM – 11:30 AM',
-    name: 'Postural Alignment & Gentle Yoga',
-    category: 'yoga',
-    coach: 'Coach Mamta B.',
-    batch: 'Batch #6',
-    intensity: 'Low Impact',
-    level: 'Desk Workers & Seniors',
-  },
-];
-
-const EVENING_CLASSES = [
-  {
-    time: '4:00 PM – 5:00 PM',
-    name: 'Core Rebuild & Mat Pilates',
-    category: 'strength',
-    coach: 'Coach Puja V.',
-    batch: 'Batch #7',
-    intensity: 'Moderate',
-    level: 'Post-Pregnancy & Beginners',
-  },
-  {
-    time: '5:00 PM – 6:00 PM',
-    name: 'Step Aerobics & Stamina Builder',
-    category: 'hiit',
-    coach: 'Coach Rahul M.',
-    batch: 'Batch #8',
-    intensity: 'Medium–High',
-    level: 'All Levels',
-  },
-  {
-    time: '6:00 PM – 7:00 PM',
-    name: 'Calisthenics & Joint Strength',
-    category: 'strength',
-    coach: 'Coach Pankaj K.',
-    batch: 'Batch #9',
-    intensity: 'High',
-    level: 'Intermediate',
-  },
-  {
-    time: '7:00 PM – 8:00 PM',
-    name: 'Evening High-Intensity Shred',
-    category: 'hiit',
-    coach: 'Coach Puja V.',
-    batch: 'Batch #10',
-    intensity: 'High',
-    level: 'All Levels',
-  },
-  {
-    time: '8:00 PM – 9:00 PM',
-    name: 'Deep Spine Release & Yin Yoga',
-    category: 'yoga',
-    coach: 'Coach Mamta B.',
-    batch: 'Batch #11',
-    intensity: 'Restorative',
-    level: 'Stress Relief & Sleep',
-  },
-];
+import { useStudioData } from '../../context/useStudioData';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Batches' },
@@ -116,13 +12,17 @@ const CATEGORIES = [
 ];
 
 export default function Schedule() {
+  const { batches } = useStudioData();
   const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const morningClasses = batches.filter((b) => b.period === 'morning');
+  const eveningClasses = batches.filter((b) => b.period === 'evening');
 
   const filterList = (list) =>
     selectedCategory === 'all' ? list : list.filter((item) => item.category === selectedCategory);
 
-  const morningFiltered = filterList(MORNING_CLASSES);
-  const eveningFiltered = filterList(EVENING_CLASSES);
+  const morningFiltered = filterList(morningClasses);
+  const eveningFiltered = filterList(eveningClasses);
 
   const getBookingUrl = (className, time) => {
     const text = `Hi Fitness Mukkiyam! I want to book a class for ${className} (${time}).`;

@@ -137,6 +137,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/login" className="hover:text-white transition-colors">
+                  Member Portal
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="hover:text-white transition-colors">
                   About Fitness Mukkiyam
                 </Link>

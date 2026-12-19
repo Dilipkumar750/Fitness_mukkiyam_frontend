@@ -1,11 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaUserShield, FaBolt, FaArrowRight } from 'react-icons/fa';
-import { api, setMemberToken } from '../../services/api';
+import { api, getMemberToken, setMemberToken } from '../../services/api';
 
 export default function MemberAuth({ initialMode = 'login' }) {
   const navigate = useNavigate();
   const [mode, setMode] = useState(initialMode);
+
+  useEffect(() => {
+    if (getMemberToken()) {
+      navigate('/member', { replace: true });
+    }
+  }, [navigate]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [form, setForm] = useState({

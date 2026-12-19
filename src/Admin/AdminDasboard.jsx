@@ -10,6 +10,7 @@ import {
   FaSyncAlt,
   FaTrash,
   FaUsers,
+  FaUserShield,
   FaRupeeSign,
   FaRunning,
 } from 'react-icons/fa';
@@ -21,7 +22,15 @@ const INQUIRY_STATUS_STYLES = {
   enrolled: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
 };
 
-export default function AdminDashboard({ onNavigate, onNotify, onDashboardData }) {
+export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDashboardData }) {
+  const isSuperAdmin = Boolean(adminUser?.isSuperAdmin || adminUser?.role === 'admin');
+  const allowedPermissions = Array.isArray(adminUser?.permissions) ? adminUser.permissions : [];
+  const hasAccess = (tabId) => {
+    if (!tabId) return false;
+    if (isSuperAdmin) return true;
+    if (tabId === 'users') return false;
+    return allowedPermissions.includes(tabId);
+  };
   const [stats, setStats] = useState(null);
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -91,6 +100,17 @@ export default function AdminDashboard({ onNavigate, onNotify, onDashboardData }
 
   const counts = stats?.counts || {};
   const kpiCards = [
+    ...(isSuperAdmin
+      ? [
+          {
+            label: 'Staff Users',
+            value: counts.users ?? '—',
+            sub: `${counts.enabledUsers ?? 0} enabled logins`,
+            icon: FaUserShield,
+            tab: 'users',
+          },
+        ]
+      : []),
     {
       label: 'Members',
       value: counts.members ?? '—',
@@ -209,7 +229,7 @@ export default function AdminDashboard({ onNavigate, onNotify, onDashboardData }
                   {card.value}
                 </p>
                 <p className="font-mono text-xs text-neutral-400 pt-1">{card.sub}</p>
-                {card.tab && (
+                {card.tab && hasAccess(card.tab) && (
                   <button
                     type="button"
                     onClick={() => onNavigate(card.tab)}
@@ -239,7 +259,9 @@ export default function AdminDashboard({ onNavigate, onNotify, onDashboardData }
         </div>
         <div className="flex flex-wrap gap-2.5">
           {[
+            { id: 'users', label: '+ User Creation' },
             { id: 'members', label: '+ Members' },
+            { id: 'batches', label: '+ Live Batches' },
             { id: 'workout-plans', label: '+ Workout Plans' },
             { id: 'diet-plans', label: '+ Diet Plans' },
             { id: 'payments', label: 'Payments' },
@@ -248,7 +270,9 @@ export default function AdminDashboard({ onNavigate, onNotify, onDashboardData }
             { id: 'training-plans', label: '+ Training Plans' },
             { id: 'reviews', label: '+ Reviews' },
             { id: 'blogs', label: '+ Blogs' },
-          ].map((btn) => (
+          ]
+            .filter((btn) => hasAccess(btn.id))
+            .map((btn) => (
             <button
               key={btn.id}
               type="button"

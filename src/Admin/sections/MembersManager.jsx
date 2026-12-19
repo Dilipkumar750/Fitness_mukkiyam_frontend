@@ -438,6 +438,30 @@ export default function MembersManager({ onNotify, onDataChanged }) {
       >
         {editForm && (
           <form onSubmit={handleSaveManage} className="space-y-6">
+            {editMember && (
+              <div className="p-3.5 bg-[#141414] border border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <span className="text-neutral-300">
+                  Start:{' '}
+                  <strong className="text-white">
+                    {editMember.membership?.startDate
+                      ? new Date(editMember.membership.startDate).toLocaleDateString()
+                      : '—'}
+                  </strong>
+                </span>
+                <span className="text-neutral-300">
+                  Expiry:{' '}
+                  <strong className="text-[#FF5500]">
+                    {editMember.membership?.endDate
+                      ? new Date(editMember.membership.endDate).toLocaleDateString()
+                      : 'Not set'}
+                  </strong>
+                </span>
+                <span className="text-neutral-300">
+                  Remaining: <strong className="text-white">{editMember.membership?.daysRemaining ?? 0} days</strong>
+                </span>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className="block font-mono text-[11px] text-neutral-400 mb-1">STATUS</label>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { StudioDataContext } from './useStudioData';
 import {
+  DEFAULT_BATCHES,
   DEFAULT_BLOGS,
   DEFAULT_PRICING,
   DEFAULT_PROGRAMS,
@@ -10,14 +11,15 @@ import {
 } from '../data/studioDefaults';
 
 async function fetchAllStudioCollections() {
-  const [progRes, priceRes, planRes, revRes, blogRes] = await Promise.all([
+  const [progRes, priceRes, planRes, revRes, blogRes, batchRes] = await Promise.all([
     api.getPrograms(),
     api.getPricing(),
     api.getTrainingPlans(),
     api.getReviews(),
     api.getBlogs(),
+    api.getBatches(),
   ]);
-  return { progRes, priceRes, planRes, revRes, blogRes };
+  return { progRes, priceRes, planRes, revRes, blogRes, batchRes };
 }
 
 export function StudioDataProvider({ children }) {
@@ -26,18 +28,23 @@ export function StudioDataProvider({ children }) {
   const [trainingPlans, setTrainingPlans] = useState(DEFAULT_TRAINING_PLANS);
   const [reviews, setReviews] = useState(DEFAULT_REVIEWS);
   const [blogs, setBlogs] = useState(DEFAULT_BLOGS);
+  const [batches, setBatches] = useState(DEFAULT_BATCHES);
   const [apiConnected, setApiConnected] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const applyStudioData = useCallback(({ progRes, priceRes, planRes, revRes, blogRes }) => {
-    if (Array.isArray(progRes?.data)) setPrograms(progRes.data);
-    if (Array.isArray(priceRes?.data)) setPricing(priceRes.data);
-    if (Array.isArray(planRes?.data)) setTrainingPlans(planRes.data);
-    if (Array.isArray(revRes?.data)) setReviews(revRes.data);
-    if (Array.isArray(blogRes?.data)) setBlogs(blogRes.data);
-    setApiConnected(true);
-    setLoading(false);
-  }, []);
+  const applyStudioData = useCallback(
+    ({ progRes, priceRes, planRes, revRes, blogRes, batchRes }) => {
+      if (Array.isArray(progRes?.data)) setPrograms(progRes.data);
+      if (Array.isArray(priceRes?.data)) setPricing(priceRes.data);
+      if (Array.isArray(planRes?.data)) setTrainingPlans(planRes.data);
+      if (Array.isArray(revRes?.data)) setReviews(revRes.data);
+      if (Array.isArray(blogRes?.data)) setBlogs(blogRes.data);
+      if (Array.isArray(batchRes?.data)) setBatches(batchRes.data);
+      setApiConnected(true);
+      setLoading(false);
+    },
+    []
+  );
 
   const refreshStudioData = useCallback(async () => {
     try {
@@ -74,6 +81,7 @@ export function StudioDataProvider({ children }) {
         trainingPlans,
         reviews,
         blogs,
+        batches,
         apiConnected,
         loading,
         refreshStudioData,

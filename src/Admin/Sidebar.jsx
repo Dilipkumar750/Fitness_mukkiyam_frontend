@@ -4,14 +4,25 @@ import { ADMIN_NAV_ITEMS } from './adminNav';
 export default function Sidebar({
   activeTab,
   onSelectTab,
-  adminEmail,
+  adminUser,
   onLogout,
   counts = {},
   mobileOpen = false,
   onCloseMobile,
 }) {
+  const isSuperAdmin = Boolean(adminUser?.isSuperAdmin || adminUser?.role === 'admin');
+  const allowedPermissions = Array.isArray(adminUser?.permissions) ? adminUser.permissions : [];
+
+  const visibleNavItems = ADMIN_NAV_ITEMS.filter((item) => {
+    if (item.superAdminOnly) return isSuperAdmin;
+    if (isSuperAdmin) return true;
+    return allowedPermissions.includes(item.id);
+  });
+
   const countMap = {
+    users: counts.users,
     members: counts.members,
+    batches: counts.batches,
     'workout-plans': counts.workoutPlans,
     'diet-plans': counts.dietPlans,
     payments: counts.payments,
@@ -36,7 +47,7 @@ export default function Sidebar({
             Fitness <span className="text-[#FF5500]">Mukkiyam</span>
           </span>
           <span className="font-mono text-[10px] tracking-widest text-neutral-400 uppercase">
-            Studio Admin CMS
+            {adminUser?.role ? `${adminUser.role} Portal` : 'Studio Admin CMS'}
           </span>
         </div>
         {onCloseMobile && (
@@ -56,7 +67,7 @@ export default function Sidebar({
         <p className="px-3 pb-2 font-mono text-[10px] font-semibold tracking-wider text-neutral-500 uppercase">
           Management
         </p>
-        {ADMIN_NAV_ITEMS.map((item) => {
+        {visibleNavItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
           const badge = countMap[item.id];
@@ -79,9 +90,7 @@ export default function Sidebar({
               {typeof badge === 'number' && (
                 <span
                   className={`font-mono text-[11px] px-2 py-0.5 tabular-nums ${
-                    isActive
-                      ? 'bg-black/25 text-white'
-                      : 'bg-white/10 text-neutral-300'
+                    isActive ? 'bg-black/25 text-white' : 'bg-white/10 text-neutral-300'
                   }`}
                 >
                   {badge}
@@ -106,9 +115,11 @@ export default function Sidebar({
 
         <div className="flex items-center justify-between gap-2 pt-1">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] text-neutral-500 uppercase">Signed In</p>
+            <p className="font-mono text-[10px] text-[#FF5500] uppercase">
+              {adminUser?.role || 'admin'}
+            </p>
             <p className="text-xs text-neutral-200 truncate font-medium">
-              {adminEmail || 'admin@fitnessmukkiyam.com'}
+              {adminUser?.email || 'admin@fitnessmukkiyam.com'}
             </p>
           </div>
           <button
@@ -126,12 +137,10 @@ export default function Sidebar({
 
   return (
     <>
-      {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 min-h-screen sticky top-0 h-screen">
         {sidebarBody}
       </aside>
 
-      {/* Mobile Drawer Sidebar */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div

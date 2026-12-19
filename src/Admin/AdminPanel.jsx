@@ -16,6 +16,8 @@ import MembersManager from './sections/MembersManager';
 import WorkoutPlansManager from './sections/WorkoutPlansManager';
 import DietPlansManager from './sections/DietPlansManager';
 import PaymentsManager from './sections/PaymentsManager';
+import UsersManager from './sections/UsersManager';
+import BatchesManager from './sections/BatchesManager';
 
 const VALID_TABS = new Set(ADMIN_NAV_ITEMS.map((item) => item.id));
 
@@ -119,6 +121,19 @@ export default function AdminPanel() {
     if (dashData?.counts) setCounts(dashData.counts);
   }, []);
 
+  const canAccessSection = useCallback(
+    (tabId) => {
+      if (!adminUser) return false;
+      if (adminUser.isSuperAdmin || adminUser.role === 'admin') return true;
+      if (tabId === 'users') return false;
+      const allowed = Array.isArray(adminUser.permissions) ? adminUser.permissions : [];
+      return allowed.includes(tabId);
+    },
+    [adminUser]
+  );
+
+  const effectiveTab = canAccessSection(activeTab) ? activeTab : 'dashboard';
+
   if (checkingAuth) {
     return (
       <div className="min-h-screen bg-[#070707] text-white flex items-center justify-center font-mono text-xs text-neutral-400">
@@ -134,9 +149,9 @@ export default function AdminPanel() {
   return (
     <div className="min-h-screen bg-[#070707] text-white flex">
       <Sidebar
-        activeTab={activeTab}
+        activeTab={effectiveTab}
         onSelectTab={handleSelectTab}
-        adminEmail={adminUser.email}
+        adminUser={adminUser}
         onLogout={handleLogout}
         counts={counts}
         mobileOpen={mobileSidebarOpen}
@@ -157,11 +172,14 @@ export default function AdminPanel() {
             </button>
             <span className="font-mono text-xs text-neutral-400 uppercase">
               /admin
-              {activeTab !== 'dashboard' ? ` / ${activeTab}` : ' / dashboard'}
+              {effectiveTab !== 'dashboard' ? ` / ${effectiveTab}` : ' / dashboard'}
             </span>
           </div>
 
           <div className="flex items-center gap-3">
+            <span className="hidden sm:inline-flex px-3 py-1.5 bg-white/5 border border-white/15 font-mono text-[11px] text-neutral-200 uppercase">
+              {adminUser.name} ({adminUser.role})
+            </span>
             <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               API CONNECTED
@@ -171,36 +189,43 @@ export default function AdminPanel() {
 
         {/* Main Workspace */}
         <main className="flex-1 p-4 sm:p-8 lg:p-10 max-w-7xl w-full mx-auto">
-          {activeTab === 'dashboard' && (
+          {effectiveTab === 'dashboard' && (
             <AdminDashboard
+              adminUser={adminUser}
               onNavigate={handleSelectTab}
               onNotify={notify}
               onDashboardData={handleDashboardData}
             />
           )}
-          {activeTab === 'members' && (
+          {effectiveTab === 'users' && (
+            <UsersManager onNotify={notify} onDataChanged={handleDataChanged} />
+          )}
+          {effectiveTab === 'members' && (
             <MembersManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
-          {activeTab === 'workout-plans' && (
+          {effectiveTab === 'batches' && (
+            <BatchesManager onNotify={notify} onDataChanged={handleDataChanged} />
+          )}
+          {effectiveTab === 'workout-plans' && (
             <WorkoutPlansManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
-          {activeTab === 'diet-plans' && (
+          {effectiveTab === 'diet-plans' && (
             <DietPlansManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
-          {activeTab === 'payments' && <PaymentsManager onNotify={notify} />}
-          {activeTab === 'programs' && (
+          {effectiveTab === 'payments' && <PaymentsManager onNotify={notify} />}
+          {effectiveTab === 'programs' && (
             <ProgramsManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
-          {activeTab === 'pricing' && (
+          {effectiveTab === 'pricing' && (
             <PricingManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
-          {activeTab === 'training-plans' && (
+          {effectiveTab === 'training-plans' && (
             <TrainingPlansManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
-          {activeTab === 'reviews' && (
+          {effectiveTab === 'reviews' && (
             <ReviewsManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
-          {activeTab === 'blogs' && (
+          {effectiveTab === 'blogs' && (
             <BlogsManager onNotify={notify} onDataChanged={handleDataChanged} />
           )}
         </main>
