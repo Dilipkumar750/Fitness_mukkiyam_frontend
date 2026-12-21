@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "https://fitness-backend-olive.vercel.app/api/$1"
+    },
+    {
       "source": "/((?!assets/|favicon\\.svg|icons\\.svg).*)",
       "destination": "/index.html"
     }
