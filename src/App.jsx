@@ -22,6 +22,7 @@ import MemberAuth from './Pages/Member/MemberAuth';
 import MemberDashboard from './Pages/Member/MemberDashboard';
 import Terms from './Pages/Legal/Terms';
 import PrivacyPolicy from './Pages/Legal/PrivacyPolicy';
+import CancellationRefunds from './Pages/Legal/CancellationRefunds';
 import NotFound from './Pages/NotFound';
 
 function AppLayout() {
@@ -64,6 +65,10 @@ function AppLayout() {
           <Route path="/terms-and-conditions" element={<Terms />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/cancellation-and-refunds" element={<CancellationRefunds />} />
+          <Route path="/refund-policy" element={<CancellationRefunds />} />
+          <Route path="/cancellation-policy" element={<CancellationRefunds />} />
+          <Route path="/refunds" element={<CancellationRefunds />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

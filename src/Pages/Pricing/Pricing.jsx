@@ -377,9 +377,20 @@ export default function Pricing() {
           </Link>
         </div>
 
-        <p className="font-mono text-xs text-neutral-500 mt-8">
-          * All plans include community support and structured training tracks. 5% GST excluded.
-        </p>
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-neutral-500">
+          <p>* All plans include community support and structured training tracks. 5% GST excluded.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/cancellation-and-refunds" className="hover:text-white transition-colors">
+              Cancellation &amp; Refunds
+            </Link>
+          </div>
+        </div>
       </section>
 
       <FAQSection />

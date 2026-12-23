@@ -13,8 +13,8 @@ const TERMS_SECTIONS = [
   },
   {
     num: '03',
-    title: '₹1 Trial & Membership Billing',
-    body: 'The ₹1 trial entitles new users to one full 60-minute live interactive session. Paid memberships (Starter, Standard, Pro, Elite, Family Fitness, and Transformation Packs) are billed upfront via authorized UPI, cards, or wallets. Listed prices exclude applicable 5% GST unless explicitly noted on the invoice.',
+    title: '₹1 Trial & One-Time Membership Billing',
+    body: 'The ₹1 trial entitles new users to one full 60-minute live interactive session. Paid memberships (Starter, Standard, Pro, Elite, Family Fitness, and Transformation Packs) are strictly one-time fixed-duration payments processed via Razorpay (UPI, Cards, Netbanking, or Wallets) with no automatic recurring auto-debit. Upon verified payment, your member dashboard, assigned workout schedules, and diet plans activate automatically. Listed prices exclude applicable 5% GST unless explicitly noted on the invoice.',
   },
   {
     num: '04',
@@ -28,8 +28,8 @@ const TERMS_SECTIONS = [
   },
   {
     num: '06',
-    title: 'Refund & Transfer Policy',
-    body: 'Trial fees (₹1) are non-refundable once the batch slot is scheduled. Full membership fees are non-refundable after 7 days of activation or after completing more than 3 live classes, though unused validity on annual or pro memberships may be paused or transferred once to an immediate family member upon written approval from nknandhu.fitness@gmail.com.',
+    title: 'Cancellation, Refund & Transfer Policy',
+    body: 'Trial fees (₹1) are non-refundable once the batch slot is scheduled. Full membership fees are non-refundable after 7 days of activation or after completing more than 3 live classes, though unused validity on annual or pro memberships may be paused or transferred once to an immediate family member upon written approval from nknandhu.fitness@gmail.com. Approved refunds are processed within 5–7 business days to the original payment method as detailed in our Cancellation & Refunds Policy.',
   },
   {
     num: '07',
@@ -51,7 +51,7 @@ export default function Terms() {
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
             <span className="font-semibold text-[#FF5500]">LEGAL &amp; STUDIO POLICIES</span>
             <span aria-hidden="true">/</span>
-            <span>LAST UPDATED: DECEMBER 5, 2026</span>
+            <span>LAST UPDATED: DECEMBER 23, 2026</span>
           </div>
           <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9]">
             Terms &amp; Conditions
@@ -99,6 +99,12 @@ export default function Terms() {
                 className="px-5 py-3 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white text-xs font-bold transition-colors whitespace-nowrap"
               >
                 Read Privacy Policy
+              </Link>
+              <Link
+                to="/cancellation-and-refunds"
+                className="px-5 py-3 bg-white/10 text-white hover:bg-[#FF5500] text-xs font-bold transition-colors whitespace-nowrap"
+              >
+                Cancellation &amp; Refunds
               </Link>
               <Link
                 to="/contact"

@@ -195,6 +195,9 @@ export default function Footer() {
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
+            <Link to="/cancellation-and-refunds" className="hover:text-white transition-colors">
+              Cancellation &amp; Refunds
+            </Link>
             <span className="hidden md:inline text-neutral-600">
               India · UAE · UK · USA — 100% Live Virtual Studio
             </span>

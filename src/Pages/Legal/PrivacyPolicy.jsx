@@ -4,7 +4,7 @@ const PRIVACY_SECTIONS = [
   {
     num: '01',
     title: 'Information We Collect',
-    body: 'When you book a ₹1 trial, complete a goal assessment, calculate BMI metrics, submit a contact/callback inquiry, or sponsor a class via our Donate flow, we collect only the details you voluntarily provide: full name, phone/WhatsApp number, email address, fitness goal, and basic health or injury preferences shared for safe coaching.',
+    body: 'When you register for the Member Portal, book a ₹1 trial, complete a goal assessment, log workout or body-progress entries, submit a contact/callback inquiry, or sponsor a class via our Donate flow, we collect the details you provide: full name, phone/WhatsApp number, email address, fitness goal, workout completion logs, and health or injury preferences shared for safe coaching.',
   },
   {
     num: '02',
@@ -23,13 +23,13 @@ const PRIVACY_SECTIONS = [
   },
   {
     num: '05',
-    title: 'Payments & Donation Security',
-    body: 'UPI, card, and wallet transactions are processed exclusively through verified payment gateways or official studio merchant UPI IDs. Fitness Mukkiyam does not store raw credit card numbers, CVV codes, or net-banking credentials on its servers.',
+    title: 'Payments & Transaction Security',
+    body: 'Online membership payments are processed securely through Razorpay using verified signature checks (HMAC-SHA256). We store only transaction reference IDs, package details, payment method category, and payment status for invoicing, membership activation, and refund verification. Fitness Mukkiyam never stores raw debit/credit card numbers, CVV codes, UPI PINs, or net-banking credentials.',
   },
   {
     num: '06',
-    title: 'Browser Storage & Essential Cookies',
-    body: 'Our web studio uses minimal browser state strictly required for navigation, interactive BMI calculations, training plan selection, and form validation. We do not deploy invasive cross-site behavioral tracking scripts.',
+    title: 'Browser Storage & Essential Sessions',
+    body: 'Our web application uses essential browser storage strictly for Member and Admin authentication tokens, active dashboard navigation, interactive BMI calculations, and training plan selection. We do not deploy invasive cross-site behavioral tracking or sell browsing profiles.',
   },
   {
     num: '07',
@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
             <span className="font-semibold text-[#FF5500]">DATA PROTECTION &amp; PRIVACY</span>
             <span aria-hidden="true">/</span>
-            <span>EFFECTIVE: DECEMBER 5, 2026</span>
+            <span>EFFECTIVE: DECEMBER 23, 2026</span>
           </div>
           <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9]">
             Privacy Policy
@@ -98,6 +98,12 @@ export default function PrivacyPolicy() {
                 className="px-5 py-3 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white text-xs font-bold transition-colors whitespace-nowrap"
               >
                 Terms &amp; Conditions
+              </Link>
+              <Link
+                to="/cancellation-and-refunds"
+                className="px-5 py-3 bg-white/10 text-white hover:bg-[#FF5500] text-xs font-bold transition-colors whitespace-nowrap"
+              >
+                Cancellation &amp; Refunds
               </Link>
               <Link
                 to="/contact"

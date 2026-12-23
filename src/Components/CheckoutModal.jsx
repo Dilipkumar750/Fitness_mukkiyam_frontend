@@ -365,7 +365,19 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
 
               <p className="text-[11px] text-neutral-400 leading-relaxed">
                 One-time fixed-duration payment only (no automatic recurring charges). Membership activates
-                immediately upon verified payment.
+                immediately upon verified payment. By paying, you agree to our{' '}
+                <Link to="/terms-and-conditions" onClick={onClose} className="text-white underline hover:text-[#FF5500]">
+                  Terms &amp; Conditions
+                </Link>
+                ,{' '}
+                <Link to="/privacy-policy" onClick={onClose} className="text-white underline hover:text-[#FF5500]">
+                  Privacy Policy
+                </Link>
+                , and{' '}
+                <Link to="/cancellation-and-refunds" onClick={onClose} className="text-white underline hover:text-[#FF5500]">
+                  Cancellation &amp; Refunds
+                </Link>
+                .
               </p>
 
               <button
