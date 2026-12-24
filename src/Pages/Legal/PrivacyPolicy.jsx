@@ -4,12 +4,12 @@ const PRIVACY_SECTIONS = [
   {
     num: '01',
     title: 'Information We Collect',
-    body: 'When you register for the Member Portal, book a ₹1 trial, complete a goal assessment, log workout or body-progress entries, submit a contact/callback inquiry, or sponsor a class via our Donate flow, we collect the details you provide: full name, phone/WhatsApp number, email address, fitness goal, workout completion logs, and health or injury preferences shared for safe coaching.',
+    body: 'When you register for the Member Portal, book a ₹1 trial, complete a goal assessment, log workout or body-progress entries, or submit a contact/callback inquiry, we collect the details you provide: full name, phone/WhatsApp number, email address, fitness goal, workout completion logs, and health or injury preferences shared for safe coaching.',
   },
   {
     num: '02',
     title: 'How We Use Your Information',
-    body: 'Your contact details and goal notes are used strictly to send Zoom batch joining links, coordinate personalized diet and training track onboarding, track attendance or pause requests, and issue membership or donation acknowledgements. We never sell, rent, or trade member lists to third-party advertisers.',
+    body: 'Your contact details and goal notes are used strictly to send Zoom batch joining links, coordinate personalized diet and training track onboarding, track attendance or pause requests, and issue membership acknowledgements. We never sell, rent, or trade member lists to third-party advertisers.',
   },
   {
     num: '03',

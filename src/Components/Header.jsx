@@ -12,7 +12,6 @@ const PRIMARY_NAV = [
   { name: 'Blogs', path: '/blogs' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
-  { name: 'Donate', path: '/donate' },
 ];
 
 const MOBILE_NAV = [
@@ -27,7 +26,6 @@ const MOBILE_NAV = [
   { name: 'Coaches', path: '/trainers' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
-  { name: 'Donate', path: '/donate' },
 ];
 
 export default function Header() {

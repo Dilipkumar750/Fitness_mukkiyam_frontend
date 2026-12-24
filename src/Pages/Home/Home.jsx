@@ -5,7 +5,6 @@ import WorkoutFramework from './WorkoutFramework';
 import BMI from './BMI';
 import FAQSection from '../../Components/FAQSection';
 import ImageWithFallback from '../../Components/ImageWithFallback';
-import DonateWidget from '../../Components/DonateWidget';
 import {
   ONLINE_PROGRAMMING_PILLARS,
   WEEKLY_PROGRAMMING_SPLIT,
@@ -18,7 +17,6 @@ import {
   FaCheck,
   FaArrowRight,
   FaPhoneAlt,
-  FaHeart,
   FaEnvelope,
   FaCheckCircle,
 } from 'react-icons/fa';
@@ -875,63 +873,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 10. Community Access Fund & Donate Section (Obsidian) */}
-      <section id="donate" className="py-20 lg:py-24 bg-[#070707] text-white border-b border-white/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-4 space-y-5">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
-                08 / COMMUNITY IMPACT FUND
-              </p>
-              <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-[0.95] text-balance">
-                Sponsor a workout for someone who needs it.
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-                Our Community Access Fund provides free daily live Yoga, mobility, and strength
-                coaching seats for senior citizens, college students, and postnatal mothers who
-                cannot afford studio memberships.
-              </p>
-
-              <div className="border border-white/15 divide-y divide-white/15 bg-[#0E0E0E] text-xs">
-                <div className="p-4 flex items-center justify-between">
-                  <span className="text-neutral-300">Classes Funded to Date</span>
-                  <span className="font-mono font-bold text-[#FF5500] tabular-nums">1,240+</span>
-                </div>
-                <div className="p-4 flex items-center justify-between">
-                  <span className="text-neutral-300">Monthly Senior Yoga Grant</span>
-                  <span className="font-mono font-bold text-white tabular-nums">₹599</span>
-                </div>
-                <div className="p-4 flex items-center justify-between">
-                  <span className="text-neutral-300">Direct Allocation</span>
-                  <span className="font-mono font-bold text-white tabular-nums">100% Tuition</span>
-                </div>
-              </div>
-
-              <Link
-                to="/donate"
-                className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#FF5500] transition-colors"
-              >
-                <FaHeart className="text-[#FF5500]" />
-                <span>Read full community scholarship details</span>
-                <FaArrowRight className="text-[11px]" />
-              </Link>
-            </div>
-
-            <div className="lg:col-span-8">
-              <DonateWidget compact />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 11. Direct Contact & Callback Desk Section on Home */}
+      {/* 10. Direct Contact & Callback Desk Section on Home */}
       <section id="contact" className="py-20 lg:py-24 bg-[#111111] text-white border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 border border-white/15 bg-[#070707]">
             <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between space-y-8 border-b lg:border-b-0 lg:border-r border-white/15">
               <div className="space-y-4">
                 <p className="font-mono text-xs font-semibold text-[#FF5500]">
-                  09 / DIRECT CONTACT &amp; TRIAL DESK
+                  08 / DIRECT CONTACT &amp; TRIAL DESK
                 </p>
                 <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-[0.95]">
                   Talk directly with our studio coaches.
@@ -1139,13 +1088,6 @@ export default function Home() {
               <FaWhatsapp className="text-lg" />
               <span>Book ₹1 Trial on WhatsApp</span>
             </a>
-            <Link
-              to="/donate"
-              className="px-7 py-4 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
-            >
-              <FaHeart className="text-xs text-[#FF5500]" />
-              <span>Donate a Class</span>
-            </Link>
             <a
               href="tel:+918637488702"
               className="px-7 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap tabular-nums"

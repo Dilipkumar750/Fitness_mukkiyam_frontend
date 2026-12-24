@@ -33,11 +33,6 @@ const REFUND_SECTIONS = [
   },
   {
     num: '07',
-    title: 'Community Access Fund Contributions',
-    body: 'Voluntary donations made via the Community Access Fund (/donate) are immediately allocated toward subsidizing live coaching slots for senior citizens, students, and postnatal mothers and are non-refundable once processed.',
-  },
-  {
-    num: '08',
     title: 'How to Request a Cancellation or Refund',
     body: 'Send your registered full name, email address, phone number, Razorpay Payment/Order ID, and reason for request to nknandhu.fitness@gmail.com or WhatsApp +91 86374 88702 / +91 95975 57006 (Support hours: Mon–Sun, 6:00 AM – 8:00 PM IST).',
   },

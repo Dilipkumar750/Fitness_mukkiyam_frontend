@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FaWhatsapp, FaInstagram, FaPhoneAlt, FaEnvelope, FaHeart } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -33,13 +33,6 @@ export default function Footer() {
               className="px-6 py-3.5 bg-white text-[#070707] hover:bg-[#070707] hover:text-white font-bold text-sm transition-colors whitespace-nowrap"
             >
               Training Plans
-            </Link>
-            <Link
-              to="/donate"
-              className="px-6 py-3.5 bg-[#070707]/15 border border-black/25 text-[#070707] hover:bg-[#070707] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
-            >
-              <FaHeart className="text-xs" />
-              <span>Donate</span>
             </Link>
           </div>
         </div>
@@ -129,11 +122,6 @@ export default function Footer() {
               <li>
                 <Link to="/trainers" className="hover:text-white transition-colors">
                   Certified Coaches
-                </Link>
-              </li>
-              <li>
-                <Link to="/donate" className="hover:text-white transition-colors">
-                  Donate / Community Fund
                 </Link>
               </li>
               <li>

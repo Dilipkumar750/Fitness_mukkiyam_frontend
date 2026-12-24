@@ -15,7 +15,6 @@ import Testimonials from './Pages/Testimonials/Testimonials';
 import Trainers from './Pages/Trainers/Trainers';
 import About from './Pages/About/About';
 import Contact from './Pages/Contact/Contact';
-import Donate from './Pages/Donate/Donate';
 import Blogs from './Pages/Blogs/Blogs';
 import Admin from './Pages/Admin/Admin';
 import MemberAuth from './Pages/Member/MemberAuth';
@@ -57,7 +56,6 @@ function AppLayout() {
           <Route path="/trainers" element={<Trainers />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/donate" element={<Donate />} />
           <Route path="/login" element={<MemberAuth initialMode="login" />} />
           <Route path="/register" element={<MemberAuth initialMode="register" />} />
           <Route path="/member" element={<MemberDashboard />} />

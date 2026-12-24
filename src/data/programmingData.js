@@ -264,30 +264,3 @@ export const ONLINE_PROGRAMMING_PILLARS = [
     detail: 'Traveling or stuck in a late meeting? Access structured follow-along session recordings and pause days so your streak stays unbroken.',
   },
 ];
-
-export const DONATION_TIERS = [
-  {
-    id: 'student-week',
-    amount: 299,
-    label: '₹299',
-    impact: 'Sponsors 1 week of live classes for a college student',
-  },
-  {
-    id: 'senior-month',
-    amount: 599,
-    label: '₹599',
-    impact: 'Sponsors 1 month of gentle Yoga & mobility for a senior citizen',
-  },
-  {
-    id: 'full-scholarship',
-    amount: 1699,
-    label: '₹1,699',
-    impact: 'Funds a complete 1-month live studio scholarship',
-  },
-  {
-    id: 'transformation-grant',
-    amount: 3500,
-    label: '₹3,500',
-    impact: 'Sponsors 1 full transformation month with dietician support',
-  },
-];

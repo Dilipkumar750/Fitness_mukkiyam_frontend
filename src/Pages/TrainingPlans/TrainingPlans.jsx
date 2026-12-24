@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaWhatsapp, FaArrowRight, FaCheck, FaHeart } from 'react-icons/fa';
+import { FaWhatsapp, FaArrowRight, FaCheck } from 'react-icons/fa';
 import ImageWithFallback from '../../Components/ImageWithFallback';
 import FAQSection from '../../Components/FAQSection';
 import {
@@ -356,29 +356,6 @@ export default function TrainingPlans() {
                 <p className="text-sm text-neutral-600 leading-relaxed">{pillar.detail}</p>
               </div>
             ))}
-          </div>
-
-          {/* Community Access Fund Prompt */}
-          <div className="bg-[#070707] text-white p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-1.5 max-w-2xl">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
-                FITNESS MUKKIYAM COMMUNITY ACCESS FUND
-              </p>
-              <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                Sponsor a training plan for a student or senior citizen.
-              </h3>
-              <p className="text-sm text-neutral-300">
-                Every contribution directly funds free live interactive memberships for deserving
-                community participants.
-              </p>
-            </div>
-            <Link
-              to="/donate"
-              className="px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-            >
-              <FaHeart className="text-xs" />
-              <span>Donate to Sponsor a Plan</span>
-            </Link>
           </div>
         </div>
       </section>

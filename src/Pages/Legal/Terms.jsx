@@ -33,11 +33,6 @@ const TERMS_SECTIONS = [
   },
   {
     num: '07',
-    title: 'Community Access Fund Donations',
-    body: 'Contributions made through the Community Access Fund (/donate) are voluntary sponsorships applied toward subsidizing live fitness memberships for eligible senior citizens, students, and postnatal mothers. Sponsorships do not constitute equity or commercial investment.',
-  },
-  {
-    num: '08',
     title: 'Governing Law & Contact',
     body: 'These terms are governed by the laws of India. For billing questions, pause requests, or formal notices, contact Fitness Mukkiyam at nknandhu.fitness@gmail.com or +91 86374 88702.',
   },
@@ -58,7 +53,7 @@ export default function Terms() {
           </h1>
           <p className="text-base text-neutral-300 max-w-2xl leading-relaxed">
             Clear guidelines governing trial passes, multi-week training memberships, pause days,
-            live 2-way video sessions, and community sponsorships at Fitness Mukkiyam.
+            and live 2-way video sessions at Fitness Mukkiyam.
           </p>
         </div>
       </section>

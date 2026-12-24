@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaCheck, FaHeart, FaLock } from 'react-icons/fa';
+import { FaCheck, FaLock } from 'react-icons/fa';
 import FAQSection from '../../Components/FAQSection';
 import CheckoutModal from '../../Components/CheckoutModal';
 import { useStudioData } from '../../context/useStudioData';
@@ -356,28 +356,7 @@ export default function Pricing() {
           </div>
         )}
 
-        <div className="mt-12 bg-[#111111] border border-white/15 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-1 max-w-xl">
-            <p className="font-mono text-xs font-semibold text-[#FF5500]">
-              SPONSOR A MEMBERSHIP
-            </p>
-            <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-              Donate to help a student or senior citizen join live classes free.
-            </h3>
-            <p className="text-xs text-neutral-400">
-              Contributions starting at ₹299 go directly into tuition scholarships.
-            </p>
-          </div>
-          <Link
-            to="/donate"
-            className="px-6 py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-          >
-            <FaHeart className="text-xs" />
-            <span>Donate Now</span>
-          </Link>
-        </div>
-
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-neutral-500">
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-neutral-500">
           <p>* All plans include community support and structured training tracks. 5% GST excluded.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
