@@ -601,23 +601,31 @@ export default function Home() {
           <div className="bg-[#FF5A00] text-[#070707] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono text-xs font-bold text-black/80">
-                SEASONAL FIT OFFER · BUY NOW, START LATER
+                BUY NOW, START LATER · ALL 7 DAYS LIVE
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white leading-none">
-                Up to 50% OFF Annual Renewal &amp; 21-Day Challenge Bonus
+                Live Workouts, 90-Day Transformation &amp; 1-on-1 Elite Plans
               </h2>
               <p className="text-sm text-white/95 font-medium">
-                Lock in your discounted rate today and activate whenever you are ready to begin.
-                Includes the 21-Day Fat to Fit Challenge free.
+                Lock in your membership today and activate whenever ready. Choose group batches,
+                Workout + Diet transformation, 1-on-1 Elite Daily Monitoring, or 3-person Family packs.
               </p>
             </div>
             <div className="shrink-0 space-y-2 text-left lg:text-right">
-              <Link
-                to="/pricing"
-                className="px-6 py-3.5 bg-[#070707] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-block transition-colors whitespace-nowrap"
-              >
-                Compare All Plans
-              </Link>
+              <div className="flex flex-wrap gap-2 lg:justify-end">
+                <Link
+                  to="/pricing"
+                  className="px-5 py-3.5 bg-[#070707] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-block transition-colors whitespace-nowrap"
+                >
+                  Compare All Plans
+                </Link>
+                <Link
+                  to="/transformation"
+                  className="px-5 py-3.5 bg-white hover:bg-[#070707] text-[#070707] hover:text-white font-bold text-sm inline-block transition-colors whitespace-nowrap"
+                >
+                  Transformation &amp; 1-on-1
+                </Link>
+              </div>
               <p className="font-mono text-xs text-black font-semibold tabular-nums">
                 +91 86374 88702 · +91 95975 57006
               </p>

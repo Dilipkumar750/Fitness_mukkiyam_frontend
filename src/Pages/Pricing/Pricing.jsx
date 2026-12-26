@@ -12,6 +12,7 @@ export default function Pricing() {
 
   const WORKOUT_PLANS = pricing.filter((p) => p.category === 'workout');
   const TRANSFORMATION_PLANS = pricing.filter((p) => p.category === 'transformation');
+  const PERSONAL_ELITE_PLANS = pricing.filter((p) => p.category === 'personal');
   const FAMILY_PLANS = pricing.filter((p) => p.category === 'family');
 
   const getWhatsAppEnrollUrl = (planName, price) => {
@@ -51,6 +52,7 @@ export default function Pricing() {
             {[
               { id: 'workout', label: 'Workout Plans' },
               { id: 'transformation', label: 'Workout + Diet Plans' },
+              { id: 'personal', label: '1-on-1 Elite' },
               { id: 'family', label: 'Family Fitness' },
             ].map((tab) => (
               <button
@@ -238,6 +240,115 @@ export default function Pricing() {
                       }`}
                     >
                       {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div
+                    className={`pt-4 border-t space-y-2 ${
+                      plan.inverted ? 'border-black/15' : 'border-white/15'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutPkg(plan)}
+                      className={`w-full py-3.5 px-4 bg-[#FF5A00] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                        plan.inverted
+                          ? 'hover:bg-[#070707] hover:text-white'
+                          : 'hover:bg-white hover:text-[#070707]'
+                      }`}
+                    >
+                      <FaLock className="text-[11px]" />
+                      <span>Pay Online &amp; Activate</span>
+                    </button>
+                    <a
+                      href={getWhatsAppEnrollUrl(plan.name, plan.price)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-full py-2.5 px-4 font-bold text-center text-xs block border transition-colors whitespace-nowrap ${
+                        plan.inverted
+                          ? 'border-black/20 text-[#070707] hover:bg-[#070707] hover:text-white'
+                          : 'border-white/20 text-neutral-300 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      Enroll via WhatsApp
+                    </a>
+                    <span className="block text-[11px] text-center text-neutral-500 font-mono">
+                      UPI · Cards · Netbanking · Wallets
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'personal' && (
+          <div className="space-y-8">
+            <div className="max-w-2xl space-y-1">
+              <h2 className="font-display text-4xl font-extrabold text-white">
+                1-on-1 Elite Training Plans (Daily Monitoring)
+              </h2>
+              <p className="text-sm text-neutral-400">
+                Dedicated personal coaching with daily weight, meal, and habit monitoring,
+                live 1-on-1 posture checks, and daily WhatsApp accountability.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 border border-white/20 divide-y md:divide-y-0 md:divide-x divide-white/20 max-w-4xl">
+              {PERSONAL_ELITE_PLANS.map((plan) => (
+                <div
+                  key={plan.id || plan.name}
+                  className={`p-8 flex flex-col justify-between space-y-8 ${
+                    plan.inverted ? 'bg-white text-[#070707]' : 'bg-[#0E0E0E] text-white'
+                  }`}
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between font-mono text-xs gap-2">
+                      <span className="font-bold text-[#FF5A00]">{plan.name}</span>
+                      {plan.note && (
+                        <span className={plan.inverted ? 'text-[#070707] font-bold' : 'text-neutral-300'}>
+                          {plan.note}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3
+                      className={`text-sm font-semibold font-sans ${
+                        plan.inverted ? 'text-neutral-700' : 'text-neutral-200'
+                      }`}
+                    >
+                      {plan.duration}
+                    </h3>
+
+                    <div>
+                      <div className="flex items-baseline gap-2">
+                        <span className="font-display text-5xl font-extrabold tabular-nums">
+                          {plan.price}
+                        </span>
+                        {plan.originalPrice && (
+                          <span className="text-xs text-neutral-500 line-through tabular-nums">
+                            {plan.originalPrice}
+                          </span>
+                        )}
+                      </div>
+                      <p className="font-mono text-xs text-[#FF5A00] font-semibold mt-1 tabular-nums">
+                        {plan.monthlyBreakdown}
+                      </p>
+                    </div>
+
+                    <ul
+                      className={`space-y-2.5 text-xs sm:text-sm border-t pt-4 ${
+                        plan.inverted
+                          ? 'border-black/15 text-neutral-800'
+                          : 'border-white/15 text-neutral-300'
+                      }`}
+                    >
+                      {(plan.features || []).map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
                           <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                           <span>{feat}</span>

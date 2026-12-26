@@ -7,10 +7,13 @@ import BrandLogo from './BrandLogo';
 const PRIMARY_NAV = [
   { name: 'Home', path: '/' },
   { name: 'Programs', path: '/programs' },
-  { name: 'Training Plans', path: '/training-plans' },
+  { name: 'Plans', path: '/training-plans' },
+  { name: 'Schedule', path: '/schedule' },
+  { name: 'Transformation', path: '/transformation' },
   { name: 'Pricing', path: '/pricing' },
   { name: 'Reviews', path: '/reviews' },
   { name: 'Blogs', path: '/blogs' },
+  { name: 'Coaches', path: '/trainers' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
 ];
@@ -48,7 +51,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Official Brand Logo */}
         <Link
           to="/"
@@ -56,13 +59,13 @@ export default function Header() {
           aria-label="Fitness Mukkiyam Home"
           className="inline-flex items-center shrink-0 py-1"
         >
-          <BrandLogo className="h-11 sm:h-12 w-auto" />
+          <BrandLogo className="h-10 xl:h-11 w-auto" />
         </Link>
 
         {/* Zone 2: Single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-[13px] font-medium text-neutral-300"
+          className="hidden lg:flex items-center gap-2.5 xl:gap-4 text-[11px] xl:text-[13px] font-medium text-neutral-300"
         >
           {PRIMARY_NAV.map((item) => (
             <NavLink

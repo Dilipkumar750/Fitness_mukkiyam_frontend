@@ -7,6 +7,7 @@ const PRICING_TABS = [
   { id: 'all', label: 'All Plans' },
   { id: 'workout', label: 'Workout Plans' },
   { id: 'transformation', label: 'Workout + Diet Plans' },
+  { id: 'personal', label: '1-on-1 Elite' },
   { id: 'family', label: 'Family Fitness' },
 ];
 
@@ -289,6 +290,7 @@ export default function PricingManager({ onNotify, onDataChanged }) {
               >
                 <option value="workout">Workout Plans</option>
                 <option value="transformation">Workout + Diet Plans</option>
+                <option value="personal">1-on-1 Elite (Daily Monitoring)</option>
                 <option value="family">Family Fitness</option>
               </select>
             </div>

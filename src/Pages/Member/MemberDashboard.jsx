@@ -1092,6 +1092,7 @@ export default function MemberDashboard() {
                     { id: 'all', label: 'All' },
                     { id: 'workout', label: 'Workout' },
                     { id: 'transformation', label: 'Workout + Diet' },
+                    { id: 'personal', label: '1-on-1 Elite' },
                     { id: 'family', label: 'Family' },
                   ].map((cat) => (
                     <button

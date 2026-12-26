@@ -69,6 +69,20 @@ export default function Transformation() {
     price: '₹8,499',
     monthlyBreakdown: 'Only ₹2,833 / month',
   };
+  const personalOneMonthPack = pricing.find((p) => p.id === 'personal-elite-1m') || {
+    id: 'personal-elite-1m',
+    name: '1-ON-1 ELITE (1 MONTH)',
+    duration: '1 Month',
+    price: '₹4,699',
+    monthlyBreakdown: '₹4,699 / month · Daily Monitoring',
+  };
+  const personalThreeMonthPack = pricing.find((p) => p.id === 'personal-elite-3m') || {
+    id: 'personal-elite-3m',
+    name: '1-ON-1 ELITE (3 MONTHS)',
+    duration: '3 Months',
+    price: '₹10,999',
+    monthlyBreakdown: 'Only ₹3,666 / month · Daily Monitoring',
+  };
   const [errorMsg, setErrorMsg] = useState('');
   const [callbackData, setCallbackData] = useState({
     name: '',
@@ -299,7 +313,7 @@ export default function Transformation() {
                   <span>Pay Online &amp; Activate ({ninetyDayPack.price})</span>
                 </button>
                 <a
-                  href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20enroll%20in%20the%2090-Day%20Transformation%20at%2050%25%20off%20with%20Fitness%20Mukkiyam."
+                  href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20enroll%20in%20the%2090-Day%20Transformation%20with%20Fitness%20Mukkiyam."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 border border-black/20 hover:bg-[#070707] hover:text-white text-[#070707] font-bold text-center text-xs block transition-colors whitespace-nowrap"
@@ -307,6 +321,98 @@ export default function Transformation() {
                   Enroll via WhatsApp
                 </a>
               </div>
+            </div>
+          </div>
+
+          {/* 1-on-1 Elite Personal Training (Daily Monitoring) */}
+          <div className="pt-6 space-y-6">
+            <div className="max-w-2xl space-y-2">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
+                1-ON-1 ELITE TRAINING PLAN · DAILY MONITORING
+              </p>
+              <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                Dedicated 1-on-1 Personal Coach with Daily Accountability.
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 border border-white/20 divide-y md:divide-y-0 md:divide-x divide-white/20">
+              {[personalOneMonthPack, personalThreeMonthPack].map((pack) => {
+                const isFeatured = Boolean(pack.inverted || pack.id === 'personal-elite-3m');
+                return (
+                  <div
+                    key={pack.id}
+                    className={`p-8 flex flex-col justify-between space-y-8 ${
+                      isFeatured ? 'bg-white text-[#070707]' : 'bg-[#0E0E0E] text-white'
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between font-mono text-xs">
+                        <span className="font-bold text-[#FF5A00]">{pack.name}</span>
+                        <span className={isFeatured ? 'font-bold text-[#070707]' : 'text-neutral-300'}>
+                          DAILY MONITORING
+                        </span>
+                      </div>
+                      <div>
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-display text-5xl font-extrabold tabular-nums">
+                            {pack.price}
+                          </span>
+                        </div>
+                        <p className="font-mono text-xs text-[#FF5A00] font-semibold mt-1 tabular-nums">
+                          {pack.monthlyBreakdown} · 5% GST Excluded
+                        </p>
+                      </div>
+                      <ul
+                        className={`space-y-2.5 text-sm border-t pt-5 ${
+                          isFeatured
+                            ? 'border-black/15 text-neutral-800'
+                            : 'border-white/15 text-neutral-300'
+                        }`}
+                      >
+                        <li className="flex items-center gap-2">
+                          <FaCheck className="text-[#FF5A00] text-xs" /> Dedicated 1-on-1 Personal Coach
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <FaCheck className="text-[#FF5A00] text-xs" /> Daily Weight, Meal &amp; Habit Monitoring
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <FaCheck className="text-[#FF5A00] text-xs" /> Customized Workout + Home Diet Plan
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <FaCheck className="text-[#FF5A00] text-xs" /> Daily WhatsApp Check-ins &amp; Form Feedback
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => setCheckoutPkg(pack)}
+                        className={`w-full py-3.5 bg-[#FF5A00] text-white font-bold text-center text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                          isFeatured ? 'hover:bg-[#070707]' : 'hover:bg-white hover:text-[#070707]'
+                        }`}
+                      >
+                        <FaLock className="text-xs" />
+                        <span>Pay Online &amp; Activate ({pack.price})</span>
+                      </button>
+                      <a
+                        href={`https://wa.me/918637488702?text=${encodeURIComponent(
+                          `Hi Fitness Mukkiyam! I want to enroll in the ${pack.name} (${pack.price}) with Daily Monitoring.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`w-full py-2.5 font-bold text-center text-xs block transition-colors whitespace-nowrap ${
+                          isFeatured
+                            ? 'border border-black/20 hover:bg-[#070707] hover:text-white text-[#070707]'
+                            : 'bg-white/10 hover:bg-[#FF5A00] text-white'
+                        }`}
+                      >
+                        Enroll via WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
