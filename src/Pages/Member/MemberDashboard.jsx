@@ -127,9 +127,9 @@ export default function MemberDashboard() {
       if (batchRes?.data) setMemberBatches(batchRes.data);
       hydrateProfileForm(res.data?.member);
     } catch (err) {
-      if (err.status === 401) {
+      if (err.status === 401 || err.status === 404) {
         setMemberToken('');
-        navigate('/login');
+        navigate('/login', { replace: true });
         return;
       }
       setError(err.message || 'Could not load member dashboard.');
@@ -156,9 +156,9 @@ export default function MemberDashboard() {
       })
       .catch((err) => {
         if (!active) return;
-        if (err.status === 401) {
+        if (err.status === 401 || err.status === 404) {
           setMemberToken('');
-          navigate('/login');
+          navigate('/login', { replace: true });
           return;
         }
         setError(err.message || 'Could not load member dashboard.');
