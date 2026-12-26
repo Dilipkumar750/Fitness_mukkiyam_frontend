@@ -14,6 +14,7 @@ export default function Pricing() {
   const TRANSFORMATION_PLANS = pricing.filter((p) => p.category === 'transformation');
   const familyPlans = pricing.filter((p) => p.category === 'family');
   const FAMILY_PLAN = familyPlans[0] || {
+    id: 'family-3m',
     name: 'FAMILY FITNESS PLAN',
     duration: '3 Months Membership',
     price: '₹5,000',

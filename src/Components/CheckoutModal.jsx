@@ -23,13 +23,24 @@ const PAYMENT_METHODS = [
 function loadRazorpayScript() {
   return new Promise((resolve) => {
     if (window.Razorpay) return resolve(true);
+    const existing = document.querySelector('script[data-razorpay-sdk="true"]');
+    if (existing) existing.remove();
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
+    script.dataset.razorpaySdk = 'true';
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.Razorpay));
     script.onerror = () => resolve(false);
     document.body.appendChild(script);
   });
 }
+
+const RAZORPAY_METHOD_MAP = {
+  UPI: 'upi',
+  Card: 'card',
+  Netbanking: 'netbanking',
+  Wallet: 'wallet',
+};
 
 export default function CheckoutModal({ pkg, isOpen, onClose, onActivated }) {
   if (!isOpen || !pkg) return null;
@@ -91,11 +102,13 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
 
       if (order.mode === 'live') {
         const loaded = await loadRazorpayScript();
-        if (!loaded) {
+        if (!loaded || !window.Razorpay) {
           setErrorMsg('Failed to load Razorpay Checkout SDK.');
           setBusy(false);
           return;
         }
+        let paymentHandled = false;
+        const cleanContact = String(order.prefill?.contact || '').replace(/[^\d+]/g, '');
         const rzp = new window.Razorpay({
           key: order.keyId,
           amount: order.amount,
@@ -103,9 +116,21 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
           name: 'Fitness Mukkiyam',
           description: `${order.packageName} (${order.duration})`,
           order_id: order.orderId,
-          prefill: order.prefill,
+          prefill: {
+            name: order.prefill?.name || '',
+            email: order.prefill?.email || '',
+            ...(cleanContact ? { contact: cleanContact } : {}),
+            ...(RAZORPAY_METHOD_MAP[method] ? { method: RAZORPAY_METHOD_MAP[method] } : {}),
+          },
+          notes: {
+            packageName: order.packageName,
+            selectedMethod: method,
+          },
           theme: { color: '#FF5500' },
           handler: async (response) => {
+            paymentHandled = true;
+            setBusy(true);
+            setStep('verifying');
             try {
               const verifyRes = await api.verifyPayment({
                 ...response,
@@ -117,10 +142,14 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
             } catch (verifyErr) {
               setErrorMsg(verifyErr.message || 'Payment verification failed.');
               setStep('failed');
+            } finally {
+              setBusy(false);
             }
           },
           modal: {
             ondismiss: async () => {
+              if (paymentHandled) return;
+              paymentHandled = true;
               await api
                 .recordPaymentFailure({
                   orderId: order.orderId,
@@ -134,6 +163,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
           },
         });
         rzp.on('payment.failed', async (resp) => {
+          paymentHandled = true;
           await api
             .recordPaymentFailure({
               orderId: order.orderId,
@@ -389,6 +419,17 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                 <FaLock className="text-xs" />
                 <span>{busy ? 'Creating Secure Order...' : `Pay ${pkg.price} Securely`}</span>
               </button>
+            </div>
+          ) : step === 'verifying' ? (
+            <div className="space-y-3 py-6 text-center">
+              <div className="w-8 h-8 border-2 border-[#FF5500] border-t-transparent rounded-full animate-spin mx-auto" />
+              <h3 className="font-display text-2xl font-bold text-white">
+                Verifying Razorpay Payment...
+              </h3>
+              <p className="text-xs text-neutral-300">
+                Confirming cryptographic payment signature and activating your membership. Please do
+                not close this window.
+              </p>
             </div>
           ) : step === 'sandbox' && orderData ? (
             <div className="space-y-4 border border-[#FF5500]/40 bg-[#141414] p-5">
