@@ -32,6 +32,7 @@ export default function AdminPanel() {
   const [adminUser, setAdminUser] = useState(null);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [counts, setCounts] = useState({});
+  const [apiStatus, setApiStatus] = useState(null);
   const [toast, setToast] = useState(null);
 
   const notify = useCallback((message, type = 'success') => {
@@ -65,8 +66,14 @@ export default function AdminPanel() {
         if (!active) return;
         setAdminUser(res.admin);
         try {
-          const dash = await api.getDashboard();
-          if (active) setCounts(dash.data?.counts || {});
+          const [dash, health] = await Promise.all([
+            api.getDashboard(),
+            api.health().catch(() => null),
+          ]);
+          if (active) {
+            setCounts(dash.data?.counts || {});
+            if (health) setApiStatus(health);
+          }
         } catch {
           // Counts will refresh when dashboard loads
         }
@@ -90,8 +97,12 @@ export default function AdminPanel() {
     setAdminUser(admin);
     notify('Signed in to Fitness Mukkiyam Admin.');
     try {
-      const dash = await api.getDashboard();
+      const [dash, health] = await Promise.all([
+        api.getDashboard(),
+        api.health().catch(() => null),
+      ]);
       setCounts(dash.data?.counts || {});
+      if (health) setApiStatus(health);
     } catch {
       // Ignore
     }
@@ -180,12 +191,31 @@ export default function AdminPanel() {
             <span className="hidden sm:inline-flex px-3 py-1.5 bg-white/5 border border-white/15 font-mono text-[11px] text-neutral-200 uppercase">
               {adminUser.name} ({adminUser.role})
             </span>
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              API CONNECTED
-            </span>
+            {apiStatus?.database === 'json' ? (
+              <span
+                title="Add MONGODB_URI in backend environment variables (and 0.0.0.0/0 in Atlas Network Access) so member signups persist across deployments."
+                className="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-500/15 border border-amber-500/40 font-mono text-[11px] text-amber-300"
+              >
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
+                TEMP JSON MODE (SET MONGODB_URI)
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                {apiStatus?.database === 'mongodb' ? 'MONGODB CONNECTED' : 'API CONNECTED'}
+              </span>
+            )}
           </div>
         </header>
+
+        {apiStatus?.database === 'json' && (
+          <div className="bg-amber-500/15 border-b border-amber-500/30 px-4 sm:px-8 py-2.5 text-xs text-amber-200 font-mono">
+            Warning: Backend is running on temporary JSON storage (not MongoDB). Set{' '}
+            <strong>MONGODB_URI</strong> and <strong>RAZORPAY_KEY_ID</strong> /{' '}
+            <strong>RAZORPAY_KEY_SECRET</strong> in your Vercel Backend Environment Variables and
+            redeploy so member accounts persist across requests.
+          </div>
+        )}
 
         {/* Main Workspace */}
         <main className="flex-1 p-4 sm:p-8 lg:p-10 max-w-7xl w-full mx-auto">

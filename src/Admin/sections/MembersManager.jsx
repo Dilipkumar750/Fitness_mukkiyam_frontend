@@ -6,6 +6,7 @@ import {
   FaSearch,
   FaChartLine,
   FaCheck,
+  FaSyncAlt,
 } from 'react-icons/fa';
 import { api } from '../../services/api';
 import AdminModal from '../components/AdminModal';
@@ -216,14 +217,25 @@ export default function MembersManager({ onNotify, onDataChanged }) {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setCreateOpen(true)}
-          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
-        >
-          <FaPlus />
-          <span>Add Member</span>
-        </button>
+        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={loadAll}
+            disabled={loading}
+            className="px-4 py-3 bg-[#141414] hover:border-[#FF5A00] border border-white/15 text-xs font-mono text-neutral-300 inline-flex items-center gap-1.5 transition-colors"
+          >
+            <FaSyncAlt className={loading ? 'animate-spin' : ''} />
+            <span>Refresh</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCreateOpen(true)}
+            className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
+          >
+            <FaPlus />
+            <span>Add Member</span>
+          </button>
+        </div>
       </div>
 
       {/* Filters */}
