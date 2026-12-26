@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaUserShield, FaArrowRight } from 'react-icons/fa';
+import { FaUserShield, FaArrowRight, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { api, getMemberToken, setMemberToken } from '../../services/api';
 import BrandLogo from '../../Components/BrandLogo';
 
 export default function MemberAuth({ initialMode = 'login' }) {
+  return <MemberAuthForm key={initialMode} initialMode={initialMode} />;
+}
+
+function MemberAuthForm({ initialMode }) {
   const navigate = useNavigate();
   const [mode, setMode] = useState(initialMode);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     if (getMemberToken()) {
@@ -29,10 +34,11 @@ export default function MemberAuth({ initialMode = 'login' }) {
     setError('');
     setLoading(true);
     try {
+      const normalizedEmail = form.email.trim();
       const res =
         mode === 'login'
-          ? await api.loginMember({ email: form.email, password: form.password })
-          : await api.registerMember(form);
+          ? await api.loginMember({ email: normalizedEmail, password: form.password })
+          : await api.registerMember({ ...form, email: normalizedEmail });
       setMemberToken(res.token);
       navigate('/member');
     } catch (err) {
@@ -153,28 +159,48 @@ export default function MemberAuth({ initialMode = 'login' }) {
           )}
 
           <div>
-            <label className="block font-mono text-xs text-neutral-300 mb-1">EMAIL ADDRESS *</label>
+            <label htmlFor="member-email" className="block font-mono text-xs text-neutral-300 mb-1">
+              {mode === 'login' ? 'EMAIL ADDRESS OR PHONE *' : 'EMAIL ADDRESS *'}
+            </label>
             <input
-              type="email"
+              id="member-email"
+              name="email"
+              type={mode === 'login' ? 'text' : 'email'}
+              autoComplete={mode === 'login' ? 'username' : 'email'}
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              placeholder="you@example.com"
+              placeholder={mode === 'login' ? 'you@example.com or +91 98XXX XXXXX' : 'you@example.com'}
               className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-xs text-neutral-300 mb-1">PASSWORD *</label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              placeholder="Minimum 6 characters"
-              className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
-            />
+            <label htmlFor="member-password" className="block font-mono text-xs text-neutral-300 mb-1">
+              PASSWORD *
+            </label>
+            <div className="relative">
+              <input
+                id="member-password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                required
+                minLength={6}
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                placeholder="Minimum 6 characters"
+                className="w-full pl-3.5 pr-11 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white p-1"
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
           </div>
 
           <button

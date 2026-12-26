@@ -67,10 +67,11 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
     setErrorMsg('');
     setBusy(true);
     try {
+      const trimmedEmail = authForm.email.trim();
       const res =
         authMode === 'login'
-          ? await api.loginMember({ email: authForm.email, password: authForm.password })
-          : await api.registerMember(authForm);
+          ? await api.loginMember({ email: trimmedEmail, password: authForm.password })
+          : await api.registerMember({ ...authForm, email: trimmedEmail });
       setMemberToken(res.token);
       setHasMemberAuth(true);
     } catch (err) {
