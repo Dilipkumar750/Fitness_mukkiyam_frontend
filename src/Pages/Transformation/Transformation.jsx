@@ -57,15 +57,17 @@ export default function Transformation() {
 
   const oneMonthPack = pricing.find((p) => p.id === 'transformation-1m') || {
     id: 'transformation-1m',
-    name: '1 MONTH TRANSFORMATION',
+    name: '1 MONTH WORKOUTS & DIET',
     duration: '1 Month',
-    price: '₹3,500',
+    price: '₹3,000',
+    monthlyBreakdown: '₹3,000 / month',
   };
   const ninetyDayPack = pricing.find((p) => p.id === 'transformation-90d') || {
     id: 'transformation-90d',
     name: '90-DAY TRANSFORMATION',
     duration: '90 Days',
-    price: '₹6,000',
+    price: '₹8,499',
+    monthlyBreakdown: 'Only ₹2,833 / month',
   };
   const [errorMsg, setErrorMsg] = useState('');
   const [callbackData, setCallbackData] = useState({
@@ -203,15 +205,16 @@ export default function Transformation() {
             <div className="bg-[#0E0E0E] p-8 flex flex-col justify-between space-y-8">
               <div className="space-y-4">
                 <span className="font-mono text-xs font-semibold text-neutral-400">
-                  1 MONTH TRANSFORMATION
+                  {oneMonthPack.name}
                 </span>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display text-5xl font-extrabold text-white tabular-nums">
-                    ₹3,500
+                    {oneMonthPack.price}
                   </span>
-                  <span className="text-sm text-neutral-500 line-through tabular-nums">₹4,000</span>
                 </div>
-                <p className="font-mono text-xs text-neutral-400">5% GST Excluded</p>
+                <p className="font-mono text-xs text-neutral-400">
+                  {oneMonthPack.monthlyBreakdown || '₹3,000 / month'} · 5% GST Excluded
+                </p>
 
                 <ul className="space-y-2.5 text-sm text-neutral-300 border-t border-white/15 pt-5">
                   <li className="flex items-center gap-2">
@@ -253,20 +256,17 @@ export default function Transformation() {
             <div className="bg-white text-[#070707] p-8 flex flex-col justify-between space-y-8">
               <div className="space-y-4">
                 <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="font-bold text-[#FF5500]">90-DAY TRANSFORMATION</span>
-                  <span className="font-bold text-[#070707]">50% OFF · MOST RESULTS</span>
+                  <span className="font-bold text-[#FF5500]">{ninetyDayPack.name}</span>
+                  <span className="font-bold text-[#070707]">MOST RESULTS</span>
                 </div>
                 <div>
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-5xl font-extrabold text-[#070707] tabular-nums">
-                      ₹6,000
-                    </span>
-                    <span className="text-sm text-neutral-500 line-through tabular-nums">
-                      ₹12,000
+                      {ninetyDayPack.price}
                     </span>
                   </div>
                   <p className="font-mono text-xs text-[#FF5500] font-semibold mt-1 tabular-nums">
-                    Only ₹2,000 / month · 5% GST Excluded
+                    {ninetyDayPack.monthlyBreakdown || 'Only ₹2,833 / month'} · 5% GST Excluded
                   </p>
                 </div>
 

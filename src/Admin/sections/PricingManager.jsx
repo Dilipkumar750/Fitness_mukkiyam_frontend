@@ -323,7 +323,7 @@ export default function PricingManager({ onNotify, onDataChanged }) {
                 required
                 value={form.duration}
                 onChange={(e) => setForm({ ...form, duration: e.target.value })}
-                placeholder="e.g. 6+2 Months (+2 Months FREE)"
+                placeholder="e.g. 6 Months"
                 className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
               />
             </div>
@@ -347,7 +347,7 @@ export default function PricingManager({ onNotify, onDataChanged }) {
                 required
                 value={form.price}
                 onChange={(e) => setForm({ ...form, price: e.target.value })}
-                placeholder="₹4,600"
+                placeholder="₹8,799"
                 className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
               />
             </div>
@@ -359,7 +359,7 @@ export default function PricingManager({ onNotify, onDataChanged }) {
                 type="text"
                 value={form.originalPrice}
                 onChange={(e) => setForm({ ...form, originalPrice: e.target.value })}
-                placeholder="₹5,999"
+                placeholder="₹9,999 (optional)"
                 className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
               />
             </div>
@@ -371,7 +371,7 @@ export default function PricingManager({ onNotify, onDataChanged }) {
                 type="text"
                 value={form.monthlyBreakdown}
                 onChange={(e) => setForm({ ...form, monthlyBreakdown: e.target.value })}
-                placeholder="Only ₹575 / month"
+                placeholder="Only ₹1,467 / month"
                 className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
               />
             </div>
