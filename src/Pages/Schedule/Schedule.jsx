@@ -5,10 +5,10 @@ import { useStudioData } from '../../context/useStudioData';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Batches' },
-  { id: 'yoga', label: 'Yoga & Mobility' },
+  { id: 'zumba', label: 'Zumba Fit & Dance' },
   { id: 'hiit', label: 'HIIT & Fat Burn' },
   { id: 'strength', label: 'Strength & Pilates' },
-  { id: 'zumba', label: 'Zumba & Dance' },
+  { id: 'yoga', label: 'Yoga & Mobility' },
 ];
 
 export default function Schedule() {

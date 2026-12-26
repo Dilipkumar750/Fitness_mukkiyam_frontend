@@ -101,7 +101,7 @@ export default function Hero() {
               </h1>
 
               <p className="hero-stagger text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl">
-                Interactive live classes in Yoga, HIIT, Zumba, and Strength Training designed for
+                Interactive live classes in Zumba Fit, HIIT, Strength Training, and Yoga designed for
                 real Indian routines. Certified coaches watch your posture and correct every rep on
                 live 2-way video.
               </p>

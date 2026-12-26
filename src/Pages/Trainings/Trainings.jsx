@@ -7,10 +7,10 @@ import { useStudioData } from '../../context/useStudioData';
 
 const FILTERS = [
   { id: 'all', label: 'All Programs' },
+  { id: 'cardio', label: 'Zumba Fit & Aerobics' },
   { id: 'burn', label: 'Fat Loss & HIIT' },
   { id: 'strength', label: 'Strength & Core' },
   { id: 'yoga', label: 'Yoga & Mobility' },
-  { id: 'cardio', label: 'Zumba & Aerobics' },
 ];
 
 export default function Trainings() {
@@ -34,7 +34,7 @@ export default function Trainings() {
           </div>
 
           <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9] max-w-4xl text-balance">
-            Yoga, HIIT, Zumba, Strength Training &amp; more.
+            Zumba Fit, HIIT, Strength Training, Yoga &amp; more.
           </h1>
 
           <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">

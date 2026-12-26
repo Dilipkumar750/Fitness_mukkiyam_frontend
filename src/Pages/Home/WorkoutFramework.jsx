@@ -24,16 +24,16 @@ const PILLARS = [
 
 const SESSION_PREVIEWS = [
   {
-    id: 'yoga',
-    tab: 'Power Yoga',
-    title: 'Morning Power Yoga',
-    time: '7:00 AM – 8:00 AM IST',
-    coach: 'Coach Mamta B.',
-    batch: 'Batch #3',
-    burn: '340 kcal',
-    focus: 'Spine mobility, core stability, and Surya Namaskar flow',
-    streakPct: 80,
-    completed: '4 of 5 Sessions Completed',
+    id: 'zumba',
+    tab: 'Zumba Fit',
+    title: 'Bolly-Bhangra Zumba Fit',
+    time: '9:00 AM – 10:00 AM IST',
+    coach: 'Coach Sneha P.',
+    batch: 'Batch #5',
+    burn: '560 kcal',
+    focus: 'High-energy rhythm cardio with beginner-friendly footwork',
+    streakPct: 85,
+    completed: '4 of 5 Weekly Goal',
   },
   {
     id: 'hiit',
@@ -48,22 +48,22 @@ const SESSION_PREVIEWS = [
     completed: '4.5 of 5 Weekly Goal',
   },
   {
-    id: 'zumba',
-    tab: 'Zumba Fit',
-    title: 'Bolly-Bhangra Zumba Fit',
-    time: '9:00 AM – 10:00 AM IST',
-    coach: 'Coach Sneha P.',
-    batch: 'Batch #5',
-    burn: '560 kcal',
-    focus: 'High-energy rhythm cardio with beginner-friendly footwork',
-    streakPct: 85,
-    completed: '4 of 5 Weekly Goal',
+    id: 'yoga',
+    tab: 'Power Yoga',
+    title: 'Morning Power Yoga',
+    time: '7:00 AM – 8:00 AM IST',
+    coach: 'Coach Mamta B.',
+    batch: 'Batch #3',
+    burn: '340 kcal',
+    focus: 'Spine mobility, core stability, and Surya Namaskar flow',
+    streakPct: 80,
+    completed: '4 of 5 Sessions Completed',
   },
 ];
 
 export default function WorkoutFramework() {
   const [activePillar, setActivePillar] = useState('01');
-  const [selectedSession, setSelectedSession] = useState('yoga');
+  const [selectedSession, setSelectedSession] = useState('zumba');
 
   const session =
     SESSION_PREVIEWS.find((item) => item.id === selectedSession) || SESSION_PREVIEWS[0];

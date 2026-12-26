@@ -85,7 +85,7 @@ const PLANS = [
   },
 ];
 
-const REVIEW_FILTERS = ['All', 'Fat Loss', 'Yoga', 'Strength'];
+const REVIEW_FILTERS = ['All', 'Fat Loss', 'Strength', 'Yoga'];
 
 const ABOUT_METRICS = [
   { value: '95%', label: 'Member Attendance Rate' },
@@ -171,7 +171,7 @@ export default function Home() {
               02 / Tailored Training Streams
             </p>
             <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white leading-[0.95] text-balance">
-              Personalized workouts across Yoga, HIIT, Strength &amp; Zumba.
+              Personalized workouts across Zumba Fit, HIIT, Strength &amp; Yoga.
             </h2>
           </div>
           <Link
@@ -217,6 +217,38 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-6 bg-[#111111] text-white border border-white/15 grid grid-cols-1 sm:grid-cols-12">
+              <div className="sm:col-span-6 min-h-[220px]">
+                <ImageWithFallback
+                  src="/src/assets/images/program_zumba_cardio_1796481097347.jpg"
+                  alt="High energy Zumba Fit and dance cardio fitness class"
+                  fallbackTitle="Zumba Fit & Strength"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="sm:col-span-6 p-7 flex flex-col justify-between space-y-5">
+                <div className="space-y-2.5">
+                  <p className="font-mono text-xs font-semibold text-[#FF5A00]">
+                    ZUMBA FIT &amp; STRENGTH · 50 MINS
+                  </p>
+                  <h3 className="font-display text-3xl font-extrabold text-white leading-tight">
+                    Zumba Fit Cardio &amp; Muscle Sculpt
+                  </h3>
+                  <p className="text-sm text-neutral-300 leading-relaxed">
+                    Start strong with Bolly-Bhangra Zumba Fit cardio and bodyweight toning drills to
+                    keep every week high-energy and consistent.
+                  </p>
+                </div>
+                <Link
+                  to="/programs"
+                  className="text-xs font-bold text-white hover:text-[#FF5A00] inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>Explore Zumba Fit &amp; Strength</span>
+                  <FaArrowRight />
+                </Link>
+              </div>
+            </div>
+
             <div className="lg:col-span-6 bg-[#F5F4F0] text-[#070707] border border-white/15 grid grid-cols-1 sm:grid-cols-12">
               <div className="sm:col-span-6 p-7 flex flex-col justify-between space-y-5">
                 <div className="space-y-2.5">
@@ -246,38 +278,6 @@ export default function Home() {
                   fallbackTitle="Yoga & Calm"
                   className="w-full h-full object-cover"
                 />
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 bg-[#111111] text-white border border-white/15 grid grid-cols-1 sm:grid-cols-12">
-              <div className="sm:col-span-6 min-h-[220px]">
-                <ImageWithFallback
-                  src="/src/assets/images/program_zumba_cardio_1796481097347.jpg"
-                  alt="High energy Zumba and dance cardio fitness class"
-                  fallbackTitle="Zumba & Strength"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="sm:col-span-6 p-7 flex flex-col justify-between space-y-5">
-                <div className="space-y-2.5">
-                  <p className="font-mono text-xs font-semibold text-[#FF5A00]">
-                    ZUMBA &amp; STRENGTH · 50 MINS
-                  </p>
-                  <h3 className="font-display text-3xl font-extrabold text-white leading-tight">
-                    Sculpt Muscle &amp; Dance Cardio
-                  </h3>
-                  <p className="text-sm text-neutral-300 leading-relaxed">
-                    Alternate bodyweight toning drills with Bolly-Bhangra Zumba cardio to keep
-                    every week engaging.
-                  </p>
-                </div>
-                <Link
-                  to="/programs"
-                  className="text-xs font-bold text-white hover:text-[#FF5A00] inline-flex items-center gap-2 transition-colors"
-                >
-                  <span>Explore Strength &amp; Zumba</span>
-                  <FaArrowRight />
-                </Link>
               </div>
             </div>
           </div>
