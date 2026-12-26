@@ -85,7 +85,7 @@ export default function Hero() {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
             <div className="space-y-6">
               <div className="hero-stagger flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-400">
-                <span className="text-[#FF5500] font-semibold">Live Online Studio</span>
+                <span className="text-[#FF5A00] font-semibold">Live Online Studio</span>
                 <span aria-hidden="true">/</span>
                 <span>2-Way Video Coaching</span>
                 <span aria-hidden="true">/</span>
@@ -97,7 +97,7 @@ export default function Hero() {
                 style={{ fontSize: 'clamp(3.25rem, 6vw, 5.5rem)' }}
               >
                 Move daily. <br className="hidden sm:inline" />
-                <span className="text-[#FF5500]">Transform</span> your health from home.
+                <span className="text-[#FF5A00]">Transform</span> your health from home.
               </h1>
 
               <p className="hero-stagger text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl">
@@ -119,7 +119,7 @@ export default function Hero() {
                       onClick={() => setSelectedSlot(slot)}
                       className={`px-4 py-2.5 font-mono text-xs font-semibold tabular-nums transition-colors whitespace-nowrap ${
                         selectedSlot === slot
-                          ? 'bg-[#FF5500] text-white'
+                          ? 'bg-[#FF5A00] text-white'
                           : 'text-neutral-300 hover:bg-white/5 hover:text-white'
                       }`}
                     >
@@ -134,7 +134,7 @@ export default function Hero() {
                   href={trialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2.5 transition-colors duration-150 whitespace-nowrap shrink-0"
+                  className="px-7 py-4 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2.5 transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
                   <FaWhatsapp className="text-lg" />
                   <span>Book {selectedSlot} Trial — ₹1</span>
@@ -145,7 +145,7 @@ export default function Hero() {
                   className="px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm inline-flex items-center gap-2 transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
                   <span>Explore Training Plans</span>
-                  <FaArrowRight className="text-xs text-[#FF5500]" />
+                  <FaArrowRight className="text-xs text-[#FF5A00]" />
                 </Link>
               </div>
             </div>
@@ -163,12 +163,12 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none" />
 
               {/* Crisp Corner Registration Marks */}
-              <span className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#FF5500] pointer-events-none" />
-              <span className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#FF5500] pointer-events-none" />
+              <span className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#FF5A00] pointer-events-none" />
+              <span className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#FF5A00] pointer-events-none" />
 
               <div className="absolute bottom-0 inset-x-0 border-t border-white/15 bg-[#070707]/90 backdrop-blur-sm p-4 sm:p-5 flex items-center justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[11px] text-[#FF5500] font-semibold">
+                  <p className="font-mono text-[11px] text-[#FF5A00] font-semibold">
                     Zoom HD · Form Check
                   </p>
                   <p className="font-display text-2xl font-bold text-white leading-tight">

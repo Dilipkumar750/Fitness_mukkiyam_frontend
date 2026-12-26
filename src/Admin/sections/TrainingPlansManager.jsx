@@ -199,7 +199,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">
             03 / PERIODIZED BLUEPRINTS
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -213,7 +213,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Add Training Plan</span>
@@ -243,7 +243,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
 
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="font-bold text-[#FF5500]">{plan.code}</span>
+                    <span className="font-bold text-[#FF5A00]">{plan.code}</span>
                     <span className="text-neutral-400">
                       {plan.duration} · {plan.frequency}
                     </span>
@@ -258,11 +258,11 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
 
                   <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/10 text-xs font-mono">
                     <div className="text-neutral-300 flex items-center gap-2">
-                      <FaLayerGroup className="text-[#FF5500]" />
+                      <FaLayerGroup className="text-[#FF5A00]" />
                       <span>{(plan.phases || []).length} Weekly Phases</span>
                     </div>
                     <div className="text-neutral-300 flex items-center gap-2">
-                      <FaClock className="text-[#FF5500]" />
+                      <FaClock className="text-[#FF5A00]" />
                       <span>
                         {plan.sessionLength} · {plan.calories}
                       </span>
@@ -281,7 +281,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
                   <button
                     type="button"
                     onClick={() => openEdit(plan)}
-                    className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                   >
                     <FaEdit />
                     <span>Edit</span>
@@ -317,7 +317,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
                 type="text"
                 value={form.code}
                 onChange={(e) => setForm({ ...form, code: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
             <div className="sm:col-span-2">
@@ -328,7 +328,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. 8-Week Metabolic Fat Blast"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
           </div>
@@ -342,7 +342,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
                 value={form.goal}
                 onChange={(e) => setForm({ ...form, goal: e.target.value })}
                 placeholder="e.g. Fat Loss & Conditioning"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
             <div>
@@ -351,7 +351,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
                 type="text"
                 value={form.coachLead}
                 onChange={(e) => setForm({ ...form, coachLead: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
           </div>
@@ -362,7 +362,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
               type="text"
               value={form.subtitle}
               onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
             />
           </div>
 
@@ -441,7 +441,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
           {/* Weekly Phases Builder */}
           <div className="space-y-3 border-t border-white/15 pt-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-[#FF5500]">
+              <span className="font-mono text-xs font-bold text-[#FF5A00]">
                 PROGRESSIVE WEEKLY PHASES
               </span>
               <button
@@ -449,7 +449,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
                 onClick={() =>
                   setForm((prev) => ({ ...prev, phases: [...prev.phases, EMPTY_PHASE()] }))
                 }
-                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-semibold text-white"
+                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-semibold text-white"
               >
                 + Add Phase
               </button>
@@ -519,7 +519,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
           {/* Sample Session Blocks */}
           <div className="space-y-3 border-t border-white/15 pt-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-[#FF5500]">
+              <span className="font-mono text-xs font-bold text-[#FF5A00]">
                 SESSION ARCHITECTURE BLOCKS
               </span>
               <button
@@ -530,7 +530,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
                     sampleBlocks: [...prev.sampleBlocks, EMPTY_BLOCK()],
                   }))
                 }
-                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-semibold text-white"
+                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-semibold text-white"
               >
                 + Add Block
               </button>
@@ -591,7 +591,7 @@ export default function TrainingPlansManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
             >
               {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Training Plan'}
             </button>

@@ -144,7 +144,7 @@ export default function DietPlansManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">
             08 / PERSONALIZED NUTRITION
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -158,7 +158,7 @@ export default function DietPlansManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Create Diet Plan</span>
@@ -178,7 +178,7 @@ export default function DietPlansManager({ onNotify, onDataChanged }) {
             >
               <div className="p-6 space-y-4">
                 <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="text-[#FF5500] font-bold">{diet.goal}</span>
+                  <span className="text-[#FF5A00] font-bold">{diet.goal}</span>
                   <span className="text-neutral-300">{diet.dailyCalories} kcal / day</span>
                 </div>
                 <h2 className="font-display text-3xl font-extrabold text-white">{diet.title}</h2>
@@ -198,7 +198,7 @@ export default function DietPlansManager({ onNotify, onDataChanged }) {
                   <button
                     type="button"
                     onClick={() => openEdit(diet)}
-                    className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                    className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5"
                   >
                     <FaEdit />
                     <span>Edit</span>
@@ -311,13 +311,13 @@ export default function DietPlansManager({ onNotify, onDataChanged }) {
 
           <div className="space-y-3 border-t border-white/15 pt-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-[#FF5500]">DAILY MEAL SLOTS</span>
+              <span className="font-mono text-xs font-bold text-[#FF5A00]">DAILY MEAL SLOTS</span>
               <button
                 type="button"
                 onClick={() =>
                   setForm((prev) => ({ ...prev, meals: [...prev.meals, EMPTY_MEAL()] }))
                 }
-                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-semibold"
+                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-semibold"
               >
                 + Add Meal
               </button>
@@ -396,7 +396,7 @@ export default function DietPlansManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
             >
               {saving ? 'Saving...' : editingId ? 'Save Diet Plan' : 'Create Diet Plan'}
             </button>

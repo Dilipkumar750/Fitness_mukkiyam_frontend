@@ -36,6 +36,7 @@ function getYoutubeEmbedUrl(url = '') {
 import { api, getMemberToken, setMemberToken } from '../../services/api';
 import { useStudioData } from '../../context/useStudioData';
 import ImageWithFallback from '../../Components/ImageWithFallback';
+import BrandLogo from '../../Components/BrandLogo';
 import CheckoutModal from '../../Components/CheckoutModal';
 
 const TABS = [
@@ -308,9 +309,11 @@ export default function MemberDashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header Banner */}
         <div className="bg-[#0E0E0E] border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-1.5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+            <BrandLogo className="h-14 sm:h-16 w-auto self-start sm:self-center" />
+            <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-              <span className="text-[#FF5500] font-semibold">MEMBER DASHBOARD</span>
+              <span className="text-[#FF5A00] font-semibold">MEMBER DASHBOARD</span>
               <span className="text-neutral-500">/</span>
               <span
                 className={`px-2 py-0.5 border uppercase text-[10px] font-bold ${
@@ -326,6 +329,7 @@ export default function MemberDashboard() {
             <p className="text-xs sm:text-sm text-neutral-400">
               Goal: {member.fitnessGoal || 'General Fitness'} · Coach: {member.assignedTrainer || 'Studio Coach'}
             </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -333,7 +337,7 @@ export default function MemberDashboard() {
               <button
                 type="button"
                 onClick={() => setCheckoutPkg(renewalPackage)}
-                className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
+                className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
               >
                 {membership.status === 'active' ? 'Extend / Renew Package' : 'Activate Package Now'}
               </button>
@@ -341,7 +345,7 @@ export default function MemberDashboard() {
             <button
               type="button"
               onClick={loadDashboard}
-              className="px-4 py-3 bg-[#141414] hover:border-[#FF5500] border border-white/15 text-xs font-mono text-neutral-300 inline-flex items-center gap-1.5"
+              className="px-4 py-3 bg-[#141414] hover:border-[#FF5A00] border border-white/15 text-xs font-mono text-neutral-300 inline-flex items-center gap-1.5"
             >
               <FaSyncAlt className={loading ? 'animate-spin' : ''} />
               <span>Sync</span>
@@ -376,7 +380,7 @@ export default function MemberDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors border-r border-white/10 ${
                   active
-                    ? 'bg-[#FF5500] text-white'
+                    ? 'bg-[#FF5A00] text-white'
                     : 'text-neutral-300 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -393,7 +397,7 @@ export default function MemberDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 border border-white/15 divide-y md:divide-y-0 md:divide-x divide-white/15 bg-[#0E0E0E]">
               <div className="p-6 space-y-2">
                 <p className="font-mono text-xs text-neutral-400">CURRENT PACKAGE</p>
-                <p className="font-display text-3xl font-extrabold text-[#FF5500]">
+                <p className="font-display text-3xl font-extrabold text-[#FF5A00]">
                   {membership.packageName || 'No Active Package'}
                 </p>
                 <p className="text-xs text-neutral-300">
@@ -408,7 +412,7 @@ export default function MemberDashboard() {
                       <span>{durationPct}%</span>
                     </div>
                     <div className="h-2 bg-white/10 overflow-hidden">
-                      <div className="h-full bg-[#FF5500]" style={{ width: `${durationPct}%` }} />
+                      <div className="h-full bg-[#FF5A00]" style={{ width: `${durationPct}%` }} />
                     </div>
                   </div>
                 )}
@@ -426,14 +430,14 @@ export default function MemberDashboard() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('workouts')}
-                    className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-bold"
+                    className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-bold"
                   >
                     Open Workouts
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveTab('diet')}
-                    className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-bold"
+                    className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-bold"
                   >
                     Open Diet
                   </button>
@@ -445,7 +449,7 @@ export default function MemberDashboard() {
                 <p className="font-display text-3xl font-extrabold text-white tabular-nums">
                   {member.weightKg ? `${member.weightKg} kg` : 'Not logged'}
                   {weightDelta !== null && (
-                    <span className="text-sm font-mono text-[#FF5500] ml-2">
+                    <span className="text-sm font-mono text-[#FF5A00] ml-2">
                       ({Number(weightDelta) > 0 ? `+${weightDelta}` : weightDelta} kg)
                     </span>
                   )}
@@ -457,7 +461,7 @@ export default function MemberDashboard() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('progress')}
-                  className="mt-2 px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-bold"
+                  className="mt-2 px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-bold"
                 >
                   Log Today&apos;s Weight
                 </button>
@@ -479,7 +483,7 @@ export default function MemberDashboard() {
                   <span>No training packages purchased yet.</span>
                   <Link
                     to="/pricing"
-                    className="px-4 py-2 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold"
+                    className="px-4 py-2 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold"
                   >
                     Browse Packages
                   </Link>
@@ -492,7 +496,7 @@ export default function MemberDashboard() {
                       className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs"
                     >
                       <div>
-                        <p className="font-mono text-[11px] text-[#FF5500] uppercase">
+                        <p className="font-mono text-[11px] text-[#FF5A00] uppercase">
                           {pkgItem.category || 'workout'} · {pkgItem.durationDays} DAYS
                         </p>
                         <p className="font-display text-2xl font-bold text-white">
@@ -510,7 +514,7 @@ export default function MemberDashboard() {
                         <button
                           type="button"
                           onClick={() => setActiveTab('workouts')}
-                          className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white font-bold"
+                          className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5A00] text-white font-bold"
                         >
                           Access Plan
                         </button>
@@ -522,7 +526,7 @@ export default function MemberDashboard() {
             </div>
 
             {membership.status !== 'active' && (
-              <div className="bg-[#FF5500] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-[#FF5A00] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="font-mono text-xs font-bold text-black/80">MEMBERSHIP ACTION REQUIRED</p>
                   <h2 className="font-display text-3xl font-extrabold">
@@ -548,7 +552,7 @@ export default function MemberDashboard() {
           <div className="space-y-6">
             <div className="bg-[#0E0E0E] border border-white/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                   MON–SUN · ALL 7 DAYS LIVE ON ZOOM
                 </p>
                 <h2 className="font-display text-3xl font-extrabold text-white mt-1">
@@ -563,7 +567,7 @@ export default function MemberDashboard() {
               {!memberBatches.isActiveMember && (
                 <Link
                   to="/pricing"
-                  className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold shrink-0"
+                  className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold shrink-0"
                 >
                   Activate Membership
                 </Link>
@@ -582,7 +586,7 @@ export default function MemberDashboard() {
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between font-mono text-xs">
-                        <span className="font-bold text-[#FF5500]">{b.time}</span>
+                        <span className="font-bold text-[#FF5A00]">{b.time}</span>
                         <span className="uppercase text-[10px] text-neutral-400">
                           {b.period} · {b.batch}
                         </span>
@@ -599,7 +603,7 @@ export default function MemberDashboard() {
                         onClick={() => handleSelectPreferredBatch(b.id)}
                         className={`px-3 py-2 text-xs font-bold border transition-colors ${
                           isPreferred
-                            ? 'bg-[#FF5500]/20 border-[#FF5500] text-[#FF5500]'
+                            ? 'bg-[#FF5A00]/20 border-[#FF5A00] text-[#FF5A00]'
                             : 'border-white/20 text-neutral-300 hover:border-white'
                         }`}
                       >
@@ -611,7 +615,7 @@ export default function MemberDashboard() {
                           href={b.meetingLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 py-2 px-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold text-center inline-flex items-center justify-center gap-1.5 transition-colors"
+                          className="flex-1 py-2 px-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold text-center inline-flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <FaVideo className="text-[11px]" />
                           <span>Join Live Class</span>
@@ -620,7 +624,7 @@ export default function MemberDashboard() {
                         <button
                           type="button"
                           onClick={() => setActiveTab('payments')}
-                          className="flex-1 py-2 px-3 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold text-center transition-colors"
+                          className="flex-1 py-2 px-3 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-bold text-center transition-colors"
                         >
                           Unlock Link
                         </button>
@@ -651,7 +655,7 @@ export default function MemberDashboard() {
                 <div key={plan.id} className="bg-[#0E0E0E] border border-white/15 space-y-6 p-6 sm:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4">
                     <div>
-                      <p className="font-mono text-xs text-[#FF5500] font-semibold">
+                      <p className="font-mono text-xs text-[#FF5A00] font-semibold">
                         {plan.level} · {plan.durationWeeks} WEEKS · {plan.coachName}
                       </p>
                       <h2 className="font-display text-3xl font-extrabold text-white">{plan.title}</h2>
@@ -672,7 +676,7 @@ export default function MemberDashboard() {
                       <div key={`${dayObj.day}-${dIdx}`} className="border border-white/15 bg-[#111111]">
                         <div className="px-5 py-4 border-b border-white/15 flex flex-wrap items-center justify-between gap-3 bg-[#161616]">
                           <div>
-                            <span className="font-mono text-xs font-bold text-[#FF5500]">
+                            <span className="font-mono text-xs font-bold text-[#FF5A00]">
                               {dayObj.day.toUpperCase()} · {dayObj.duration}
                             </span>
                             <h3 className="font-display text-2xl font-bold text-white">
@@ -685,7 +689,7 @@ export default function MemberDashboard() {
                             className={`px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
                               isDoneToday
                                 ? 'bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white'
-                                : 'bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white'
+                                : 'bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white'
                             }`}
                           >
                             <FaCheckCircle />
@@ -720,7 +724,7 @@ export default function MemberDashboard() {
                                     />
                                   )}
                                 </div>
-                                <div className="flex items-center justify-between font-mono text-[11px] text-[#FF5500]">
+                                <div className="flex items-center justify-between font-mono text-[11px] text-[#FF5A00]">
                                   <span>
                                     {ex.sets} SETS × {ex.reps}
                                   </span>
@@ -753,7 +757,7 @@ export default function MemberDashboard() {
                                       onClick={() =>
                                         setActiveVideoKey(showInlineVideo ? '' : exKey)
                                       }
-                                      className="flex-1 py-2.5 px-3 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                                      className="flex-1 py-2.5 px-3 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
                                     >
                                       <FaPlayCircle />
                                       <span>{showInlineVideo ? 'Hide Video' : 'Play Video'}</span>
@@ -862,7 +866,7 @@ export default function MemberDashboard() {
                 <div key={diet.id} className="bg-[#0E0E0E] border border-white/15 p-6 sm:p-8 space-y-6">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/15 pb-5">
                     <div>
-                      <p className="font-mono text-xs text-[#FF5500] font-semibold">
+                      <p className="font-mono text-xs text-[#FF5A00] font-semibold">
                         {diet.goal.toUpperCase()} · {diet.coachName}
                       </p>
                       <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
@@ -873,7 +877,7 @@ export default function MemberDashboard() {
                     <div className="grid grid-cols-4 border border-white/15 divide-x divide-white/15 bg-[#141414] text-center font-mono text-xs">
                       <div className="p-3">
                         <span className="text-[10px] text-neutral-400 block">CALORIES</span>
-                        <span className="font-bold text-[#FF5500]">{diet.dailyCalories}</span>
+                        <span className="font-bold text-[#FF5A00]">{diet.dailyCalories}</span>
                       </div>
                       <div className="p-3">
                         <span className="text-[10px] text-neutral-400 block">PROTEIN</span>
@@ -894,13 +898,13 @@ export default function MemberDashboard() {
                     {(diet.meals || []).map((meal, idx) => (
                       <div key={idx} className="p-5 space-y-2 border-b border-white/15">
                         <div className="flex items-center justify-between font-mono text-xs">
-                          <span className="font-bold text-[#FF5500]">{meal.slot}</span>
+                          <span className="font-bold text-[#FF5A00]">{meal.slot}</span>
                           <span className="text-neutral-400">{meal.time}</span>
                         </div>
                         <p className="text-sm font-semibold text-white">{meal.items}</p>
                         <div className="flex items-center justify-between text-xs text-neutral-400 pt-1">
                           <span>{meal.notes}</span>
-                          <span className="font-mono text-[#FF5500] shrink-0">{meal.calories}</span>
+                          <span className="font-mono text-[#FF5A00] shrink-0">{meal.calories}</span>
                         </div>
                       </div>
                     ))}
@@ -908,7 +912,7 @@ export default function MemberDashboard() {
 
                   {(diet.guidelines || []).length > 0 && (
                     <div className="p-5 bg-[#141414] border border-white/15 space-y-2">
-                      <p className="font-mono text-xs font-bold text-[#FF5500]">COACH GUIDELINES</p>
+                      <p className="font-mono text-xs font-bold text-[#FF5A00]">COACH GUIDELINES</p>
                       <ul className="space-y-1.5 text-xs text-neutral-300">
                         {diet.guidelines.map((g, i) => (
                           <li key={i}>• {g}</li>
@@ -1014,7 +1018,7 @@ export default function MemberDashboard() {
 
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
+                  className="w-full py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
                 >
                   Save Progress Entry
                 </button>
@@ -1042,7 +1046,7 @@ export default function MemberDashboard() {
                     {progressLogs.map((log) => (
                       <tr key={log.id}>
                         <td className="py-3 px-4 font-mono text-neutral-300">{log.date}</td>
-                        <td className="py-3 px-4 font-bold text-[#FF5500]">{log.weightKg} kg</td>
+                        <td className="py-3 px-4 font-bold text-[#FF5A00]">{log.weightKg} kg</td>
                         <td className="py-3 px-4 text-neutral-300">
                           {log.waistCm ? `${log.waistCm} cm` : '—'}
                         </td>
@@ -1095,7 +1099,7 @@ export default function MemberDashboard() {
                       type="button"
                       onClick={() => setRenewalCategory(cat.id)}
                       className={`px-3 py-2 text-xs font-semibold ${
-                        renewalCategory === cat.id ? 'bg-[#FF5500] text-white' : 'text-neutral-300'
+                        renewalCategory === cat.id ? 'bg-[#FF5A00] text-white' : 'text-neutral-300'
                       }`}
                     >
                       {cat.label}
@@ -1110,7 +1114,7 @@ export default function MemberDashboard() {
                     className="p-4 bg-[#141414] border border-white/15 flex flex-col justify-between space-y-3"
                   >
                     <div>
-                      <p className="font-mono text-xs font-bold text-[#FF5500]">{pkg.name}</p>
+                      <p className="font-mono text-xs font-bold text-[#FF5A00]">{pkg.name}</p>
                       <p className="font-display text-3xl font-extrabold text-white mt-1">
                         {pkg.price}
                       </p>
@@ -1119,7 +1123,7 @@ export default function MemberDashboard() {
                     <button
                       type="button"
                       onClick={() => setCheckoutPkg(pkg)}
-                      className="w-full py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
+                      className="w-full py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
                     >
                       Pay &amp; {membership.status === 'active' ? 'Extend / Upgrade' : 'Activate'}
                     </button>
@@ -1300,7 +1304,7 @@ export default function MemberDashboard() {
 
               <button
                 type="submit"
-                className="px-6 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
+                className="px-6 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
               >
                 Save Profile Changes
               </button>
@@ -1320,8 +1324,8 @@ export default function MemberDashboard() {
       />
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 px-5 py-3.5 bg-[#111111] border border-[#FF5500] text-white text-xs font-semibold flex items-center gap-2 shadow-2xl">
-          <FaCheckCircle className="text-[#FF5500]" />
+        <div className="fixed bottom-5 right-5 z-50 px-5 py-3.5 bg-[#111111] border border-[#FF5A00] text-white text-xs font-semibold flex items-center gap-2 shadow-2xl">
+          <FaCheckCircle className="text-[#FF5A00]" />
           <span>{toast}</span>
         </div>
       )}

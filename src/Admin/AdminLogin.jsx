@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaLock, FaArrowLeft } from 'react-icons/fa';
+import { FaArrowLeft } from 'react-icons/fa';
 import { api } from '../services/api';
+import BrandLogo from '../Components/BrandLogo';
 
 export default function AdminLogin({ onSuccess }) {
   const [email, setEmail] = useState('');
@@ -33,23 +34,21 @@ export default function AdminLogin({ onSuccess }) {
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-xs text-neutral-400 hover:text-[#FF5500] transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs text-neutral-400 hover:text-[#FF5A00] transition-colors"
           >
             <FaArrowLeft />
             <span>BACK TO STUDIO</span>
           </Link>
-          <span className="font-mono text-xs font-semibold text-[#FF5500]">
+          <span className="font-mono text-xs font-semibold text-[#FF5A00]">
             STAFF &amp; ADMIN PORTAL
           </span>
         </div>
 
         <div className="bg-[#0E0E0E] border border-white/15 p-7 sm:p-9 space-y-6">
-          <div className="space-y-2">
-            <div className="w-11 h-11 bg-[#FF5500]/15 border border-[#FF5500]/40 text-[#FF5500] flex items-center justify-center">
-              <FaLock />
-            </div>
+          <div className="space-y-3">
+            <BrandLogo className="h-16 w-auto" />
             <h1 className="font-display text-4xl font-extrabold text-white uppercase tracking-tight">
-              Fitness <span className="text-[#FF5500]">Mukkiyam</span> Portal
+              Studio <span className="text-[#FF5A00]">Admin</span> Portal
             </h1>
             <p className="text-xs sm:text-sm text-neutral-400">
               Sign in as Admin, Manager, or Trainer to manage studio operations.
@@ -77,7 +76,7 @@ export default function AdminLogin({ onSuccess }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@fitnessmukkiyam.com"
-                className="w-full px-4 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-4 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
 
@@ -95,14 +94,14 @@ export default function AdminLogin({ onSuccess }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full px-4 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-4 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] disabled:opacity-60 text-white font-bold text-sm transition-colors"
+              className="w-full py-3.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] disabled:opacity-60 text-white font-bold text-sm transition-colors"
             >
               {loading ? 'Signing In...' : 'Sign In to /admin'}
             </button>

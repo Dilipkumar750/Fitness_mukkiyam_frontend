@@ -44,7 +44,7 @@ export default function Terms() {
       <section className="py-16 lg:py-20 border-b border-white/15">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
-            <span className="font-semibold text-[#FF5500]">LEGAL &amp; STUDIO POLICIES</span>
+            <span className="font-semibold text-[#FF5A00]">LEGAL &amp; STUDIO POLICIES</span>
             <span aria-hidden="true">/</span>
             <span>LAST UPDATED: DECEMBER 23, 2026</span>
           </div>
@@ -67,7 +67,7 @@ export default function Terms() {
                 className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 bg-white"
               >
                 <div className="md:col-span-4 space-y-1">
-                  <span className="font-mono text-xs font-bold text-[#FF5500] tabular-nums block">
+                  <span className="font-mono text-xs font-bold text-[#FF5A00] tabular-nums block">
                     CLAUSE {sec.num}
                   </span>
                   <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#070707] leading-tight">
@@ -83,7 +83,7 @@ export default function Terms() {
 
           <div className="bg-[#070707] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="font-mono text-xs text-[#FF5500] font-semibold">NEED CLARIFICATION?</p>
+              <p className="font-mono text-xs text-[#FF5A00] font-semibold">NEED CLARIFICATION?</p>
               <p className="text-sm text-neutral-300 mt-1">
                 Review our Privacy Policy or reach our support desk directly before enrolling.
               </p>
@@ -91,19 +91,19 @@ export default function Terms() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 to="/privacy-policy"
-                className="px-5 py-3 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white text-xs font-bold transition-colors whitespace-nowrap"
+                className="px-5 py-3 bg-white text-[#070707] hover:bg-[#FF5A00] hover:text-white text-xs font-bold transition-colors whitespace-nowrap"
               >
                 Read Privacy Policy
               </Link>
               <Link
                 to="/cancellation-and-refunds"
-                className="px-5 py-3 bg-white/10 text-white hover:bg-[#FF5500] text-xs font-bold transition-colors whitespace-nowrap"
+                className="px-5 py-3 bg-white/10 text-white hover:bg-[#FF5A00] text-xs font-bold transition-colors whitespace-nowrap"
               >
                 Cancellation &amp; Refunds
               </Link>
               <Link
                 to="/contact"
-                className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors whitespace-nowrap"
+                className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors whitespace-nowrap"
               >
                 Contact Support
               </Link>

@@ -75,7 +75,7 @@ export default function PaymentsManager({ onNotify }) {
   return (
     <div className="space-y-6">
       <div className="border-b border-white/15 pb-6">
-        <p className="font-mono text-xs font-semibold text-[#FF5500]">
+        <p className="font-mono text-xs font-semibold text-[#FF5A00]">
           09 / GATEWAY TRANSACTIONS &amp; REPORTS
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -89,7 +89,7 @@ export default function PaymentsManager({ onNotify }) {
       {/* Report KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/15 divide-y sm:divide-y-0 sm:divide-x divide-white/15 bg-[#0E0E0E]">
         <div className="p-6 space-y-1">
-          <div className="flex items-center justify-between text-[#FF5500]">
+          <div className="flex items-center justify-between text-[#FF5A00]">
             <span className="font-mono text-xs text-neutral-400">VERIFIED REVENUE</span>
             <FaRupeeSign />
           </div>
@@ -122,7 +122,7 @@ export default function PaymentsManager({ onNotify }) {
         </div>
 
         <div className="p-6 space-y-1">
-          <div className="flex items-center justify-between text-[#FF5500]">
+          <div className="flex items-center justify-between text-[#FF5A00]">
             <span className="font-mono text-xs text-neutral-400">ACTIVE MEMBERS</span>
             <FaUsers />
           </div>
@@ -142,7 +142,7 @@ export default function PaymentsManager({ onNotify }) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {summary.revenueByPackage.map((row) => (
               <div key={row.packageName} className="p-4 bg-[#141414] border border-white/15">
-                <p className="font-mono text-xs font-bold text-[#FF5500]">{row.packageName}</p>
+                <p className="font-mono text-xs font-bold text-[#FF5A00]">{row.packageName}</p>
                 <p className="font-display text-3xl font-extrabold text-white mt-1 tabular-nums">
                   ₹{row.revenue.toLocaleString('en-IN')}
                 </p>
@@ -165,7 +165,7 @@ export default function PaymentsManager({ onNotify }) {
               onClick={() => setStatusFilter(st)}
               className={`px-4 py-2.5 text-xs font-semibold uppercase transition-colors ${
                 statusFilter === st
-                  ? 'bg-[#FF5500] text-white'
+                  ? 'bg-[#FF5A00] text-white'
                   : 'text-neutral-300 hover:text-white'
               }`}
             >
@@ -181,7 +181,7 @@ export default function PaymentsManager({ onNotify }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search member, order ID..."
-            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5500]"
+            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5A00]"
           />
         </div>
       </div>

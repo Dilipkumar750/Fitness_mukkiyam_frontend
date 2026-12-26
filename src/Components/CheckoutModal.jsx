@@ -11,6 +11,7 @@ import {
   FaWallet,
 } from 'react-icons/fa';
 import { api, getMemberToken, setMemberToken } from '../services/api';
+import BrandLogo from './BrandLogo';
 
 const PAYMENT_METHODS = [
   { id: 'UPI', label: 'UPI (GPay / PhonePe)', icon: FaMobileAlt },
@@ -104,6 +105,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
         amount: order.amount,
         currency: order.currency,
         name: 'Fitness Mukkiyam',
+        image: '/favicon.png',
         description: `${order.packageName} (${order.duration})`,
         order_id: order.orderId,
         prefill: {
@@ -116,7 +118,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
           packageName: order.packageName,
           selectedMethod: method,
         },
-        theme: { color: '#FF5500' },
+        theme: { color: '#FF5A00' },
         handler: async (response) => {
           paymentHandled = true;
           setBusy(true);
@@ -185,18 +187,21 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
       >
         {/* Top Bar */}
         <div className="px-6 py-4 bg-[#141414] border-b border-white/15 flex items-center justify-between">
-          <div>
-            <p className="font-mono text-[11px] font-semibold text-[#FF5500]">
-              ONE-TIME PACKAGE CHECKOUT
-            </p>
-            <h2 className="font-display text-2xl font-extrabold text-white">
-              {pkg.name} · {pkg.price}
-            </h2>
+          <div className="flex items-center gap-3.5">
+            <BrandLogo variant="mark" className="w-10 h-10 shrink-0" />
+            <div>
+              <p className="font-mono text-[11px] font-semibold text-[#FF5A00]">
+                ONE-TIME PACKAGE CHECKOUT
+              </p>
+              <h2 className="font-display text-2xl font-extrabold text-white">
+                {pkg.name} · {pkg.price}
+              </h2>
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 border border-white/20 hover:border-[#FF5500] flex items-center justify-center text-neutral-300"
+            className="w-9 h-9 border border-white/20 hover:border-[#FF5A00] flex items-center justify-center text-neutral-300"
             aria-label="Close checkout"
           >
             <FaTimes />
@@ -212,7 +217,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
             </div>
             <div className="text-right">
               <span className="font-mono text-neutral-400 block">ONE-TIME TOTAL</span>
-              <span className="font-display text-2xl font-extrabold text-[#FF5500]">
+              <span className="font-display text-2xl font-extrabold text-[#FF5A00]">
                 {pkg.price}
               </span>
             </div>
@@ -231,7 +236,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                   type="button"
                   onClick={() => setAuthMode('login')}
                   className={`flex-1 py-2.5 text-xs font-bold ${
-                    authMode === 'login' ? 'bg-[#FF5500] text-white' : 'text-neutral-300'
+                    authMode === 'login' ? 'bg-[#FF5A00] text-white' : 'text-neutral-300'
                   }`}
                 >
                   Member Sign In
@@ -240,7 +245,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                   type="button"
                   onClick={() => setAuthMode('register')}
                   className={`flex-1 py-2.5 text-xs font-bold ${
-                    authMode === 'register' ? 'bg-[#FF5500] text-white' : 'text-neutral-300'
+                    authMode === 'register' ? 'bg-[#FF5A00] text-white' : 'text-neutral-300'
                   }`}
                 >
                   New Member Register
@@ -288,7 +293,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
+                  className="w-full py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
                 >
                   {busy
                     ? 'Please wait...'
@@ -315,11 +320,11 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                         onClick={() => setMethod(m.id)}
                         className={`p-3 border text-left flex items-center gap-2.5 text-xs font-semibold transition-colors ${
                           active
-                            ? 'border-[#FF5500] bg-[#FF5500]/15 text-white'
+                            ? 'border-[#FF5A00] bg-[#FF5A00]/15 text-white'
                             : 'border-white/15 bg-[#141414] text-neutral-300 hover:border-white/30'
                         }`}
                       >
-                        <Icon className="text-[#FF5500] shrink-0" />
+                        <Icon className="text-[#FF5A00] shrink-0" />
                         <span>{m.label}</span>
                       </button>
                     );
@@ -330,15 +335,15 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
               <p className="text-[11px] text-neutral-400 leading-relaxed">
                 One-time fixed-duration payment only (no automatic recurring charges). Membership activates
                 immediately upon verified payment. By paying, you agree to our{' '}
-                <Link to="/terms-and-conditions" onClick={onClose} className="text-white underline hover:text-[#FF5500]">
+                <Link to="/terms-and-conditions" onClick={onClose} className="text-white underline hover:text-[#FF5A00]">
                   Terms &amp; Conditions
                 </Link>
                 ,{' '}
-                <Link to="/privacy-policy" onClick={onClose} className="text-white underline hover:text-[#FF5500]">
+                <Link to="/privacy-policy" onClick={onClose} className="text-white underline hover:text-[#FF5A00]">
                   Privacy Policy
                 </Link>
                 , and{' '}
-                <Link to="/cancellation-and-refunds" onClick={onClose} className="text-white underline hover:text-[#FF5500]">
+                <Link to="/cancellation-and-refunds" onClick={onClose} className="text-white underline hover:text-[#FF5A00]">
                   Cancellation &amp; Refunds
                 </Link>
                 .
@@ -348,7 +353,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                 type="button"
                 onClick={handleInitiateOrder}
                 disabled={busy}
-                className="w-full py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <FaLock className="text-xs" />
                 <span>{busy ? 'Creating Secure Order...' : `Pay ${pkg.price} Securely`}</span>
@@ -356,7 +361,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
             </div>
           ) : step === 'verifying' ? (
             <div className="space-y-3 py-6 text-center">
-              <div className="w-8 h-8 border-2 border-[#FF5500] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-8 h-8 border-2 border-[#FF5A00] border-t-transparent rounded-full animate-spin mx-auto" />
               <h3 className="font-display text-2xl font-bold text-white">
                 Verifying Razorpay Payment...
               </h3>
@@ -377,7 +382,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                     Transaction <span className="font-mono">{resultData.payment?.paymentId}</span> verified.
                     Your <strong className="text-white">{resultData.payment?.packageName}</strong> access is
                     active until{' '}
-                    <span className="font-mono text-[#FF5500]">
+                    <span className="font-mono text-[#FF5A00]">
                       {resultData.member?.membership?.endDate
                         ? new Date(resultData.member.membership.endDate).toLocaleDateString()
                         : 'Active'}
@@ -390,7 +395,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                 <Link
                   to="/member"
                   onClick={onClose}
-                  className="flex-1 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold text-center transition-colors"
+                  className="flex-1 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold text-center transition-colors"
                 >
                   Open Member Dashboard
                 </Link>
@@ -417,7 +422,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
               <button
                 type="button"
                 onClick={() => setStep('checkout')}
-                className="w-full py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
+                className="w-full py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors"
               >
                 Retry Payment
               </button>

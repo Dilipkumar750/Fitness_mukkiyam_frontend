@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaUserShield, FaArrowRight } from 'react-icons/fa';
 import { api, getMemberToken, setMemberToken } from '../../services/api';
+import BrandLogo from '../../Components/BrandLogo';
 
 export default function MemberAuth({ initialMode = 'login' }) {
   const navigate = useNavigate();
@@ -44,8 +45,9 @@ export default function MemberAuth({ initialMode = 'login' }) {
   return (
     <div className="bg-[#070707] text-white min-h-[82vh] py-16 px-4">
       <div className="max-w-lg mx-auto bg-[#0E0E0E] border border-white/15 p-7 sm:p-10 space-y-6">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#FF5500] font-semibold">
+        <div className="space-y-3">
+          <BrandLogo className="h-16 w-auto" />
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#FF5A00] font-semibold">
             <FaUserShield />
             <span>MEMBER TRAINING PORTAL</span>
           </div>
@@ -65,7 +67,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
               setError('');
             }}
             className={`py-3 text-xs font-bold transition-colors ${
-              mode === 'login' ? 'bg-[#FF5500] text-white' : 'text-neutral-300 hover:text-white'
+              mode === 'login' ? 'bg-[#FF5A00] text-white' : 'text-neutral-300 hover:text-white'
             }`}
           >
             Member Login
@@ -77,7 +79,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
               setError('');
             }}
             className={`py-3 text-xs font-bold transition-colors ${
-              mode === 'register' ? 'bg-[#FF5500] text-white' : 'text-neutral-300 hover:text-white'
+              mode === 'register' ? 'bg-[#FF5A00] text-white' : 'text-neutral-300 hover:text-white'
             }`}
           >
             Register New Member
@@ -102,7 +104,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Karthik M."
-                    className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                    className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
                   />
                 </div>
                 <div>
@@ -115,7 +117,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                    className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
                   />
                 </div>
               </div>
@@ -128,7 +130,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
                     placeholder="e.g. Chennai"
-                    className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                    className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
                   />
                 </div>
                 <div>
@@ -158,7 +160,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               placeholder="you@example.com"
-              className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+              className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
             />
           </div>
 
@@ -171,14 +173,14 @@ export default function MemberAuth({ initialMode = 'login' }) {
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               placeholder="Minimum 6 characters"
-              className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+              className="w-full px-3.5 py-3 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+            className="w-full py-3.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
           >
             <span>
               {loading
@@ -193,7 +195,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
 
         <div className="pt-4 border-t border-white/15 text-center text-xs text-neutral-500">
           Looking for membership plans?{' '}
-          <Link to="/pricing" className="text-[#FF5500] hover:underline font-semibold">
+          <Link to="/pricing" className="text-[#FF5A00] hover:underline font-semibold">
             View Pricing &amp; Enroll Online
           </Link>
         </div>

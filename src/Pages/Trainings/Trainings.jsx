@@ -26,7 +26,7 @@ export default function Trainings() {
       <section className="py-16 lg:py-24 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
-            <span className="font-semibold text-[#FF5500]">OUR PROGRAMS</span>
+            <span className="font-semibold text-[#FF5A00]">OUR PROGRAMS</span>
             <span aria-hidden="true">/</span>
             <span>ALL LIVE, ALL ONLINE</span>
             <span aria-hidden="true">/</span>
@@ -48,14 +48,14 @@ export default function Trainings() {
               href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+              className="px-7 py-4 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
               <FaWhatsapp className="text-lg" />
               <span>Book ₹1 Trial Class</span>
             </a>
             <Link
               to="/training-plans"
-              className="px-6 py-4 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+              className="px-6 py-4 bg-white text-[#070707] hover:bg-[#FF5A00] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
               <span>Explore Training Plans</span>
               <FaArrowRight className="text-xs" />
@@ -65,7 +65,7 @@ export default function Trainings() {
               className="px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
               <span>View Class Schedule</span>
-              <FaArrowRight className="text-xs text-[#FF5500]" />
+              <FaArrowRight className="text-xs text-[#FF5A00]" />
             </Link>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function Trainings() {
 
                   <div className="p-6 sm:p-7 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-500">
-                      <span className="font-semibold text-[#FF5500]">
+                      <span className="font-semibold text-[#FF5A00]">
                         {String(index + 1).padStart(2, '0')} · {prog.title}
                       </span>
                       <span className="tabular-nums">
@@ -133,7 +133,7 @@ export default function Trainings() {
                     <ul className="space-y-2 pt-4 border-t border-black/10 text-xs sm:text-sm text-neutral-700">
                       {prog.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <FaCheck className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                          <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -148,7 +148,7 @@ export default function Trainings() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3.5 px-4 bg-[#070707] hover:bg-[#FF5500] text-white font-bold text-center text-xs sm:text-sm block transition-colors whitespace-nowrap"
+                    className="w-full py-3.5 px-4 bg-[#070707] hover:bg-[#FF5A00] text-white font-bold text-center text-xs sm:text-sm block transition-colors whitespace-nowrap"
                   >
                     Book ₹1 Trial Pass
                   </a>
@@ -164,7 +164,7 @@ export default function Trainings() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 PROGRAMMING ARCHITECTURE
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
@@ -173,7 +173,7 @@ export default function Trainings() {
             </div>
             <Link
               to="/training-plans"
-              className="text-xs sm:text-sm font-bold text-[#FF5500] hover:text-white inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+              className="text-xs sm:text-sm font-bold text-[#FF5A00] hover:text-white inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               <span>Inspect 4–12 Week Training Plans</span>
               <FaArrowRight />
@@ -183,7 +183,7 @@ export default function Trainings() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/15 divide-y md:divide-y-0 md:divide-x divide-white/15 bg-[#070707]">
             {ONLINE_PROGRAMMING_PILLARS.map((pillar) => (
               <div key={pillar.num} className="p-6 space-y-2.5">
-                <span className="font-display text-3xl font-extrabold text-[#FF5500] tabular-nums block">
+                <span className="font-display text-3xl font-extrabold text-[#FF5A00] tabular-nums block">
                   {pillar.num}
                 </span>
                 <h3 className="font-display text-2xl font-bold text-white">{pillar.title}</h3>
@@ -208,7 +208,7 @@ export default function Trainings() {
           <div className="pt-2">
             <Link
               to="/schedule"
-              className="inline-block px-7 py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
+              className="inline-block px-7 py-3.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
             >
               Check Live Time Slots
             </Link>

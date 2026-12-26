@@ -76,7 +76,7 @@ export default function FAQSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-3">
-            <p className="font-mono text-xs font-semibold text-[#FF5500]">
+            <p className="font-mono text-xs font-semibold text-[#FF5A00]">
               FAQ / Studio Handbook
             </p>
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707] leading-[0.95] text-balance">
@@ -97,10 +97,10 @@ export default function FAQSection() {
                     type="button"
                     onClick={() => toggle(index)}
                     aria-expanded={isOpen}
-                    className="w-full py-5 text-left flex items-center justify-between gap-4 hover:text-[#FF5500] transition-colors"
+                    className="w-full py-5 text-left flex items-center justify-between gap-4 hover:text-[#FF5A00] transition-colors"
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="font-mono text-xs text-[#FF5500] tabular-nums shrink-0">
+                      <span className="font-mono text-xs text-[#FF5A00] tabular-nums shrink-0">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="text-base sm:text-lg font-semibold text-[#070707]">

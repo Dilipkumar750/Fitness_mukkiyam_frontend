@@ -2,32 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --fm-orange: #ff5a00;
+  --fm-amber: #ff8a00;
+  --fm-ember: #d94400;
+  --fm-obsidian: #070707;
+  --fm-charcoal: #141414;
+  --fm-steel: #1c1c1c;
+  --fm-chalk: #f5f4f0;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #070707;
+    background-color: var(--fm-obsidian);
     color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: 'Barlow Condensed', sans-serif;
     letter-spacing: -0.015em;
   }
 
+  ::selection {
+    background-color: var(--fm-orange);
+    color: #ffffff;
+  }
+
   :focus-visible {
-    outline: 2px solid #ff5500;
+    outline: 2px solid var(--fm-orange);
     outline-offset: 2px;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Brand flame gradient aligned to the Fitness Mukkiyam logo */
+.fm-brand-gradient {
+  background: linear-gradient(135deg, var(--fm-orange) 0%, var(--fm-amber) 100%);
 }
 
 /* Signature architectural corner bracket motif for studio media plates */
@@ -39,7 +63,9 @@
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

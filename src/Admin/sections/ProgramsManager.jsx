@@ -158,7 +158,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">01 / STUDIO TRACKS</p>
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">01 / STUDIO TRACKS</p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
             Programs Manager
           </h1>
@@ -170,7 +170,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Add Program</span>
@@ -184,7 +184,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
             type="button"
             onClick={() => setFilter('all')}
             className={`px-4 py-2.5 text-xs font-semibold transition-colors ${
-              filter === 'all' ? 'bg-[#FF5500] text-white' : 'text-neutral-300 hover:text-white'
+              filter === 'all' ? 'bg-[#FF5A00] text-white' : 'text-neutral-300 hover:text-white'
             }`}
           >
             All ({programs.length})
@@ -195,7 +195,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
               type="button"
               onClick={() => setFilter(cat.id)}
               className={`px-4 py-2.5 text-xs font-semibold transition-colors ${
-                filter === cat.id ? 'bg-[#FF5500] text-white' : 'text-neutral-300 hover:text-white'
+                filter === cat.id ? 'bg-[#FF5A00] text-white' : 'text-neutral-300 hover:text-white'
               }`}
             >
               {cat.label}
@@ -210,7 +210,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search programs..."
-            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5500]"
+            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5A00]"
           />
         </div>
       </div>
@@ -239,7 +239,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                     className={`absolute top-3 right-3 font-mono text-[10px] uppercase px-2.5 py-1 font-bold ${
                       prog.isActive === false
                         ? 'bg-neutral-900/90 text-neutral-400 border border-white/20'
-                        : 'bg-[#FF5500] text-white'
+                        : 'bg-[#FF5A00] text-white'
                     }`}
                   >
                     {prog.isActive === false ? 'Hidden' : 'Active'}
@@ -248,7 +248,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
 
                 <div className="p-5 space-y-3">
                   <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400">
-                    <span className="text-[#FF5500] font-semibold uppercase">{prog.category}</span>
+                    <span className="text-[#FF5A00] font-semibold uppercase">{prog.category}</span>
                     <span>
                       {prog.duration} · {prog.intensity}
                     </span>
@@ -263,7 +263,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                   <ul className="space-y-1 pt-2 border-t border-white/10 text-xs text-neutral-300">
                     {(prog.features || []).slice(0, 3).map((f) => (
                       <li key={f} className="flex items-center gap-2">
-                        <FaCheck className="text-[#FF5500] text-[10px] shrink-0" />
+                        <FaCheck className="text-[#FF5A00] text-[10px] shrink-0" />
                         <span className="truncate">{f}</span>
                       </li>
                     ))}
@@ -275,7 +275,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                 <button
                   type="button"
                   onClick={() => openEdit(prog)}
-                  className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <FaEdit />
                   <span>Edit</span>
@@ -313,7 +313,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. Weight Loss Program"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
             <div>
@@ -326,7 +326,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                 value={form.headline}
                 onChange={(e) => setForm({ ...form, headline: e.target.value })}
                 placeholder="e.g. Exercises Focused on Fat Loss"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
           </div>
@@ -337,7 +337,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               >
                 {CATEGORY_OPTIONS.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -353,7 +353,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                 value={form.duration}
                 onChange={(e) => setForm({ ...form, duration: e.target.value })}
                 placeholder="45 Mins"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
             <div>
@@ -363,7 +363,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                 value={form.intensity}
                 onChange={(e) => setForm({ ...form, intensity: e.target.value })}
                 placeholder="High"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
           </div>
@@ -378,12 +378,12 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
                 value={form.image}
                 onChange={(e) => setForm({ ...form, image: e.target.value })}
                 placeholder="/src/assets/images/..."
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-xs font-mono text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-xs font-mono text-white focus:outline-none focus:border-[#FF5A00]"
               />
               <select
                 value={form.image}
                 onChange={(e) => setForm({ ...form, image: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5A00]"
               >
                 {IMAGE_PRESETS.map((img) => (
                   <option key={img.path} value={img.path}>
@@ -403,7 +403,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
               required
               value={form.desc}
               onChange={(e) => setForm({ ...form, desc: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
             />
           </div>
 
@@ -416,7 +416,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
               value={form.featuresText}
               onChange={(e) => setForm({ ...form, featuresText: e.target.value })}
               placeholder={'Tabata & Interval Conditioning\nEPOC Afterburn Metabolism'}
-              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-xs font-mono text-white focus:outline-none focus:border-[#FF5500]"
+              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-xs font-mono text-white focus:outline-none focus:border-[#FF5A00]"
             />
           </div>
 
@@ -425,7 +425,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
               type="checkbox"
               checked={form.isActive}
               onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-              className="accent-[#FF5500] w-4 h-4"
+              className="accent-[#FF5A00] w-4 h-4"
             />
             <span>Visible on public Programs page</span>
           </label>
@@ -441,7 +441,7 @@ export default function ProgramsManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
             >
               {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Program'}
             </button>

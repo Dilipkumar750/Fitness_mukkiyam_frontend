@@ -31,14 +31,14 @@ export default function TrainingPlans() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
-                <span className="font-semibold text-[#FF5500]">ONLINE FITNESS PROGRAMMING</span>
+                <span className="font-semibold text-[#FF5A00]">ONLINE FITNESS PROGRAMMING</span>
                 <span aria-hidden="true">/</span>
                 <span>PERIODIZED MULTI-WEEK BLOCKS</span>
                 <span aria-hidden="true">/</span>
                 <span>ZERO EQUIPMENT REQUIRED</span>
               </div>
               <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9] text-balance">
-                Structured <span className="text-[#FF5500]">Training Plans</span> built for live home
+                Structured <span className="text-[#FF5A00]">Training Plans</span> built for live home
                 coaching.
               </h1>
               <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
@@ -49,20 +49,20 @@ export default function TrainingPlans() {
             </div>
 
             <div className="lg:col-span-4 bg-[#111111] border border-white/15 p-6 space-y-4">
-              <p className="font-mono text-xs text-[#FF5500] font-semibold">
+              <p className="font-mono text-xs text-[#FF5A00] font-semibold">
                 INCLUDED IN EVERY MEMBERSHIP
               </p>
               <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
                 <li className="flex items-start gap-2">
-                  <FaCheck className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                  <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                   <span>Coach-assigned track based on your BMI &amp; goal</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <FaCheck className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                  <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                   <span>Beginner, Intermediate &amp; Advanced scaling on live video</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <FaCheck className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                  <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                   <span>11 daily batch timings across morning &amp; evening</span>
                 </li>
               </ul>
@@ -76,7 +76,7 @@ export default function TrainingPlans() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 01 / INTERACTIVE PROGRAMMING EXPLORER
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707] leading-tight">
@@ -97,7 +97,7 @@ export default function TrainingPlans() {
                     onClick={() => setLevel(item)}
                     className={`px-4 py-2.5 text-xs font-bold transition-colors whitespace-nowrap ${
                       level === item
-                        ? 'bg-[#FF5500] text-white'
+                        ? 'bg-[#FF5A00] text-white'
                         : 'text-neutral-700 hover:text-[#070707]'
                     }`}
                   >
@@ -124,7 +124,7 @@ export default function TrainingPlans() {
                   }`}
                 >
                   <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="font-bold text-[#FF5500]">{plan.code}</span>
+                    <span className="font-bold text-[#FF5A00]">{plan.code}</span>
                     <span className={`tabular-nums ${isSelected ? 'text-neutral-300' : 'text-neutral-500'}`}>
                       {plan.duration}
                     </span>
@@ -161,7 +161,7 @@ export default function TrainingPlans() {
                 </div>
 
                 <div className="p-6 sm:p-8 space-y-5">
-                  <div className="font-mono text-xs text-[#FF5500] font-semibold">
+                  <div className="font-mono text-xs text-[#FF5A00] font-semibold">
                     {activePlan.code} · {activePlan.goal.toUpperCase()}
                   </div>
                   <h3 className="font-display text-4xl font-extrabold text-[#070707] leading-none">
@@ -207,7 +207,7 @@ export default function TrainingPlans() {
                   href={planEnrollUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-6 bg-[#FF5500] hover:bg-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  className="w-full py-4 px-6 bg-[#FF5A00] hover:bg-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <FaWhatsapp className="text-base" />
                   <span>Start {activePlan.title} ({level})</span>
@@ -222,7 +222,7 @@ export default function TrainingPlans() {
                   <h4 className="font-display text-3xl font-extrabold text-[#070707]">
                     Progressive Weekly Roadmap
                   </h4>
-                  <span className="font-mono text-xs text-[#FF5500] font-semibold">
+                  <span className="font-mono text-xs text-[#FF5A00] font-semibold">
                     {level.toUpperCase()} WORK / REST SCALING
                   </span>
                 </div>
@@ -234,7 +234,7 @@ export default function TrainingPlans() {
                       className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start"
                     >
                       <div className="sm:col-span-3">
-                        <span className="font-mono text-xs font-bold text-[#FF5500] block tabular-nums">
+                        <span className="font-mono text-xs font-bold text-[#FF5A00] block tabular-nums">
                           {phase.week}
                         </span>
                         <span className="font-mono text-xs font-semibold text-[#070707] tabular-nums">
@@ -252,7 +252,7 @@ export default function TrainingPlans() {
 
               <div className="p-6 sm:p-8 space-y-5 bg-[#FAFAFA]">
                 <div>
-                  <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                  <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                     INSIDE A SINGLE LIVE CLASS
                   </p>
                   <h4 className="font-display text-3xl font-extrabold text-[#070707] mt-0.5">
@@ -263,7 +263,7 @@ export default function TrainingPlans() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 border border-black/15 divide-y sm:divide-y-0 divide-x divide-black/15 bg-white">
                   {activePlan.sampleBlocks.map((item) => (
                     <div key={item.time} className="p-4 space-y-1.5 border-b border-black/15">
-                      <span className="font-mono text-xs font-bold text-[#FF5500] tabular-nums block">
+                      <span className="font-mono text-xs font-bold text-[#FF5A00] tabular-nums block">
                         {item.time}
                       </span>
                       <h5 className="font-bold text-sm text-[#070707]">{item.block}</h5>
@@ -282,7 +282,7 @@ export default function TrainingPlans() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 02 / 7-DAY STUDIO PERIODIZATION
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight">
@@ -291,16 +291,16 @@ export default function TrainingPlans() {
             </div>
             <Link
               to="/schedule"
-              className="text-sm font-semibold text-white hover:text-[#FF5500] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+              className="text-sm font-semibold text-white hover:text-[#FF5A00] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               <span>Match with live batch times</span>
-              <FaArrowRight className="text-xs text-[#FF5500]" />
+              <FaArrowRight className="text-xs text-[#FF5A00]" />
             </Link>
           </div>
 
           <div className="border border-white/15 overflow-x-auto bg-[#0E0E0E]">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#141414] border-b border-white/15 font-mono text-xs text-[#FF5500]">
+              <thead className="bg-[#141414] border-b border-white/15 font-mono text-xs text-[#FF5A00]">
                 <tr>
                   <th className="py-4 px-5 font-semibold">DAY</th>
                   <th className="py-4 px-5 font-semibold">TRAINING FOCUS</th>
@@ -323,7 +323,7 @@ export default function TrainingPlans() {
                     </td>
                     <td className="py-4 px-5 text-neutral-300">{row.morningTrack}</td>
                     <td className="py-4 px-5 text-neutral-300">{row.eveningTrack}</td>
-                    <td className="py-4 px-5 font-mono font-semibold text-[#FF5500] tabular-nums whitespace-nowrap">
+                    <td className="py-4 px-5 font-mono font-semibold text-[#FF5A00] tabular-nums whitespace-nowrap">
                       {row.rpe}
                     </td>
                   </tr>
@@ -338,7 +338,7 @@ export default function TrainingPlans() {
       <section className="py-16 lg:py-20 bg-white text-[#070707] border-b border-black/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#FF5500]">
+            <p className="font-mono text-xs font-semibold text-[#FF5A00]">
               03 / HOW ONLINE PROGRAMMING WORKS
             </p>
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707]">
@@ -349,7 +349,7 @@ export default function TrainingPlans() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-black/15 divide-y md:divide-y-0 md:divide-x divide-black/15 bg-[#F5F4F0]">
             {ONLINE_PROGRAMMING_PILLARS.map((pillar) => (
               <div key={pillar.num} className="p-7 space-y-3 bg-white">
-                <span className="font-display text-4xl font-extrabold text-[#FF5500] tabular-nums block">
+                <span className="font-display text-4xl font-extrabold text-[#FF5A00] tabular-nums block">
                   {pillar.num}
                 </span>
                 <h3 className="font-display text-2xl font-bold text-[#070707]">{pillar.title}</h3>

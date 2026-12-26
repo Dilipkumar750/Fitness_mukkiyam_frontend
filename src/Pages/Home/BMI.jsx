@@ -51,7 +51,7 @@ export default function BMI() {
           {/* Left: Precision Input Lab */}
           <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-8 lg:border-r border-black/15">
             <div className="space-y-3">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 BMI &amp; Program Prescription Lab
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707] leading-[0.95] text-balance">
@@ -79,7 +79,7 @@ export default function BMI() {
                     >
                       −
                     </button>
-                    <span className="font-mono text-base font-bold text-[#FF5500] tabular-nums w-16 text-center">
+                    <span className="font-mono text-base font-bold text-[#FF5A00] tabular-nums w-16 text-center">
                       {height} cm
                     </span>
                     <button
@@ -99,7 +99,7 @@ export default function BMI() {
                   max="220"
                   value={height}
                   onChange={(e) => setHeight(Number(e.target.value))}
-                  className="w-full accent-[#FF5500] cursor-pointer"
+                  className="w-full accent-[#FF5A00] cursor-pointer"
                 />
               </div>
 
@@ -118,7 +118,7 @@ export default function BMI() {
                     >
                       −
                     </button>
-                    <span className="font-mono text-base font-bold text-[#FF5500] tabular-nums w-16 text-center">
+                    <span className="font-mono text-base font-bold text-[#FF5A00] tabular-nums w-16 text-center">
                       {weight} kg
                     </span>
                     <button
@@ -138,7 +138,7 @@ export default function BMI() {
                   max="150"
                   value={weight}
                   onChange={(e) => setWeight(Number(e.target.value))}
-                  className="w-full accent-[#FF5500] cursor-pointer"
+                  className="w-full accent-[#FF5A00] cursor-pointer"
                 />
               </div>
             </div>
@@ -147,14 +147,14 @@ export default function BMI() {
               <div>
                 <span className="text-xs font-mono text-neutral-500 block">AVG SESSION BURN</span>
                 <span className="font-display text-2xl font-bold text-[#070707] inline-flex items-center gap-1.5 mt-0.5 tabular-nums">
-                  <FaFire className="text-[#FF5500] text-sm" />
+                  <FaFire className="text-[#FF5A00] text-sm" />
                   520 kcal
                 </span>
               </div>
               <div>
                 <span className="text-xs font-mono text-neutral-500 block">ATTENDANCE STREAK</span>
                 <span className="font-display text-2xl font-bold text-[#070707] inline-flex items-center gap-1.5 mt-0.5 tabular-nums">
-                  <FaCheckCircle className="text-[#FF5500] text-sm" />
+                  <FaCheckCircle className="text-[#FF5A00] text-sm" />
                   94% Active
                 </span>
               </div>
@@ -176,7 +176,7 @@ export default function BMI() {
                   {bmi}
                 </span>
                 <div className="space-y-1">
-                  <p className="font-display text-3xl font-bold text-[#FF5500] leading-none">
+                  <p className="font-display text-3xl font-bold text-[#FF5A00] leading-none">
                     {status}
                   </p>
                   <p className="font-mono text-xs text-neutral-400">{statusNote}</p>
@@ -191,7 +191,7 @@ export default function BMI() {
                     <div
                       key={zone.id}
                       className={`py-2.5 px-1 transition-colors ${
-                        active ? 'bg-[#FF5500] text-white' : 'bg-[#111111] text-neutral-400'
+                        active ? 'bg-[#FF5A00] text-white' : 'bg-[#111111] text-neutral-400'
                       }`}
                     >
                       <span className="block font-mono text-[10px] font-semibold tabular-nums">
@@ -204,7 +204,7 @@ export default function BMI() {
               </div>
 
               <div className="p-5 bg-[#111111] border border-white/15 space-y-1.5">
-                <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                   RECOMMENDED LIVE TRACK
                 </p>
                 <p className="text-sm sm:text-base text-neutral-200 leading-relaxed">
@@ -218,7 +218,7 @@ export default function BMI() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 px-6 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold inline-flex items-center justify-center gap-2 text-sm transition-colors whitespace-nowrap"
+                className="w-full py-4 px-6 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold inline-flex items-center justify-center gap-2 text-sm transition-colors whitespace-nowrap"
               >
                 <FaWhatsapp className="text-lg" />
                 <span>Book ₹1 Trial For My Goal</span>

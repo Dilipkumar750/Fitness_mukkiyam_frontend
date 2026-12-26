@@ -23,7 +23,7 @@ export default function AdminModal({ isOpen, onClose, title, subtitle, children,
         <div className="px-6 py-4 border-b border-white/15 flex items-center justify-between gap-4 bg-[#141414] shrink-0">
           <div>
             {subtitle && (
-              <p className="font-mono text-[11px] font-semibold text-[#FF5500] uppercase">
+              <p className="font-mono text-[11px] font-semibold text-[#FF5A00] uppercase">
                 {subtitle}
               </p>
             )}
@@ -34,7 +34,7 @@ export default function AdminModal({ isOpen, onClose, title, subtitle, children,
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 border border-white/20 hover:border-[#FF5500] hover:text-[#FF5500] flex items-center justify-center text-neutral-300 transition-colors"
+            className="w-9 h-9 border border-white/20 hover:border-[#FF5A00] hover:text-[#FF5A00] flex items-center justify-center text-neutral-300 transition-colors"
             aria-label="Close modal"
           >
             <FaTimes />

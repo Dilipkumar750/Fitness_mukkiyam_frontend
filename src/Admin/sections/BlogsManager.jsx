@@ -165,7 +165,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">05 / FITNESS JOURNAL</p>
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">05 / FITNESS JOURNAL</p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
             Blogs Manager
           </h1>
@@ -177,7 +177,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Write Article</span>
@@ -192,7 +192,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
             onClick={() => setCategoryFilter(cat)}
             className={`px-4 py-2.5 text-xs font-semibold transition-colors ${
               categoryFilter === cat
-                ? 'bg-[#FF5500] text-white'
+                ? 'bg-[#FF5A00] text-white'
                 : 'text-neutral-300 hover:text-white'
             }`}
           >
@@ -224,7 +224,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
                     className={`absolute top-3 right-3 font-mono text-[10px] uppercase px-2.5 py-1 font-bold ${
                       post.status === 'draft'
                         ? 'bg-yellow-500 text-black'
-                        : 'bg-[#FF5500] text-white'
+                        : 'bg-[#FF5A00] text-white'
                     }`}
                   >
                     {post.status === 'draft' ? 'Draft' : 'Published'}
@@ -233,7 +233,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
 
                 <div className="p-5 space-y-2.5">
                   <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400">
-                    <span className="text-[#FF5500] font-semibold">{post.category}</span>
+                    <span className="text-[#FF5A00] font-semibold">{post.category}</span>
                     <span>{post.readTime}</span>
                   </div>
                   <h2 className="font-display text-2xl font-extrabold text-white leading-tight">
@@ -253,7 +253,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
                   href={`/blogs/${post.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono text-neutral-300 hover:text-[#FF5500] inline-flex items-center gap-1.5"
+                  className="text-xs font-mono text-neutral-300 hover:text-[#FF5A00] inline-flex items-center gap-1.5"
                 >
                   <span>Preview</span>
                   <FaExternalLinkAlt className="text-[10px]" />
@@ -262,7 +262,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
                   <button
                     type="button"
                     onClick={() => openEdit(post)}
-                    className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                   >
                     <FaEdit />
                     <span>Edit</span>
@@ -300,7 +300,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
                 required
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
 
@@ -422,13 +422,13 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
 
           <div className="space-y-3 border-t border-white/15 pt-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-[#FF5500]">ARTICLE SECTIONS</span>
+              <span className="font-mono text-xs font-bold text-[#FF5A00]">ARTICLE SECTIONS</span>
               <button
                 type="button"
                 onClick={() =>
                   setForm((prev) => ({ ...prev, sections: [...prev.sections, EMPTY_SECTION()] }))
                 }
-                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-semibold text-white"
+                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-semibold text-white"
               >
                 + Add Section
               </button>
@@ -482,7 +482,7 @@ export default function BlogsManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
             >
               {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Publish Article'}
             </button>

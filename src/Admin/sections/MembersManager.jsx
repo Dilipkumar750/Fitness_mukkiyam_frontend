@@ -205,7 +205,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">
             06 / MEMBER DIRECTORY &amp; ASSIGNMENTS
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -219,7 +219,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={() => setCreateOpen(true)}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Add Member</span>
@@ -236,7 +236,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
               onClick={() => setStatusFilter(st)}
               className={`px-4 py-2.5 text-xs font-semibold uppercase transition-colors ${
                 statusFilter === st
-                  ? 'bg-[#FF5500] text-white'
+                  ? 'bg-[#FF5A00] text-white'
                   : 'text-neutral-300 hover:text-white'
               }`}
             >
@@ -252,7 +252,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, email, phone..."
-            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5500]"
+            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5A00]"
           />
         </div>
       </div>
@@ -314,7 +314,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                         type="button"
                         onClick={() => openProgress(m)}
                         title="Monitor Fitness Progress"
-                        className="px-3 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                        className="px-3 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5"
                       >
                         <FaChartLine />
                         <span>Progress</span>
@@ -323,7 +323,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                         type="button"
                         onClick={() => openManage(m)}
                         title="Manage Membership & Assign Plans"
-                        className="px-3 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                        className="px-3 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5"
                       >
                         <FaEdit />
                         <span>Manage</span>
@@ -422,7 +422,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
             >
               {saving ? 'Creating...' : 'Create Member'}
             </button>
@@ -452,7 +452,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                 </span>
                 <span className="text-neutral-300">
                   Expiry:{' '}
-                  <strong className="text-[#FF5500]">
+                  <strong className="text-[#FF5A00]">
                     {editMember.membership?.endDate
                       ? new Date(editMember.membership.endDate).toLocaleDateString()
                       : 'Not set'}
@@ -537,7 +537,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
 
             {/* Assign Workout Plans */}
             <div className="border-t border-white/15 pt-4 space-y-2.5">
-              <p className="font-mono text-xs font-bold text-[#FF5500]">ASSIGN WORKOUT PLANS</p>
+              <p className="font-mono text-xs font-bold text-[#FF5A00]">ASSIGN WORKOUT PLANS</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {workoutPlans.map((wp) => {
                   const checked = editForm.assignedWorkoutPlanIds.includes(wp.id);
@@ -548,7 +548,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                       onClick={() => toggleAssignment('assignedWorkoutPlanIds', wp.id)}
                       className={`p-3 border text-left flex items-center justify-between gap-2 text-xs ${
                         checked
-                          ? 'border-[#FF5500] bg-[#FF5500]/15 text-white'
+                          ? 'border-[#FF5A00] bg-[#FF5A00]/15 text-white'
                           : 'border-white/15 bg-[#141414] text-neutral-300'
                       }`}
                     >
@@ -558,7 +558,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                           {wp.level} · {wp.durationWeeks}w
                         </span>
                       </div>
-                      {checked && <FaCheck className="text-[#FF5500]" />}
+                      {checked && <FaCheck className="text-[#FF5A00]" />}
                     </button>
                   );
                 })}
@@ -567,7 +567,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
 
             {/* Assign Diet Plans */}
             <div className="border-t border-white/15 pt-4 space-y-2.5">
-              <p className="font-mono text-xs font-bold text-[#FF5500]">ASSIGN DIET PLANS</p>
+              <p className="font-mono text-xs font-bold text-[#FF5A00]">ASSIGN DIET PLANS</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {dietPlans.map((dp) => {
                   const checked = editForm.assignedDietPlanIds.includes(dp.id);
@@ -578,7 +578,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                       onClick={() => toggleAssignment('assignedDietPlanIds', dp.id)}
                       className={`p-3 border text-left flex items-center justify-between gap-2 text-xs ${
                         checked
-                          ? 'border-[#FF5500] bg-[#FF5500]/15 text-white'
+                          ? 'border-[#FF5A00] bg-[#FF5A00]/15 text-white'
                           : 'border-white/15 bg-[#141414] text-neutral-300'
                       }`}
                     >
@@ -588,7 +588,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                           {dp.dailyCalories} kcal · {dp.goal}
                         </span>
                       </div>
-                      {checked && <FaCheck className="text-[#FF5500]" />}
+                      {checked && <FaCheck className="text-[#FF5A00]" />}
                     </button>
                   );
                 })}
@@ -606,7 +606,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
+                className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
               >
                 {saving ? 'Saving...' : 'Save Assignments'}
               </button>
@@ -628,7 +628,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
             <div className="grid grid-cols-3 gap-4 bg-[#141414] border border-white/15 p-4 font-mono">
               <div>
                 <span className="text-neutral-400 block text-[10px]">CURRENT WEIGHT</span>
-                <span className="text-lg font-bold text-[#FF5500]">
+                <span className="text-lg font-bold text-[#FF5A00]">
                   {progressDetail.member?.weightKg ? `${progressDetail.member.weightKg} kg` : '—'}
                 </span>
               </div>
@@ -649,7 +649,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
             </div>
 
             <div>
-              <h3 className="font-mono font-bold text-[#FF5500] mb-2">BODY MEASUREMENTS LOG</h3>
+              <h3 className="font-mono font-bold text-[#FF5A00] mb-2">BODY MEASUREMENTS LOG</h3>
               <div className="border border-white/15 overflow-x-auto">
                 <table className="w-full text-left">
                   <thead className="bg-[#141414] border-b border-white/15 font-mono text-[10px] text-neutral-400">
@@ -665,7 +665,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
                     {(progressDetail.progressLogs || []).map((l) => (
                       <tr key={l.id}>
                         <td className="py-2.5 px-4 font-mono">{l.date}</td>
-                        <td className="py-2.5 px-4 font-bold text-[#FF5500]">{l.weightKg} kg</td>
+                        <td className="py-2.5 px-4 font-bold text-[#FF5A00]">{l.weightKg} kg</td>
                         <td className="py-2.5 px-4">{l.waistCm ? `${l.waistCm} cm` : '—'}</td>
                         <td className="py-2.5 px-4">{l.bodyFatPct ? `${l.bodyFatPct}%` : '—'}</td>
                         <td className="py-2.5 px-4 text-neutral-400">{l.notes || '—'}</td>
@@ -684,7 +684,7 @@ export default function MembersManager({ onNotify, onDataChanged }) {
             </div>
 
             <div>
-              <h3 className="font-mono font-bold text-[#FF5500] mb-2">WORKOUT COMPLETION HISTORY</h3>
+              <h3 className="font-mono font-bold text-[#FF5A00] mb-2">WORKOUT COMPLETION HISTORY</h3>
               <div className="border border-white/15 overflow-x-auto">
                 <table className="w-full text-left">
                   <thead className="bg-[#141414] border-b border-white/15 font-mono text-[10px] text-neutral-400">

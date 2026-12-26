@@ -147,7 +147,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">
             07 / MEMBER EXERCISE LIBRARIES
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -161,7 +161,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Create Workout Plan</span>
@@ -186,7 +186,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
               >
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-[#FF5500] font-bold">{plan.level}</span>
+                    <span className="text-[#FF5A00] font-bold">{plan.level}</span>
                     <span className="text-neutral-400">{plan.durationWeeks} Weeks</span>
                   </div>
                   <h2 className="font-display text-3xl font-extrabold text-white">{plan.title}</h2>
@@ -194,7 +194,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
 
                   <div className="pt-2 border-t border-white/10 flex flex-wrap gap-4 font-mono text-xs text-neutral-300">
                     <span>{(plan.schedule || []).length} Scheduled Days</span>
-                    <span className="inline-flex items-center gap-1.5 text-[#FF5500]">
+                    <span className="inline-flex items-center gap-1.5 text-[#FF5A00]">
                       <FaVideo />
                       <span>{totalExercises} Exercises w/ Video</span>
                     </span>
@@ -207,7 +207,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
                     <button
                       type="button"
                       onClick={() => openEdit(plan)}
-                      className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5"
                     >
                       <FaEdit />
                       <span>Edit</span>
@@ -302,7 +302,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
 
           <div className="space-y-4 border-t border-white/15 pt-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-[#FF5500]">
+              <span className="font-mono text-xs font-bold text-[#FF5A00]">
                 DAILY SCHEDULE &amp; EXERCISES
               </span>
               <button
@@ -310,7 +310,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
                 onClick={() =>
                   setForm((prev) => ({ ...prev, schedule: [...prev.schedule, EMPTY_DAY()] }))
                 }
-                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5500] text-xs font-semibold"
+                className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5A00] text-xs font-semibold"
               >
                 + Add Day
               </button>
@@ -435,7 +435,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
                     const nextEx = [...(dayObj.exercises || []), EMPTY_EXERCISE()];
                     updateDay(dIdx, 'exercises', nextEx);
                   }}
-                  className="px-3 py-1 bg-white/10 hover:bg-[#FF5500] text-[11px] font-semibold"
+                  className="px-3 py-1 bg-white/10 hover:bg-[#FF5A00] text-[11px] font-semibold"
                 >
                   + Add Exercise to {dayObj.day}
                 </button>
@@ -454,7 +454,7 @@ export default function WorkoutPlansManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
             >
               {saving ? 'Saving...' : editingId ? 'Save Workout Plan' : 'Create Workout Plan'}
             </button>

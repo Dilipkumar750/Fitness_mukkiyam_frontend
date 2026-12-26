@@ -133,7 +133,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">04 / MEMBER PROOF</p>
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">04 / MEMBER PROOF</p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
             Reviews Manager
           </h1>
@@ -145,7 +145,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Add Review</span>
@@ -170,7 +170,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
             onClick={() => setStatusFilter(item.id)}
             className={`px-4 py-2.5 text-xs font-semibold transition-colors ${
               statusFilter === item.id
-                ? 'bg-[#FF5500] text-white'
+                ? 'bg-[#FF5A00] text-white'
                 : 'text-neutral-300 hover:text-white'
             }`}
           >
@@ -192,14 +192,14 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex text-[#FF5500] text-xs gap-0.5">
+                  <div className="flex text-[#FF5A00] text-xs gap-0.5">
                     {[...Array(rev.rating || 5)].map((_, i) => (
                       <FaStar key={i} />
                     ))}
                   </div>
                   <div className="flex items-center gap-2 font-mono text-[10px]">
                     {rev.featured && (
-                      <span className="px-2 py-0.5 bg-[#FF5500]/20 text-[#FF5500] border border-[#FF5500]/40 uppercase">
+                      <span className="px-2 py-0.5 bg-[#FF5A00]/20 text-[#FF5A00] border border-[#FF5A00]/40 uppercase">
                         Featured
                       </span>
                     )}
@@ -215,7 +215,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
                   </div>
                 </div>
 
-                <p className="font-mono text-[11px] text-[#FF5500]">{rev.category}</p>
+                <p className="font-mono text-[11px] text-[#FF5A00]">{rev.category}</p>
                 <p className="text-sm text-neutral-200 leading-relaxed">&ldquo;{rev.text}&rdquo;</p>
                 <p className="font-mono text-xs text-neutral-400">Result: {rev.outcome}</p>
               </div>
@@ -233,7 +233,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
                     type="button"
                     onClick={() => toggleStatus(rev)}
                     title={rev.status === 'hidden' ? 'Publish review' : 'Hide review'}
-                    className="p-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs transition-colors"
+                    className="p-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs transition-colors"
                   >
                     {rev.status === 'hidden' ? <FaEye /> : <FaEyeSlash />}
                   </button>
@@ -241,7 +241,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
                     type="button"
                     onClick={() => openEdit(rev)}
                     title="Edit review"
-                    className="p-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs transition-colors"
+                    className="p-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs transition-colors"
                   >
                     <FaEdit />
                   </button>
@@ -277,7 +277,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
             <div>
@@ -287,7 +287,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
                 required
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
           </div>
@@ -355,7 +355,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
               required
               value={form.text}
               onChange={(e) => setForm({ ...form, text: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+              className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
             />
           </div>
 
@@ -367,7 +367,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
                 onChange={(e) =>
                   setForm({ ...form, status: e.target.checked ? 'published' : 'hidden' })
                 }
-                className="accent-[#FF5500] w-4 h-4"
+                className="accent-[#FF5A00] w-4 h-4"
               />
               <span>Published on website</span>
             </label>
@@ -377,7 +377,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
                 type="checkbox"
                 checked={form.featured}
                 onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-                className="accent-[#FF5500] w-4 h-4"
+                className="accent-[#FF5A00] w-4 h-4"
               />
               <span>Feature on Home Page</span>
             </label>
@@ -394,7 +394,7 @@ export default function ReviewsManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
             >
               {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Add Review'}
             </button>

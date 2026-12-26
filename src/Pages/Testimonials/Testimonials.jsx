@@ -68,9 +68,9 @@ export default function Testimonials() {
       <section className="py-16 lg:py-20 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
-            <span className="font-semibold text-[#FF5500]">GOOGLE VERIFIED · 4.9 / 5.0</span>
+            <span className="font-semibold text-[#FF5A00]">GOOGLE VERIFIED · 4.9 / 5.0</span>
             <span aria-hidden="true">/</span>
-            <span className="inline-flex items-center gap-0.5 text-[#FF5500]">
+            <span className="inline-flex items-center gap-0.5 text-[#FF5A00]">
               {[...Array(5)].map((_, i) => (
                 <FaStar key={i} className="text-[11px]" />
               ))}
@@ -118,7 +118,7 @@ export default function Testimonials() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex text-[#FF5500] text-xs gap-0.5">
+                    <div className="flex text-[#FF5A00] text-xs gap-0.5">
                       {[...Array(rev.rating)].map((_, i) => (
                         <FaStar key={i} />
                       ))}
@@ -148,7 +148,7 @@ export default function Testimonials() {
       <section className="py-16 lg:py-20 bg-[#0E0E0E] text-white border-b border-white/15">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#FF5500]">SHARE YOUR EXPERIENCE</p>
+            <p className="font-mono text-xs font-semibold text-[#FF5A00]">SHARE YOUR EXPERIENCE</p>
             <h2 className="font-display text-4xl font-extrabold text-white">
               Training with Fitness Mukkiyam? Add your review.
             </h2>
@@ -158,7 +158,7 @@ export default function Testimonials() {
             {formSubmitted ? (
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <FaCheckCircle className="text-[#FF5500] text-2xl shrink-0 mt-0.5" />
+                  <FaCheckCircle className="text-[#FF5A00] text-2xl shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-display text-2xl font-bold text-white">
                       Thank you — your review is now live above!
@@ -171,7 +171,7 @@ export default function Testimonials() {
                 <button
                   type="button"
                   onClick={() => setFormSubmitted(false)}
-                  className="px-4 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold transition-colors"
+                  className="px-4 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-bold transition-colors"
                 >
                   Write Another Review
                 </button>
@@ -179,7 +179,7 @@ export default function Testimonials() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 {errorMsg && (
-                  <p className="text-xs font-semibold text-[#FF5500] bg-[#FF5500]/10 border border-[#FF5500]/30 px-3.5 py-2.5">
+                  <p className="text-xs font-semibold text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/30 px-3.5 py-2.5">
                     {errorMsg}
                   </p>
                 )}
@@ -199,7 +199,7 @@ export default function Testimonials() {
                       placeholder="e.g. Karthik M."
                       value={newReview.name}
                       onChange={(e) => setNewReview({ ...newReview, name: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                     />
                   </div>
                   <div>
@@ -216,7 +216,7 @@ export default function Testimonials() {
                       placeholder="e.g. Chennai"
                       value={newReview.city}
                       onChange={(e) => setNewReview({ ...newReview, city: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                     />
                   </div>
                 </div>
@@ -233,7 +233,7 @@ export default function Testimonials() {
                       id="review-category"
                       value={newReview.category}
                       onChange={(e) => setNewReview({ ...newReview, category: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                     >
                       <option value="Fat Loss & Nutrition">Fat Loss &amp; Nutrition</option>
                       <option value="Yoga & Mobility">Yoga &amp; Mobility</option>
@@ -253,7 +253,7 @@ export default function Testimonials() {
                       placeholder="e.g. Lost 5 kg in 6 weeks"
                       value={newReview.outcome}
                       onChange={(e) => setNewReview({ ...newReview, outcome: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                     />
                   </div>
                 </div>
@@ -272,14 +272,14 @@ export default function Testimonials() {
                     placeholder="Share how live coaching helped your routine..."
                     value={newReview.text}
                     onChange={(e) => setNewReview({ ...newReview, text: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500] resize-none"
+                    className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00] resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-7 py-3.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] disabled:opacity-60 text-white font-bold text-sm transition-colors whitespace-nowrap"
+                  className="px-7 py-3.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] disabled:opacity-60 text-white font-bold text-sm transition-colors whitespace-nowrap"
                 >
                   {submitting ? 'Posting...' : 'Post Member Review'}
                 </button>
@@ -302,7 +302,7 @@ export default function Testimonials() {
               href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-7 py-4 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
             >
               <FaWhatsapp className="text-lg" />
               <span>Book ₹1 Trial on WhatsApp</span>

@@ -1,0 +1,22 @@
+{
+  "name": "Fitness Mukkiyam | Online Live Fitness Studio",
+  "short_name": "Fitness Mukkiyam",
+  "description": "Stronger. Healthier. Happier. Live 2-way interactive Yoga, HIIT, Zumba, Pilates, and Strength Training from home.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#FF5A00",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

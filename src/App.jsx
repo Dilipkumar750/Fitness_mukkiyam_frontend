@@ -38,7 +38,7 @@ function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070707] text-white font-sans antialiased selection:bg-[#FF5500] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#070707] text-white font-sans antialiased selection:bg-[#FF5A00] selection:text-white">
       <Header />
       <main className="flex-grow">
         <Routes>

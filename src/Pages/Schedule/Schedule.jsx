@@ -34,7 +34,7 @@ export default function Schedule() {
       <section className="py-16 lg:py-20 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-2xl space-y-4">
-            <p className="font-mono text-xs font-semibold text-[#FF5500]">
+            <p className="font-mono text-xs font-semibold text-[#FF5A00]">
               LIVE SCHEDULE · MON–SUN, ALL 7 DAYS
             </p>
             <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9] text-balance">
@@ -52,7 +52,7 @@ export default function Schedule() {
               href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20class%20with%20Fitness%20Mukkiyam."
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-bold text-[#FF5500] hover:text-white inline-flex items-center gap-2 transition-colors tabular-nums"
+              className="text-sm font-bold text-[#FF5A00] hover:text-white inline-flex items-center gap-2 transition-colors tabular-nums"
             >
               <FaWhatsapp />
               <span>WhatsApp Desk: +91 86374 88702</span>
@@ -109,7 +109,7 @@ export default function Schedule() {
                     key={item.batch}
                     className="p-5 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#F5F4F0] transition-colors"
                   >
-                    <div className="md:col-span-3 font-mono text-sm font-bold text-[#FF5500] tabular-nums">
+                    <div className="md:col-span-3 font-mono text-sm font-bold text-[#FF5A00] tabular-nums">
                       {item.time}
                     </div>
                     <div className="md:col-span-5 space-y-0.5">
@@ -128,7 +128,7 @@ export default function Schedule() {
                         href={getBookingUrl(item.name, item.time)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#070707] hover:bg-[#FF5500] text-white text-xs font-bold transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#070707] hover:bg-[#FF5A00] text-white text-xs font-bold transition-colors whitespace-nowrap"
                       >
                         <FaVideo className="text-[11px]" />
                         <span>Register</span>
@@ -163,7 +163,7 @@ export default function Schedule() {
                     key={item.batch}
                     className="p-5 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#F5F4F0] transition-colors"
                   >
-                    <div className="md:col-span-3 font-mono text-sm font-bold text-[#FF5500] tabular-nums">
+                    <div className="md:col-span-3 font-mono text-sm font-bold text-[#FF5A00] tabular-nums">
                       {item.time}
                     </div>
                     <div className="md:col-span-5 space-y-0.5">
@@ -182,7 +182,7 @@ export default function Schedule() {
                         href={getBookingUrl(item.name, item.time)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#070707] hover:bg-[#FF5500] text-white text-xs font-bold transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#070707] hover:bg-[#FF5A00] text-white text-xs font-bold transition-colors whitespace-nowrap"
                       >
                         <FaVideo className="text-[11px]" />
                         <span>Register</span>
@@ -210,7 +210,7 @@ export default function Schedule() {
               href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-7 py-4 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors whitespace-nowrap"
             >
               <FaWhatsapp className="text-lg" />
               <span>Book ₹1 Trial on WhatsApp</span>
@@ -220,7 +220,7 @@ export default function Schedule() {
               className="inline-flex items-center gap-2 px-6 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm transition-colors whitespace-nowrap"
             >
               <span>Inspect Weekly Training Plans</span>
-              <FaArrowRight className="text-xs text-[#FF5500]" />
+              <FaArrowRight className="text-xs text-[#FF5A00]" />
             </Link>
           </div>
         </div>

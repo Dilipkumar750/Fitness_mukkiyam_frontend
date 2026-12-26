@@ -20,7 +20,7 @@ const ROLE_OPTIONS = [
 ];
 
 const ROLE_BADGES = {
-  manager: 'bg-[#FF5500]/15 text-[#FF5500] border-[#FF5500]/40',
+  manager: 'bg-[#FF5A00]/15 text-[#FF5A00] border-[#FF5A00]/40',
   trainer: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
   staff: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
 };
@@ -222,7 +222,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">
             10 / ROLE ACCESS &amp; STAFF ACCOUNTS
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -237,7 +237,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Create User</span>
@@ -277,7 +277,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
                 onClick={() => setRoleFilter(r.id)}
                 className={`px-3.5 py-2.5 text-xs font-semibold transition-colors ${
                   roleFilter === r.id
-                    ? 'bg-[#FF5500] text-white'
+                    ? 'bg-[#FF5A00] text-white'
                     : 'text-neutral-300 hover:text-white'
                 }`}
               >
@@ -315,7 +315,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, email, role..."
-            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5500]"
+            className="w-full pl-9 pr-4 py-2.5 bg-[#0E0E0E] border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF5A00]"
           />
         </div>
       </div>
@@ -344,7 +344,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
                   <tr key={u.id} className="hover:bg-white/[0.02]">
                     <td className="py-4 px-5">
                       <div className="font-bold text-white flex items-center gap-2">
-                        <FaUserShield className="text-[#FF5500] text-xs" />
+                        <FaUserShield className="text-[#FF5A00] text-xs" />
                         <span>{u.name}</span>
                       </div>
                       <div className="font-mono text-[11px] text-neutral-400">{u.email}</div>
@@ -399,7 +399,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
                       <button
                         type="button"
                         onClick={() => openEdit(u)}
-                        className="px-3 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                        className="px-3 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                       >
                         <FaEdit />
                         <span>Edit</span>
@@ -448,7 +448,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. Coach Karthik Raja"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
             <div>
@@ -461,7 +461,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="trainer@fitnessmukkiyam.com"
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               />
             </div>
           </div>
@@ -472,7 +472,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
               <select
                 value={form.role}
                 onChange={(e) => handleRoleChange(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FF5A00]"
               >
                 {ROLE_OPTIONS.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -523,13 +523,13 @@ export default function UsersManager({ onNotify, onDataChanged }) {
           {/* Permissions Matrix */}
           <div className="border-t border-white/15 pt-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold text-[#FF5500]">
+              <span className="font-mono text-xs font-bold text-[#FF5A00]">
                 ADMIN PANEL ACCESS PERMISSIONS
               </span>
               <button
                 type="button"
                 onClick={applyRolePreset}
-                className="px-3 py-1 bg-white/10 hover:bg-[#FF5500] text-white font-mono text-[11px]"
+                className="px-3 py-1 bg-white/10 hover:bg-[#FF5A00] text-white font-mono text-[11px]"
               >
                 Reset to {form.role.toUpperCase()} Default
               </button>
@@ -547,12 +547,12 @@ export default function UsersManager({ onNotify, onDataChanged }) {
                     onClick={() => togglePermission(sec.id)}
                     className={`p-3 border text-left flex items-center justify-between gap-2 text-xs transition-colors ${
                       checked
-                        ? 'border-[#FF5500] bg-[#FF5500]/15 text-white'
+                        ? 'border-[#FF5A00] bg-[#FF5A00]/15 text-white'
                         : 'border-white/15 bg-[#141414] text-neutral-400 hover:text-white'
                     } ${locked ? 'opacity-80 cursor-not-allowed' : ''}`}
                   >
                     <span className="font-semibold">{sec.label}</span>
-                    {checked && <FaCheck className="text-[#FF5500] shrink-0" />}
+                    {checked && <FaCheck className="text-[#FF5A00] shrink-0" />}
                   </button>
                 );
               })}
@@ -564,7 +564,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
               type="checkbox"
               checked={form.isEnabled}
               onChange={(e) => setForm({ ...form, isEnabled: e.target.checked })}
-              className="accent-[#FF5500] w-4 h-4"
+              className="accent-[#FF5A00] w-4 h-4"
             />
             <span>Account Enabled (Uncheck to block login immediately)</span>
           </label>
@@ -580,7 +580,7 @@ export default function UsersManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors disabled:opacity-60"
             >
               {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create User Account'}
             </button>

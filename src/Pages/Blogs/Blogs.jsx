@@ -39,14 +39,14 @@ export default function Blogs() {
               <button
                 type="button"
                 onClick={closeArticle}
-                className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#FF5500] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#FF5A00] hover:text-white transition-colors"
               >
                 <FaArrowLeft />
                 <span>BACK TO ALL ARTICLES</span>
               </button>
 
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
-                <span className="font-semibold text-[#FF5500]">{activeArticle.category}</span>
+                <span className="font-semibold text-[#FF5A00]">{activeArticle.category}</span>
                 <span aria-hidden="true">/</span>
                 <span>{activeArticle.readTime}</span>
                 <span aria-hidden="true">/</span>
@@ -83,11 +83,11 @@ export default function Blogs() {
 
               {/* Key Takeaways Box */}
               <div className="bg-[#F5F4F0] border border-black/15 p-6 sm:p-8 space-y-3">
-                <p className="font-mono text-xs font-bold text-[#FF5500]">KEY TAKEAWAYS</p>
+                <p className="font-mono text-xs font-bold text-[#FF5A00]">KEY TAKEAWAYS</p>
                 <ul className="space-y-2.5 text-sm text-neutral-800">
                   {activeArticle.keyTakeaways.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
-                      <FaCheck className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                      <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -109,7 +109,7 @@ export default function Blogs() {
               {/* Action Strip */}
               <div className="bg-[#070707] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="space-y-1">
-                  <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                  <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                     PUT THIS INTO PRACTICE LIVE
                   </p>
                   <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
@@ -119,7 +119,7 @@ export default function Blogs() {
                 <div className="flex flex-wrap gap-3 shrink-0">
                   <Link
                     to="/training-plans"
-                    className="px-5 py-3 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white font-bold text-xs transition-colors whitespace-nowrap"
+                    className="px-5 py-3 bg-white text-[#070707] hover:bg-[#FF5A00] hover:text-white font-bold text-xs transition-colors whitespace-nowrap"
                   >
                     View Training Plan
                   </Link>
@@ -129,7 +129,7 @@ export default function Blogs() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                    className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                   >
                     <FaWhatsapp />
                     <span>Book ₹1 Trial</span>
@@ -145,7 +145,7 @@ export default function Blogs() {
           <section className="py-16 lg:py-20 border-b border-white/15">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
-                <span className="font-semibold text-[#FF5500]">FITNESS MUKKIYAM JOURNAL</span>
+                <span className="font-semibold text-[#FF5A00]">FITNESS MUKKIYAM JOURNAL</span>
                 <span aria-hidden="true">/</span>
                 <span>PROGRAMMING GUIDES &amp; HOME NUTRITION</span>
               </div>
@@ -202,7 +202,7 @@ export default function Blogs() {
                       )}
                       <div className="p-6 sm:p-7 space-y-3">
                         <div className="flex items-center justify-between font-mono text-xs text-neutral-500">
-                          <span className="font-semibold text-[#FF5500]">{post.category}</span>
+                          <span className="font-semibold text-[#FF5A00]">{post.category}</span>
                           <span>{post.readTime}</span>
                         </div>
                         <h2 className="font-display text-3xl font-extrabold text-[#070707] leading-tight">
@@ -219,7 +219,7 @@ export default function Blogs() {
                       <button
                         type="button"
                         onClick={() => openArticle(post.slug)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5500] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5A00] transition-colors whitespace-nowrap"
                       >
                         <span>Read Article</span>
                         <FaArrowRight className="text-[10px]" />

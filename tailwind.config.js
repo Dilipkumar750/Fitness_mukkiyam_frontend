@@ -14,12 +14,13 @@ export default {
       colors: {
         brand: {
           orange: '#FF5A00',
-          orangeHover: '#E04F00',
-          obsidian: '#0A0A0A',
+          amber: '#FF8A00',
+          orangeHover: '#D94400',
+          obsidian: '#070707',
           surface: '#141414',
           surfaceElevated: '#1C1C1C',
-          paper: '#F6F6F4',
-          ink: '#111111',
+          paper: '#F5F4F0',
+          ink: '#070707',
         },
       },
     },

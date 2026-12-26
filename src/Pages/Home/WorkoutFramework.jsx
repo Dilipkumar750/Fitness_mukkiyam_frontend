@@ -74,7 +74,7 @@ export default function WorkoutFramework() {
         {/* Editorial Heading Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-black/15">
           <div className="lg:col-span-7 space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#FF5500]">
+            <p className="font-mono text-xs font-semibold text-[#FF5A00]">
               01 / Proven Workout Framework
             </p>
             <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-[#070707] leading-[0.95] text-balance">
@@ -106,7 +106,7 @@ export default function WorkoutFramework() {
                 >
                   <span
                     className={`font-display text-4xl sm:text-5xl font-extrabold tabular-nums leading-none shrink-0 ${
-                      isSelected ? 'text-[#FF5500]' : 'text-neutral-300'
+                      isSelected ? 'text-[#FF5A00]' : 'text-neutral-300'
                     }`}
                   >
                     {pillar.num}
@@ -116,7 +116,7 @@ export default function WorkoutFramework() {
                       <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#070707]">
                         {pillar.title}
                       </h3>
-                      <span className="font-mono text-xs font-semibold text-[#FF5500]">
+                      <span className="font-mono text-xs font-semibold text-[#FF5A00]">
                         {pillar.metric}
                       </span>
                     </div>
@@ -133,7 +133,7 @@ export default function WorkoutFramework() {
           <div className="lg:col-span-5 bg-[#070707] text-white p-6 sm:p-8 flex flex-col justify-between space-y-8">
             <div className="space-y-6">
               <div className="space-y-3">
-                <p className="font-mono text-xs text-[#FF5500]">Live Studio Preview</p>
+                <p className="font-mono text-xs text-[#FF5A00]">Live Studio Preview</p>
                 <div className="grid grid-cols-3 border border-white/15 bg-[#111111]">
                   {SESSION_PREVIEWS.map((item) => (
                     <button
@@ -142,7 +142,7 @@ export default function WorkoutFramework() {
                       onClick={() => setSelectedSession(item.id)}
                       className={`py-2.5 px-2 text-xs font-semibold transition-colors whitespace-nowrap truncate ${
                         selectedSession === item.id
-                          ? 'bg-[#FF5500] text-white'
+                          ? 'bg-[#FF5A00] text-white'
                           : 'text-neutral-400 hover:text-white'
                       }`}
                     >
@@ -154,7 +154,7 @@ export default function WorkoutFramework() {
 
               <div className="border border-white/15 bg-[#111111] p-5 space-y-4">
                 <div className="flex items-center justify-between font-mono text-xs text-neutral-400 tabular-nums">
-                  <span className="text-[#FF5500] font-semibold">{session.batch}</span>
+                  <span className="text-[#FF5A00] font-semibold">{session.batch}</span>
                   <span>Est. Burn: {session.burn}</span>
                 </div>
 
@@ -166,7 +166,7 @@ export default function WorkoutFramework() {
 
                 <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-300 tabular-nums">
                   <span className="inline-flex items-center gap-1.5 text-white">
-                    <FaClock className="text-[#FF5500]" />
+                    <FaClock className="text-[#FF5A00]" />
                     {session.time}
                   </span>
                   <span aria-hidden="true">/</span>
@@ -177,11 +177,11 @@ export default function WorkoutFramework() {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-mono tabular-nums">
                   <span className="text-neutral-400">{session.completed}</span>
-                  <span className="text-[#FF5500] font-semibold">{session.streakPct}% Streak</span>
+                  <span className="text-[#FF5A00] font-semibold">{session.streakPct}% Streak</span>
                 </div>
                 <div className="w-full h-2 bg-white/10 overflow-hidden">
                   <div
-                    className="h-full bg-[#FF5500] transition-all duration-300"
+                    className="h-full bg-[#FF5A00] transition-all duration-300"
                     style={{ width: `${session.streakPct}%` }}
                   />
                 </div>
@@ -190,7 +190,7 @@ export default function WorkoutFramework() {
 
             <div className="pt-4 border-t border-white/15 space-y-3">
               <div className="flex items-center gap-2 text-xs text-neutral-300">
-                <FaCheck className="text-[#FF5500] shrink-0" />
+                <FaCheck className="text-[#FF5A00] shrink-0" />
                 <span>Zero commute — 100% interactive live instruction from home.</span>
               </div>
               <a
@@ -199,7 +199,7 @@ export default function WorkoutFramework() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                className="w-full py-3.5 px-5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
               >
                 <FaWhatsapp className="text-base" />
                 <span>Book {session.tab} for ₹1</span>

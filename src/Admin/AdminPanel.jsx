@@ -165,7 +165,7 @@ export default function AdminPanel() {
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden w-10 h-10 border border-white/20 hover:border-[#FF5500] flex items-center justify-center text-white"
+              className="lg:hidden w-10 h-10 border border-white/20 hover:border-[#FF5A00] flex items-center justify-center text-white"
               aria-label="Open admin menu"
             >
               <FaBars />
@@ -237,13 +237,13 @@ export default function AdminPanel() {
           className={`fixed bottom-5 right-5 z-50 px-5 py-3.5 border shadow-2xl flex items-center gap-3 text-xs font-semibold ${
             toast.type === 'error'
               ? 'bg-red-950 border-red-500 text-red-200'
-              : 'bg-[#111111] border-[#FF5500] text-white'
+              : 'bg-[#111111] border-[#FF5A00] text-white'
           }`}
         >
           {toast.type === 'error' ? (
             <FaExclamationCircle className="text-red-400 text-sm shrink-0" />
           ) : (
-            <FaCheckCircle className="text-[#FF5500] text-sm shrink-0" />
+            <FaCheckCircle className="text-[#FF5A00] text-sm shrink-0" />
           )}
           <span>{toast.message}</span>
         </div>

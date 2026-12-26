@@ -59,9 +59,9 @@ export default function Contact() {
     <div className="bg-[#070707] text-white min-h-screen">
       <section className="py-16 lg:py-20 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">GET IN TOUCH</p>
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">GET IN TOUCH</p>
           <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9]">
-            Connect with <span className="text-[#FF5500]">Fitness Mukkiyam</span>
+            Connect with <span className="text-[#FF5A00]">Fitness Mukkiyam</span>
           </h1>
           <p className="text-base text-neutral-300 max-w-2xl">
             Have questions about live schedules, ₹1 trial passes, or our 90-day transformation
@@ -78,7 +78,7 @@ export default function Contact() {
 
               <div className="space-y-6 text-sm">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-[#FF5500]/15 text-[#FF5500] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 bg-[#FF5A00]/15 text-[#FF5A00] flex items-center justify-center shrink-0">
                     <FaPhoneAlt />
                   </div>
                   <div className="tabular-nums font-mono text-xs space-y-1">
@@ -87,13 +87,13 @@ export default function Contact() {
                     </strong>
                     <a
                       href="tel:+918637488702"
-                      className="text-neutral-200 hover:text-[#FF5500] block font-semibold transition-colors"
+                      className="text-neutral-200 hover:text-[#FF5A00] block font-semibold transition-colors"
                     >
                       +91 86374 88702 (Trial Desk)
                     </a>
                     <a
                       href="tel:+919597557006"
-                      className="text-neutral-400 hover:text-[#FF5500] block transition-colors"
+                      className="text-neutral-400 hover:text-[#FF5A00] block transition-colors"
                     >
                       +91 95975 57006 (Support)
                     </a>
@@ -101,7 +101,7 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-[#FF5500]/15 text-[#FF5500] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 bg-[#FF5A00]/15 text-[#FF5A00] flex items-center justify-center shrink-0">
                     <FaWhatsapp />
                   </div>
                   <div className="space-y-2">
@@ -115,7 +115,7 @@ export default function Contact() {
                       href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold transition-colors whitespace-nowrap"
                     >
                       <FaWhatsapp className="text-sm" />
                       <span>Chat on WhatsApp</span>
@@ -124,14 +124,14 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-[#FF5500]/15 text-[#FF5500] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 bg-[#FF5A00]/15 text-[#FF5A00] flex items-center justify-center shrink-0">
                     <FaEnvelope />
                   </div>
                   <div>
                     <strong className="block text-white font-semibold">Official Email</strong>
                     <a
                       href="mailto:nknandhu.fitness@gmail.com"
-                      className="text-neutral-300 hover:text-[#FF5500] block mt-1 break-all font-mono text-xs transition-colors"
+                      className="text-neutral-300 hover:text-[#FF5A00] block mt-1 break-all font-mono text-xs transition-colors"
                     >
                       nknandhu.fitness@gmail.com
                     </a>
@@ -139,7 +139,7 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-[#FF5500]/15 text-[#FF5500] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 bg-[#FF5A00]/15 text-[#FF5A00] flex items-center justify-center shrink-0">
                     <FaMapMarkerAlt />
                   </div>
                   <div>
@@ -152,7 +152,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 bg-[#FF5500] text-white space-y-1">
+            <div className="p-6 sm:p-8 bg-[#FF5A00] text-white space-y-1">
               <p className="font-mono text-xs font-bold text-black/80">TRIAL PASS ₹1</p>
               <h3 className="font-display text-3xl font-extrabold text-white">
                 Experience a live session from home
@@ -169,7 +169,7 @@ export default function Contact() {
             {submitted ? (
               <div className="space-y-4 py-6">
                 <div className="flex items-start gap-3">
-                  <FaCheckCircle className="text-2xl shrink-0 text-[#FF5500] mt-0.5" />
+                  <FaCheckCircle className="text-2xl shrink-0 text-[#FF5A00] mt-0.5" />
                   <div>
                     <h3 className="font-display text-3xl font-bold text-white">
                       Inquiry Received
@@ -184,7 +184,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-4 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold transition-colors"
+                  className="px-4 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-bold transition-colors"
                 >
                   Send Another Inquiry
                 </button>
@@ -192,7 +192,7 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 {errorMsg && (
-                  <p className="text-xs font-semibold text-[#FF5500] bg-[#FF5500]/10 border border-[#FF5500]/30 px-3.5 py-2.5">
+                  <p className="text-xs font-semibold text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/30 px-3.5 py-2.5">
                     {errorMsg}
                   </p>
                 )}
@@ -212,7 +212,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Anand Kumar"
-                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                   />
                 </div>
 
@@ -232,7 +232,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. anand@example.com"
-                      className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                      className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                     />
                   </div>
 
@@ -251,7 +251,7 @@ export default function Contact() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 86374 88702"
-                      className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                      className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                     />
                   </div>
                 </div>
@@ -268,7 +268,7 @@ export default function Contact() {
                     name="program"
                     value={formData.program}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                   >
                     <option value="Weight Loss Program">
                       Weight Loss Program (HIIT &amp; Fat Blast)
@@ -301,13 +301,13 @@ export default function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your fitness goal or preferred morning / evening time slot..."
-                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500] resize-none"
+                    className="w-full px-4 py-3 bg-[#070707] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00] resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <FaPaperPlane className="text-xs" />
                   <span>Send Message</span>

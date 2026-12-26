@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes, FaWhatsapp, FaPhoneAlt, FaUser } from 'react-icons/fa';
 import { getMemberToken } from '../services/api';
+import BrandLogo from './BrandLogo';
 
 const PRIMARY_NAV = [
   { name: 'Home', path: '/' },
@@ -48,13 +49,14 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-[#070707]/95 backdrop-blur-md border-b border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Official Brand Logo */}
         <Link
           to="/"
           onClick={() => setIsOpen(false)}
-          className="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 uppercase"
+          aria-label="Fitness Mukkiyam Home"
+          className="inline-flex items-center shrink-0 py-1"
         >
-          Fitness <span className="text-[#FF5500]">Mukkiyam</span>
+          <BrandLogo className="h-11 sm:h-12 w-auto" />
         </Link>
 
         {/* Zone 2: Single-line navigation links */}
@@ -70,8 +72,8 @@ export default function Header() {
               className={({ isActive }) =>
                 `relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
-                    ? 'text-white font-semibold after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[#FF5500]'
-                    : 'hover:text-white after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[#FF5500] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left'
+                    ? 'text-white font-semibold after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[#FF5A00]'
+                    : 'hover:text-white after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[#FF5A00] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left'
                 }`
               }
             >
@@ -84,9 +86,9 @@ export default function Header() {
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
             to={isMemberLoggedIn ? '/member' : '/login'}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/25 hover:border-[#FF5500] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/25 hover:border-[#FF5A00] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
           >
-            <FaUser className="text-[#FF5500] text-[11px]" />
+            <FaUser className="text-[#FF5A00] text-[11px]" />
             <span>{isMemberLoggedIn ? 'My Dashboard' : 'Member Login'}</span>
           </Link>
 
@@ -94,7 +96,7 @@ export default function Header() {
             href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             Book ₹1 Trial
           </a>
@@ -102,7 +104,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className="lg:hidden w-11 h-11 inline-flex items-center justify-center text-white border border-white/20 hover:border-[#FF5500] transition-colors"
+            className="lg:hidden w-11 h-11 inline-flex items-center justify-center text-white border border-white/20 hover:border-[#FF5A00] transition-colors"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
           >
@@ -124,7 +126,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   `px-3.5 py-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#FF5500] text-white font-semibold'
+                      ? 'bg-[#FF5A00] text-white font-semibold'
                       : 'bg-[#070707] text-neutral-200 hover:bg-[#141414]'
                   }`
                 }
@@ -138,9 +140,9 @@ export default function Header() {
             <Link
               to={isMemberLoggedIn ? '/member' : '/login'}
               onClick={() => setIsOpen(false)}
-              className="w-full py-3 px-4 border border-white/25 hover:border-[#FF5500] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 px-4 border border-white/25 hover:border-[#FF5A00] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
-              <FaUser className="text-[#FF5500] text-xs" />
+              <FaUser className="text-[#FF5A00] text-xs" />
               <span>{isMemberLoggedIn ? 'Open Member Dashboard' : 'Member Login / Register'}</span>
             </Link>
 
@@ -149,7 +151,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="w-full py-3.5 px-4 bg-[#FF5500] hover:bg-[#E04B00] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3.5 px-4 bg-[#FF5A00] hover:bg-[#E04B00] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <FaWhatsapp className="text-base" />
               <span>Book ₹1 Trial on WhatsApp</span>

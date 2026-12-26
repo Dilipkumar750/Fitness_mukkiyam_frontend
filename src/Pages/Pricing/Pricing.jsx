@@ -22,7 +22,7 @@ export default function Pricing() {
   return (
     <div className="bg-[#070707] text-white min-h-screen">
       {/* Signal Orange Banner */}
-      <section className="bg-[#FF5500] text-[#070707] border-b border-black/15">
+      <section className="bg-[#FF5A00] text-[#070707] border-b border-black/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono text-xs font-bold text-black/80">
@@ -59,7 +59,7 @@ export default function Pricing() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-5 py-3 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'bg-[#FF5500] text-white'
+                    ? 'bg-[#FF5A00] text-white'
                     : 'text-neutral-300 hover:text-white'
                 }`}
               >
@@ -93,7 +93,7 @@ export default function Pricing() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="font-bold text-[#FF5500]">{plan.name}</span>
+                      <span className="font-bold text-[#FF5A00]">{plan.name}</span>
                       {plan.note && (
                         <span className={plan.inverted ? 'text-[#070707] font-bold' : 'text-neutral-300'}>
                           {plan.note}
@@ -118,7 +118,7 @@ export default function Pricing() {
                           {plan.originalPrice}
                         </span>
                       </div>
-                      <p className="font-mono text-xs text-[#FF5500] font-semibold mt-1 tabular-nums">
+                      <p className="font-mono text-xs text-[#FF5A00] font-semibold mt-1 tabular-nums">
                         {plan.monthlyBreakdown}
                       </p>
                     </div>
@@ -132,7 +132,7 @@ export default function Pricing() {
                     >
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <FaCheck className="text-[#FF5500] mt-0.5 shrink-0" />
+                          <FaCheck className="text-[#FF5A00] mt-0.5 shrink-0" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -147,7 +147,7 @@ export default function Pricing() {
                     <button
                       type="button"
                       onClick={() => setCheckoutPkg(plan)}
-                      className={`w-full py-3.5 px-4 bg-[#FF5500] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                      className={`w-full py-3.5 px-4 bg-[#FF5A00] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
                         plan.inverted
                           ? 'hover:bg-[#070707] hover:text-white'
                           : 'hover:bg-white hover:text-[#070707]'
@@ -200,7 +200,7 @@ export default function Pricing() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between font-mono text-xs gap-2">
-                      <span className="font-bold text-[#FF5500]">{plan.name}</span>
+                      <span className="font-bold text-[#FF5A00]">{plan.name}</span>
                       {plan.note && (
                         <span className={plan.inverted ? 'text-[#070707] font-bold' : 'text-neutral-300'}>
                           {plan.note}
@@ -225,7 +225,7 @@ export default function Pricing() {
                           {plan.originalPrice}
                         </span>
                       </div>
-                      <p className="font-mono text-xs text-[#FF5500] font-semibold mt-1 tabular-nums">
+                      <p className="font-mono text-xs text-[#FF5A00] font-semibold mt-1 tabular-nums">
                         {plan.monthlyBreakdown}
                       </p>
                     </div>
@@ -239,7 +239,7 @@ export default function Pricing() {
                     >
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <FaCheck className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                          <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -254,7 +254,7 @@ export default function Pricing() {
                     <button
                       type="button"
                       onClick={() => setCheckoutPkg(plan)}
-                      className={`w-full py-3.5 px-4 bg-[#FF5500] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                      className={`w-full py-3.5 px-4 bg-[#FF5A00] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
                         plan.inverted
                           ? 'hover:bg-[#070707] hover:text-white'
                           : 'hover:bg-white hover:text-[#070707]'
@@ -307,7 +307,7 @@ export default function Pricing() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between font-mono text-xs gap-2">
-                      <span className="font-bold text-[#FF5500]">{plan.name}</span>
+                      <span className="font-bold text-[#FF5A00]">{plan.name}</span>
                       {plan.note && (
                         <span className={plan.inverted ? 'text-[#070707] font-bold' : 'text-neutral-300'}>
                           {plan.note}
@@ -334,7 +334,7 @@ export default function Pricing() {
                           </span>
                         )}
                       </div>
-                      <p className="font-mono text-xs text-[#FF5500] font-semibold mt-1 tabular-nums">
+                      <p className="font-mono text-xs text-[#FF5A00] font-semibold mt-1 tabular-nums">
                         {plan.monthlyBreakdown}
                       </p>
                     </div>
@@ -348,7 +348,7 @@ export default function Pricing() {
                     >
                       {(plan.features || []).map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <FaCheck className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                          <FaCheck className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -363,7 +363,7 @@ export default function Pricing() {
                     <button
                       type="button"
                       onClick={() => setCheckoutPkg(plan)}
-                      className={`w-full py-3.5 px-4 bg-[#FF5500] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                      className={`w-full py-3.5 px-4 bg-[#FF5A00] text-white font-bold text-center text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
                         plan.inverted
                           ? 'hover:bg-[#070707] hover:text-white'
                           : 'hover:bg-white hover:text-[#070707]'

@@ -131,7 +131,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">
             11 / LIVE STUDIO SCHEDULE &amp; ZOOM ROOMS
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -146,7 +146,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-5 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaPlus />
           <span>Add Live Batch</span>
@@ -165,7 +165,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
             onClick={() => setPeriodFilter(t.id)}
             className={`px-4 py-2.5 text-xs font-semibold transition-colors ${
               periodFilter === t.id
-                ? 'bg-[#FF5500] text-white'
+                ? 'bg-[#FF5A00] text-white'
                 : 'text-neutral-300 hover:text-white'
             }`}
           >
@@ -195,7 +195,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
               {visible.map((b) => (
                 <tr key={b.id} className="hover:bg-white/[0.02]">
                   <td className="py-3.5 px-5">
-                    <span className="font-mono text-xs font-bold text-[#FF5500] block">
+                    <span className="font-mono text-xs font-bold text-[#FF5A00] block">
                       {b.time}
                     </span>
                     <span className="font-mono text-[11px] text-neutral-400 uppercase">
@@ -216,7 +216,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
                         href={b.meetingLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#FF5500] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-[#FF5A00] hover:underline"
                       >
                         <FaVideo />
                         <span>Room Link</span>
@@ -240,7 +240,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
                     <button
                       type="button"
                       onClick={() => openEdit(b)}
-                      className="px-3 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                      className="px-3 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-semibold inline-flex items-center gap-1.5"
                     >
                       <FaEdit />
                       <span>Edit</span>
@@ -378,7 +378,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
               type="checkbox"
               checked={form.isActive}
               onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-              className="accent-[#FF5500] w-4 h-4"
+              className="accent-[#FF5A00] w-4 h-4"
             />
             <span>Active on public Schedule and Member Portal</span>
           </label>
@@ -394,7 +394,7 @@ export default function BatchesManager({ onNotify, onDataChanged }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
+              className="px-6 py-2.5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white text-xs font-bold"
             >
               {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Batch'}
             </button>

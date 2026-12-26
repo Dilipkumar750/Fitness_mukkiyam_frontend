@@ -57,7 +57,7 @@ export default function Trainers() {
     <div className="bg-[#070707] text-white min-h-screen">
       <section className="py-16 lg:py-20 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">MEET THE COACHES</p>
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">MEET THE COACHES</p>
           <h1 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9]">
             Certified Fitness Educators
           </h1>
@@ -79,7 +79,7 @@ export default function Trainers() {
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 bg-[#070707] text-[#FF5500] font-display text-2xl font-extrabold flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[#070707] text-[#FF5A00] font-display text-2xl font-extrabold flex items-center justify-center">
                       {trainer.name
                         .split(' ')
                         .map((n) => n[0])
@@ -94,7 +94,7 @@ export default function Trainers() {
                     <h2 className="font-display text-3xl font-bold text-[#070707]">
                       {trainer.name}
                     </h2>
-                    <p className="text-xs font-semibold text-[#FF5500] mt-0.5">{trainer.role}</p>
+                    <p className="text-xs font-semibold text-[#FF5A00] mt-0.5">{trainer.role}</p>
                     <p className="font-mono text-xs text-neutral-500 mt-1 tabular-nums">
                       {trainer.experience} · {trainer.specialty}
                     </p>
@@ -102,7 +102,7 @@ export default function Trainers() {
 
                   <div className="pt-4 border-t border-black/10 space-y-2.5 text-xs text-neutral-700">
                     <div className="flex items-start gap-2 font-semibold text-[#070707]">
-                      <FaCertificate className="text-[#FF5500] mt-0.5 shrink-0" />
+                      <FaCertificate className="text-[#FF5A00] mt-0.5 shrink-0" />
                       <span>{trainer.certifications}</span>
                     </div>
                     <p className="text-neutral-600 leading-relaxed">{trainer.bio}</p>
@@ -112,7 +112,7 @@ export default function Trainers() {
                 <div className="pt-4 border-t border-black/10 flex items-center justify-between">
                   <Link
                     to="/schedule"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5500] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5A00] transition-colors"
                   >
                     <span>See Live Batches</span>
                     <FaArrowRight className="text-[10px]" />

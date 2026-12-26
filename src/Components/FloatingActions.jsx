@@ -8,9 +8,9 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Book ₹1 Trial on WhatsApp"
-        className="group h-11 px-4 bg-[#070707] hover:bg-[#FF5500] text-white border border-white/25 hover:border-[#FF5500] shadow-lg inline-flex items-center gap-2 text-xs font-bold tracking-wide transition-colors duration-150"
+        className="group h-11 px-4 bg-[#070707] hover:bg-[#FF5A00] text-white border border-white/25 hover:border-[#FF5A00] shadow-lg inline-flex items-center gap-2 text-xs font-bold tracking-wide transition-colors duration-150"
       >
-        <FaWhatsapp className="text-[#FF5500] group-hover:text-white text-base transition-colors" />
+        <FaWhatsapp className="text-[#FF5A00] group-hover:text-white text-base transition-colors" />
         <span>WhatsApp ₹1 Trial</span>
       </a>
     </div>

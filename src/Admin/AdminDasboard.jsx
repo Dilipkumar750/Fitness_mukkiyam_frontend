@@ -17,7 +17,7 @@ import {
 import { api } from '../services/api';
 
 const INQUIRY_STATUS_STYLES = {
-  new: 'bg-[#FF5500]/20 text-[#FF5500] border-[#FF5500]/40',
+  new: 'bg-[#FF5A00]/20 text-[#FF5A00] border-[#FF5A00]/40',
   contacted: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',
   enrolled: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
 };
@@ -184,7 +184,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
       {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">
             00 / STUDIO OVERVIEW
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1 leading-none">
@@ -199,7 +199,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
           type="button"
           onClick={loadDashboard}
           disabled={loading}
-          className="px-4 py-2.5 bg-[#141414] hover:bg-[#FF5500] border border-white/15 text-xs font-mono font-semibold text-white inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+          className="px-4 py-2.5 bg-[#141414] hover:bg-[#FF5A00] border border-white/15 text-xs font-mono font-semibold text-white inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
         >
           <FaSyncAlt className={loading ? 'animate-spin' : ''} />
           <span>{loading ? 'Refreshing...' : 'Refresh Metrics'}</span>
@@ -233,7 +233,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
                   <button
                     type="button"
                     onClick={() => onNavigate(card.tab)}
-                    className="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5500] hover:text-white transition-colors"
+                    className="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A00] hover:text-white transition-colors"
                   >
                     <span>Manage {card.label}</span>
                     <FaArrowRight className="text-[10px]" />
@@ -241,7 +241,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
                 )}
               </div>
 
-              <div className="w-11 h-11 bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] flex items-center justify-center text-lg shrink-0">
+              <div className="w-11 h-11 bg-[#FF5A00]/15 border border-[#FF5A00]/30 text-[#FF5A00] flex items-center justify-center text-lg shrink-0">
                 <Icon />
               </div>
             </div>
@@ -252,7 +252,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
       {/* Quick Action Bar */}
       <div className="bg-[#111111] border border-white/15 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-xs font-semibold text-[#FF5500]">QUICK STUDIO ACTIONS</p>
+          <p className="font-mono text-xs font-semibold text-[#FF5A00]">QUICK STUDIO ACTIONS</p>
           <p className="text-sm text-neutral-300 mt-0.5">
             Jump straight into any CMS section to publish updates to the live website.
           </p>
@@ -277,7 +277,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
               key={btn.id}
               type="button"
               onClick={() => onNavigate(btn.id)}
-              className="px-4 py-2.5 bg-[#070707] hover:bg-[#FF5500] border border-white/20 text-xs font-bold text-white transition-colors"
+              className="px-4 py-2.5 bg-[#070707] hover:bg-[#FF5A00] border border-white/20 text-xs font-bold text-white transition-colors"
             >
               {btn.label}
             </button>
@@ -294,7 +294,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
             <button
               type="button"
               onClick={() => onNavigate('reviews')}
-              className="font-mono text-xs text-[#FF5500] hover:text-white transition-colors"
+              className="font-mono text-xs text-[#FF5A00] hover:text-white transition-colors"
             >
               VIEW ALL →
             </button>
@@ -307,7 +307,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
                     {rev.name}{' '}
                     <span className="font-mono font-normal text-neutral-400">· {rev.city}</span>
                   </span>
-                  <span className="font-mono text-[11px] px-2 py-0.5 border border-white/15 text-[#FF5500]">
+                  <span className="font-mono text-[11px] px-2 py-0.5 border border-white/15 text-[#FF5A00]">
                     {rev.rating} ★ · {rev.status === 'hidden' ? 'Hidden' : 'Published'}
                   </span>
                 </div>
@@ -327,7 +327,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
             <button
               type="button"
               onClick={() => onNavigate('blogs')}
-              className="font-mono text-xs text-[#FF5500] hover:text-white transition-colors"
+              className="font-mono text-xs text-[#FF5A00] hover:text-white transition-colors"
             >
               MANAGE BLOGS →
             </button>
@@ -336,7 +336,7 @@ export default function AdminDashboard({ adminUser, onNavigate, onNotify, onDash
             {(stats?.recentBlogs || []).map((blog) => (
               <div key={blog.id} className="p-5 flex items-start justify-between gap-4">
                 <div className="space-y-1 min-w-0">
-                  <p className="font-mono text-[11px] text-[#FF5500] font-semibold">
+                  <p className="font-mono text-[11px] text-[#FF5A00] font-semibold">
                     {blog.category} · {blog.date}
                   </p>
                   <h3 className="text-sm font-bold text-white truncate">{blog.title}</h3>

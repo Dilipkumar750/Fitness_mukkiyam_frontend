@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FaWhatsapp, FaInstagram, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
+import BrandLogo from './BrandLogo';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -7,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#070707] text-white border-t border-white/15">
       {/* Bold Signal-Orange Conversion Band */}
-      <div className="bg-[#FF5500] text-[#070707] border-b border-black/15">
+      <div className="bg-[#FF5A00] text-[#070707] border-b border-black/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-2xl space-y-1.5">
             <p className="font-mono text-xs font-semibold text-black/75">
@@ -25,7 +26,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="px-6 py-3.5 bg-[#070707] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
-              <FaWhatsapp className="text-base text-[#FF5500]" />
+              <FaWhatsapp className="text-base text-[#FF5A00]" />
               <span>Book ₹1 Trial</span>
             </a>
             <Link
@@ -42,8 +43,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
-            <Link to="/" className="font-display text-3xl font-extrabold tracking-tight text-white inline-block uppercase">
-              Fitness <span className="text-[#FF5500]">Mukkiyam</span>
+            <Link to="/" aria-label="Fitness Mukkiyam Home" className="inline-block">
+              <BrandLogo className="h-16 sm:h-20 w-auto" />
             </Link>
             <p className="text-sm text-neutral-400 leading-relaxed">
               Interactive live online classes in Yoga, HIIT, Zumba, Pilates, and Strength Training
@@ -55,7 +56,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Support"
-                className="w-10 h-10 bg-[#111111] border border-white/15 hover:border-[#FF5500] hover:bg-[#FF5500] hover:text-white flex items-center justify-center text-neutral-300 transition-colors"
+                className="w-10 h-10 bg-[#111111] border border-white/15 hover:border-[#FF5A00] hover:bg-[#FF5A00] hover:text-white flex items-center justify-center text-neutral-300 transition-colors"
               >
                 <FaWhatsapp />
               </a>
@@ -64,7 +65,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 bg-[#111111] border border-white/15 hover:border-[#FF5500] hover:bg-[#FF5500] hover:text-white flex items-center justify-center text-neutral-300 transition-colors"
+                className="w-10 h-10 bg-[#111111] border border-white/15 hover:border-[#FF5A00] hover:bg-[#FF5A00] hover:text-white flex items-center justify-center text-neutral-300 transition-colors"
               >
                 <FaInstagram />
               </a>
@@ -72,7 +73,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-mono font-semibold text-[#FF5500] mb-4">
+            <h3 className="text-xs font-mono font-semibold text-[#FF5A00] mb-4">
               Programs &amp; Plans
             </h3>
             <ul className="space-y-2.5 text-sm text-neutral-400">
@@ -105,7 +106,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-mono font-semibold text-[#FF5500] mb-4">
+            <h3 className="text-xs font-mono font-semibold text-[#FF5A00] mb-4">
               Studio &amp; Community
             </h3>
             <ul className="space-y-2.5 text-sm text-neutral-400">
@@ -143,12 +144,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-mono font-semibold text-[#FF5500] mb-4">
+            <h3 className="text-xs font-mono font-semibold text-[#FF5A00] mb-4">
               Direct Contact
             </h3>
             <ul className="space-y-3 text-sm text-neutral-400">
               <li className="flex items-start gap-2.5">
-                <FaPhoneAlt className="text-[#FF5500] mt-1 shrink-0 text-xs" />
+                <FaPhoneAlt className="text-[#FF5A00] mt-1 shrink-0 text-xs" />
                 <div className="tabular-nums font-mono text-xs space-y-1">
                   <a href="tel:+918637488702" className="block text-neutral-200 hover:text-white font-semibold">
                     +91 86374 88702
@@ -159,7 +160,7 @@ export default function Footer() {
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <FaEnvelope className="text-[#FF5500] shrink-0 text-xs" />
+                <FaEnvelope className="text-[#FF5A00] shrink-0 text-xs" />
                 <a
                   href="mailto:nknandhu.fitness@gmail.com"
                   className="hover:text-white break-all text-xs font-mono"

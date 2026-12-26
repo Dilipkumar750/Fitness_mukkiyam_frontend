@@ -167,7 +167,7 @@ export default function Home() {
       <section className="bg-[#070707] text-white border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#FF5500]">
+            <p className="font-mono text-xs font-semibold text-[#FF5A00]">
               02 / Tailored Training Streams
             </p>
             <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white leading-[0.95] text-balance">
@@ -176,10 +176,10 @@ export default function Home() {
           </div>
           <Link
             to="/programs"
-            className="text-sm font-semibold text-white hover:text-[#FF5500] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            className="text-sm font-semibold text-white hover:text-[#FF5A00] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             <span>Explore all 6 programs</span>
-            <FaArrowRight className="text-xs text-[#FF5500]" />
+            <FaArrowRight className="text-xs text-[#FF5A00]" />
           </Link>
         </div>
 
@@ -195,7 +195,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <p className="font-mono text-xs text-[#FF5500] font-semibold">
+                <p className="font-mono text-xs text-[#FF5A00] font-semibold">
                   WEIGHT LOSS · BURN 500+ KCAL · 45 MINS
                 </p>
                 <h3 className="font-display text-4xl font-extrabold text-white leading-tight">
@@ -208,7 +208,7 @@ export default function Home() {
               </div>
               <Link
                 to="/programs"
-                className="inline-flex items-center justify-between py-3 px-5 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-xs sm:text-sm transition-colors"
+                className="inline-flex items-center justify-between py-3 px-5 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-xs sm:text-sm transition-colors"
               >
                 <span>View Weight Loss &amp; Strength</span>
                 <FaArrowRight />
@@ -220,7 +220,7 @@ export default function Home() {
             <div className="lg:col-span-6 bg-[#F5F4F0] text-[#070707] border border-white/15 grid grid-cols-1 sm:grid-cols-12">
               <div className="sm:col-span-6 p-7 flex flex-col justify-between space-y-5">
                 <div className="space-y-2.5">
-                  <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                  <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                     YOGA &amp; CALM · 60 MINS
                   </p>
                   <h3 className="font-display text-3xl font-extrabold text-[#070707] leading-tight">
@@ -233,7 +233,7 @@ export default function Home() {
                 </div>
                 <Link
                   to="/programs"
-                  className="text-xs font-bold text-[#070707] hover:text-[#FF5500] inline-flex items-center gap-2 transition-colors"
+                  className="text-xs font-bold text-[#070707] hover:text-[#FF5A00] inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Explore Yoga</span>
                   <FaArrowRight />
@@ -260,7 +260,7 @@ export default function Home() {
               </div>
               <div className="sm:col-span-6 p-7 flex flex-col justify-between space-y-5">
                 <div className="space-y-2.5">
-                  <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                  <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                     ZUMBA &amp; STRENGTH · 50 MINS
                   </p>
                   <h3 className="font-display text-3xl font-extrabold text-white leading-tight">
@@ -273,7 +273,7 @@ export default function Home() {
                 </div>
                 <Link
                   to="/programs"
-                  className="text-xs font-bold text-white hover:text-[#FF5500] inline-flex items-center gap-2 transition-colors"
+                  className="text-xs font-bold text-white hover:text-[#FF5A00] inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Explore Strength &amp; Zumba</span>
                   <FaArrowRight />
@@ -289,7 +289,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 03 / PERIODIZED TRAINING PLANS
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707] leading-[0.95] text-balance">
@@ -299,7 +299,7 @@ export default function Home() {
 
             <Link
               to="/training-plans"
-              className="px-6 py-3.5 bg-[#070707] hover:bg-[#FF5500] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+              className="px-6 py-3.5 bg-[#070707] hover:bg-[#FF5A00] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               <span>Explore Full Training Plans</span>
               <FaArrowRight className="text-xs" />
@@ -322,7 +322,7 @@ export default function Home() {
                     }`}
                   >
                     <div className="space-y-1">
-                      <span className="font-mono text-xs font-bold text-[#FF5500] block">
+                      <span className="font-mono text-xs font-bold text-[#FF5A00] block">
                         {plan.code} · {plan.duration} · {plan.frequency}
                       </span>
                       <h3 className="font-display text-2xl sm:text-3xl font-extrabold">
@@ -345,7 +345,7 @@ export default function Home() {
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/10">
                   <div>
-                    <span className="font-mono text-xs font-bold text-[#FF5500]">
+                    <span className="font-mono text-xs font-bold text-[#FF5A00]">
                       {activeTrainingPlan.goal.toUpperCase()}
                     </span>
                     <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-[#070707]">
@@ -364,7 +364,7 @@ export default function Home() {
                   {activeTrainingPlan.phases.map((phase) => (
                     <div key={phase.week} className="p-4 space-y-1 border-b border-black/15">
                       <div className="flex items-center justify-between font-mono text-xs">
-                        <span className="font-bold text-[#FF5500] tabular-nums">{phase.week}</span>
+                        <span className="font-bold text-[#FF5A00] tabular-nums">{phase.week}</span>
                         <span className="font-semibold text-[#070707] tabular-nums">
                           {phase.workRest.Intermediate}
                         </span>
@@ -379,7 +379,7 @@ export default function Home() {
                   {ONLINE_PROGRAMMING_PILLARS.slice(0, 2).map((item) => (
                     <div key={item.num} className="space-y-1">
                       <p className="font-mono text-xs font-bold text-[#070707]">
-                        <span className="text-[#FF5500] mr-1.5">{item.num}</span>
+                        <span className="text-[#FF5A00] mr-1.5">{item.num}</span>
                         {item.title}
                       </p>
                       <p className="text-xs text-neutral-600 leading-relaxed">{item.detail}</p>
@@ -405,7 +405,7 @@ export default function Home() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-3 bg-[#FF5500] hover:bg-[#070707] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                    className="px-5 py-3 bg-[#FF5A00] hover:bg-[#070707] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                   >
                     <FaWhatsapp />
                     <span>Start This Plan (₹1 Trial)</span>
@@ -422,7 +422,7 @@ export default function Home() {
               </h3>
               <Link
                 to="/training-plans"
-                className="font-mono text-xs font-bold text-[#FF5500] hover:text-[#070707] transition-colors"
+                className="font-mono text-xs font-bold text-[#FF5A00] hover:text-[#070707] transition-colors"
               >
                 VIEW FULL PERIODIZATION TABLE →
               </Link>
@@ -431,7 +431,7 @@ export default function Home() {
               {WEEKLY_PROGRAMMING_SPLIT.map((day) => (
                 <div key={day.day} className="p-4 space-y-1.5">
                   <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="font-bold text-[#FF5500]">{day.day.slice(0, 3).toUpperCase()}</span>
+                    <span className="font-bold text-[#FF5A00]">{day.day.slice(0, 3).toUpperCase()}</span>
                     <span className="text-neutral-500 tabular-nums">{day.rpe}</span>
                   </div>
                   <p className="text-xs font-bold text-[#070707] leading-snug">{day.focus}</p>
@@ -447,7 +447,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 04 / ABOUT FITNESS MUKKIYAM
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-[0.95] text-balance">
@@ -461,13 +461,13 @@ export default function Home() {
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   to="/about"
-                  className="px-6 py-3 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                  className="px-6 py-3 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
                 >
                   Read Our Full Story
                 </Link>
                 <Link
                   to="/trainers"
-                  className="px-6 py-3 border border-white/25 hover:border-[#FF5500] text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                  className="px-6 py-3 border border-white/25 hover:border-[#FF5A00] text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
                 >
                   Meet Certified Coaches
                 </Link>
@@ -477,7 +477,7 @@ export default function Home() {
             <div className="lg:col-span-6 grid grid-cols-2 border border-white/15 divide-x divide-y divide-white/15 bg-[#070707]">
               {ABOUT_METRICS.map((stat) => (
                 <div key={stat.label} className="p-6 sm:p-8 space-y-1">
-                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-[#FF5500] tabular-nums block leading-none">
+                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-[#FF5A00] tabular-nums block leading-none">
                     {stat.value}
                   </span>
                   <p className="text-xs sm:text-sm text-neutral-300 pt-1">{stat.label}</p>
@@ -489,7 +489,7 @@ export default function Home() {
           {/* 3-Step Onboarding */}
           <div>
             <div className="max-w-2xl mb-8 space-y-2">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">SIMPLE ONBOARDING</p>
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">SIMPLE ONBOARDING</p>
               <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight text-balance">
                 Start right from home in 3 quick steps.
               </h3>
@@ -499,7 +499,7 @@ export default function Home() {
               {STEPS.map((step) => (
                 <div key={step.num} className="p-7 sm:p-8 flex flex-col justify-between space-y-6">
                   <div className="space-y-3">
-                    <span className="font-display text-4xl font-extrabold text-[#FF5500] tabular-nums block">
+                    <span className="font-display text-4xl font-extrabold text-[#FF5A00] tabular-nums block">
                       {step.num}
                     </span>
                     <h4 className="font-display text-3xl font-bold text-white">{step.title}</h4>
@@ -516,7 +516,7 @@ export default function Home() {
           {/* Flexible Daily Batches */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 FLEXIBLE DAILY SCHEDULE
               </p>
               <h3 className="font-display text-4xl font-extrabold text-white leading-tight">
@@ -528,7 +528,7 @@ export default function Home() {
               <div className="pt-1">
                 <Link
                   to="/schedule"
-                  className="inline-block px-6 py-3 bg-white text-[#070707] hover:bg-[#FF5500] hover:text-white font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                  className="inline-block px-6 py-3 bg-white text-[#070707] hover:bg-[#FF5A00] hover:text-white font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
                 >
                   View Full Live Schedule
                 </Link>
@@ -546,7 +546,7 @@ export default function Home() {
                     onClick={() => setSchedulePeriod('morning')}
                     className={`px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                       schedulePeriod === 'morning'
-                        ? 'bg-[#FF5500] text-white'
+                        ? 'bg-[#FF5A00] text-white'
                         : 'text-neutral-400 hover:text-white'
                     }`}
                   >
@@ -557,7 +557,7 @@ export default function Home() {
                     onClick={() => setSchedulePeriod('evening')}
                     className={`px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                       schedulePeriod === 'evening'
-                        ? 'bg-[#FF5500] text-white'
+                        ? 'bg-[#FF5A00] text-white'
                         : 'text-neutral-400 hover:text-white'
                     }`}
                   >
@@ -575,7 +575,7 @@ export default function Home() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-3.5 px-4 bg-[#111111] hover:bg-[#FF5500] text-center font-mono text-sm font-semibold text-white tabular-nums transition-colors"
+                    className="py-3.5 px-4 bg-[#111111] hover:bg-[#FF5A00] text-center font-mono text-sm font-semibold text-white tabular-nums transition-colors"
                   >
                     {time}
                   </a>
@@ -598,7 +598,7 @@ export default function Home() {
       {/* 7. Inverted Architectural Membership Plans Matrix */}
       <section className="py-20 lg:py-24 bg-[#070707] text-white border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="bg-[#FF5500] text-[#070707] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="bg-[#FF5A00] text-[#070707] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono text-xs font-bold text-black/80">
                 SEASONAL FIT OFFER · BUY NOW, START LATER
@@ -626,7 +626,7 @@ export default function Home() {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 05 / MEMBERSHIP PLANS
               </p>
               <h3 className="font-display text-4xl sm:text-5xl font-extrabold text-white mt-1">
@@ -649,7 +649,7 @@ export default function Home() {
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="font-bold text-[#FF5500]">{plan.name}</span>
+                    <span className="font-bold text-[#FF5A00]">{plan.name}</span>
                     {plan.note && (
                       <span className={isFeatured ? 'text-[#070707] font-bold' : 'text-neutral-300'}>
                         {plan.note}
@@ -671,7 +671,7 @@ export default function Home() {
                     </div>
                     <p
                       className={`font-mono text-xs mt-1 tabular-nums ${
-                        isFeatured ? 'text-[#FF5500] font-semibold' : 'text-neutral-400'
+                        isFeatured ? 'text-[#FF5A00] font-semibold' : 'text-neutral-400'
                       }`}
                     >
                       {breakdown}
@@ -687,7 +687,7 @@ export default function Home() {
                   >
                     {(plan.features || []).map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <FaCheck className="text-[#FF5500] mt-0.5 shrink-0" />
+                        <FaCheck className="text-[#FF5A00] mt-0.5 shrink-0" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -698,8 +698,8 @@ export default function Home() {
                   to="/pricing"
                   className={`w-full py-3 px-4 text-center text-xs font-bold transition-colors whitespace-nowrap ${
                     isFeatured
-                      ? 'bg-[#FF5500] hover:bg-[#070707] text-white'
-                      : 'bg-white/10 hover:bg-[#FF5500] text-white'
+                      ? 'bg-[#FF5A00] hover:bg-[#070707] text-white'
+                      : 'bg-white/10 hover:bg-[#FF5A00] text-white'
                   }`}
                 >
                   Enroll Now
@@ -717,11 +717,11 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2 font-mono text-xs text-neutral-600">
-                <span className="font-semibold text-[#FF5500]">
+                <span className="font-semibold text-[#FF5A00]">
                   06 / MEMBER REVIEWS · GOOGLE VERIFIED 4.9 RATING
                 </span>
                 <span aria-hidden="true">/</span>
-                <span className="inline-flex items-center gap-0.5 text-[#FF5500]">
+                <span className="inline-flex items-center gap-0.5 text-[#FF5A00]">
                   {[...Array(5)].map((_, i) => (
                     <FaStar key={i} className="text-[11px]" />
                   ))}
@@ -752,10 +752,10 @@ export default function Home() {
 
               <Link
                 to="/reviews"
-                className="text-sm font-bold text-[#070707] hover:text-[#FF5500] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                className="text-sm font-bold text-[#070707] hover:text-[#FF5A00] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
               >
                 <span>All 500+ reviews</span>
-                <FaArrowRight className="text-xs text-[#FF5500]" />
+                <FaArrowRight className="text-xs text-[#FF5A00]" />
               </Link>
             </div>
           </div>
@@ -768,7 +768,7 @@ export default function Home() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="inline-flex items-center gap-0.5 text-[#FF5500]">
+                    <span className="inline-flex items-center gap-0.5 text-[#FF5A00]">
                       {[...Array(5)].map((_, i) => (
                         <FaStar key={i} />
                       ))}
@@ -792,20 +792,20 @@ export default function Home() {
           {/* Who Can Join Strip */}
           <div className="pt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">WHO CAN JOIN?</p>
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">WHO CAN JOIN?</p>
               <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-[#070707]">
                 &ldquo;No age limit. No judgement. Just progress.&rdquo;
               </h3>
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-neutral-800">
               <span>Beginners</span>
-              <span aria-hidden="true" className="text-[#FF5500]">/</span>
+              <span aria-hidden="true" className="text-[#FF5A00]">/</span>
               <span>Working Professionals</span>
-              <span aria-hidden="true" className="text-[#FF5500]">/</span>
+              <span aria-hidden="true" className="text-[#FF5A00]">/</span>
               <span>College Students</span>
-              <span aria-hidden="true" className="text-[#FF5500]">/</span>
+              <span aria-hidden="true" className="text-[#FF5A00]">/</span>
               <span>Homemakers</span>
-              <span aria-hidden="true" className="text-[#FF5500]">/</span>
+              <span aria-hidden="true" className="text-[#FF5A00]">/</span>
               <span>Seniors</span>
             </div>
           </div>
@@ -817,7 +817,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono text-xs font-semibold text-[#FF5500]">
+              <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                 07 / FITNESS JOURNAL &amp; PROGRAMMING GUIDES
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070707] leading-tight">
@@ -827,7 +827,7 @@ export default function Home() {
 
             <Link
               to="/blogs"
-              className="px-6 py-3.5 bg-[#070707] hover:bg-[#FF5500] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+              className="px-6 py-3.5 bg-[#070707] hover:bg-[#FF5A00] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               <span>Read All 6 Articles</span>
               <FaArrowRight className="text-xs" />
@@ -848,7 +848,7 @@ export default function Home() {
                   </div>
                   <div className="p-6 space-y-3">
                     <div className="flex items-center justify-between font-mono text-xs text-neutral-500">
-                      <span className="font-semibold text-[#FF5500]">{post.category}</span>
+                      <span className="font-semibold text-[#FF5A00]">{post.category}</span>
                       <span>{post.readTime}</span>
                     </div>
                     <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#070707] leading-tight">
@@ -861,7 +861,7 @@ export default function Home() {
                   <span className="font-mono text-[11px] text-neutral-500">{post.author}</span>
                   <Link
                     to={`/blogs/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5500] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070707] hover:text-[#FF5A00] transition-colors whitespace-nowrap"
                   >
                     <span>Read Guide</span>
                     <FaArrowRight className="text-[10px]" />
@@ -879,7 +879,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 border border-white/15 bg-[#070707]">
             <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between space-y-8 border-b lg:border-b-0 lg:border-r border-white/15">
               <div className="space-y-4">
-                <p className="font-mono text-xs font-semibold text-[#FF5500]">
+                <p className="font-mono text-xs font-semibold text-[#FF5A00]">
                   08 / DIRECT CONTACT &amp; TRIAL DESK
                 </p>
                 <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-[0.95]">
@@ -893,16 +893,16 @@ export default function Home() {
 
               <div className="space-y-4 text-xs font-mono border-t border-white/15 pt-6">
                 <div className="flex items-center gap-3">
-                  <FaPhoneAlt className="text-[#FF5500] shrink-0" />
+                  <FaPhoneAlt className="text-[#FF5A00] shrink-0" />
                   <span className="tabular-nums text-neutral-200">
                     +91 86374 88702 · +91 95975 57006
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <FaEnvelope className="text-[#FF5500] shrink-0" />
+                  <FaEnvelope className="text-[#FF5A00] shrink-0" />
                   <a
                     href="mailto:nknandhu.fitness@gmail.com"
-                    className="text-neutral-200 hover:text-[#FF5500] transition-colors break-all"
+                    className="text-neutral-200 hover:text-[#FF5A00] transition-colors break-all"
                   >
                     nknandhu.fitness@gmail.com
                   </a>
@@ -910,7 +910,7 @@ export default function Home() {
                 <div className="pt-2">
                   <Link
                     to="/contact"
-                    className="text-white hover:text-[#FF5500] font-sans font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
+                    className="text-white hover:text-[#FF5A00] font-sans font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Open full Contact page</span>
                     <FaArrowRight className="text-[10px]" />
@@ -923,7 +923,7 @@ export default function Home() {
               {contactSubmitted ? (
                 <div className="py-8 space-y-4">
                   <div className="flex items-start gap-3">
-                    <FaCheckCircle className="text-[#FF5500] text-2xl shrink-0 mt-0.5" />
+                    <FaCheckCircle className="text-[#FF5A00] text-2xl shrink-0 mt-0.5" />
                     <div>
                       <h3 className="font-display text-3xl font-bold text-white">
                         Callback Scheduled
@@ -946,7 +946,7 @@ export default function Home() {
                         message: '',
                       });
                     }}
-                    className="px-4 py-2 bg-white/10 hover:bg-[#FF5500] text-white text-xs font-bold transition-colors"
+                    className="px-4 py-2 bg-white/10 hover:bg-[#FF5A00] text-white text-xs font-bold transition-colors"
                   >
                     Send Another Request
                   </button>
@@ -954,7 +954,7 @@ export default function Home() {
               ) : (
                 <form onSubmit={handleContactSubmit} className="space-y-4">
                   {contactError && (
-                    <p className="text-xs font-semibold text-[#FF5500] bg-[#FF5500]/10 border border-[#FF5500]/30 px-3.5 py-2.5">
+                    <p className="text-xs font-semibold text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/30 px-3.5 py-2.5">
                       {contactError}
                     </p>
                   )}
@@ -974,7 +974,7 @@ export default function Home() {
                         placeholder="e.g. Priya Sundar"
                         value={contactForm.name}
                         onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                       />
                     </div>
                     <div>
@@ -991,7 +991,7 @@ export default function Home() {
                         placeholder="+91 98XXX XXXXX"
                         value={contactForm.phone}
                         onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                       />
                     </div>
                   </div>
@@ -1011,7 +1011,7 @@ export default function Home() {
                         placeholder="you@example.com"
                         value={contactForm.email}
                         onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                       />
                     </div>
                     <div>
@@ -1025,7 +1025,7 @@ export default function Home() {
                         id="home-contact-goal"
                         value={contactForm.goal}
                         onChange={(e) => setContactForm({ ...contactForm, goal: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                        className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                       >
                         <option value="Weight Loss & HIIT">Weight Loss &amp; HIIT</option>
                         <option value="Power Yoga & Mobility">Power Yoga &amp; Mobility</option>
@@ -1048,13 +1048,13 @@ export default function Home() {
                       placeholder="e.g. Looking for 7:00 AM beginner batch..."
                       value={contactForm.message}
                       onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5500]"
+                      className="w-full px-4 py-3 bg-[#111111] text-white text-sm border border-white/15 focus:outline-none focus:border-[#FF5A00]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors"
+                    className="w-full py-4 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm transition-colors"
                   >
                     Request Coach Callback
                   </button>
@@ -1072,7 +1072,7 @@ export default function Home() {
       <section className="py-20 bg-[#070707] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <h2 className="font-display text-5xl sm:text-7xl font-extrabold text-white leading-[0.9] text-balance">
-            Your strongest routine is <span className="text-[#FF5500]">90 days away.</span>
+            Your strongest routine is <span className="text-[#FF5A00]">90 days away.</span>
           </h2>
           <p className="text-base text-neutral-300 max-w-xl mx-auto leading-relaxed">
             Stop waiting for Monday. Start with a 60-minute live interactive trial class from home
@@ -1083,7 +1083,7 @@ export default function Home() {
               href="https://wa.me/918637488702?text=Hi!%20I%20want%20to%20book%20a%20trial%20class%20at%20just%20%E2%82%B91%20with%20Fitness%20Mukkiyam."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-4 bg-[#FF5500] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+              className="px-7 py-4 bg-[#FF5A00] hover:bg-white hover:text-[#070707] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
               <FaWhatsapp className="text-lg" />
               <span>Book ₹1 Trial on WhatsApp</span>
@@ -1092,7 +1092,7 @@ export default function Home() {
               href="tel:+918637488702"
               className="px-7 py-4 bg-transparent hover:bg-white/5 text-white border border-white/25 font-semibold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap tabular-nums"
             >
-              <FaPhoneAlt className="text-[#FF5500] text-xs" />
+              <FaPhoneAlt className="text-[#FF5A00] text-xs" />
               <span>Call +91 86374 88702</span>
             </a>
           </div>

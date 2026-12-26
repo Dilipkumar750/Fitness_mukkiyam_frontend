@@ -1,5 +1,6 @@
 import { FaExternalLinkAlt, FaSignOutAlt, FaTimes } from 'react-icons/fa';
 import { ADMIN_NAV_ITEMS } from './adminNav';
+import BrandLogo from '../Components/BrandLogo';
 
 export default function Sidebar({
   activeTab,
@@ -41,12 +42,10 @@ export default function Sidebar({
   const sidebarBody = (
     <div className="flex flex-col h-full bg-[#0B0B0B] border-r border-white/15 text-white">
       {/* Brand Header */}
-      <div className="h-16 px-5 border-b border-white/15 flex items-center justify-between shrink-0">
-        <div>
-          <span className="font-display text-2xl font-extrabold tracking-tight uppercase block leading-none">
-            Fitness <span className="text-[#FF5500]">Mukkiyam</span>
-          </span>
-          <span className="font-mono text-[10px] tracking-widest text-neutral-400 uppercase">
+      <div className="h-20 px-5 border-b border-white/15 flex items-center justify-between gap-2 shrink-0">
+        <div className="space-y-1">
+          <BrandLogo className="h-10 w-auto" />
+          <span className="font-mono text-[10px] tracking-widest text-[#FF5A00] uppercase block">
             {adminUser?.role ? `${adminUser.role} Portal` : 'Studio Admin CMS'}
           </span>
         </div>
@@ -79,12 +78,12 @@ export default function Sidebar({
               onClick={() => handleNavClick(item.id)}
               className={`w-full flex items-center justify-between px-3.5 py-3 text-sm font-semibold transition-colors border ${
                 isActive
-                  ? 'bg-[#FF5500] text-white border-[#FF5500]'
+                  ? 'bg-[#FF5A00] text-white border-[#FF5A00]'
                   : 'bg-transparent text-neutral-300 border-transparent hover:bg-white/5 hover:text-white hover:border-white/10'
               }`}
             >
               <span className="flex items-center gap-3">
-                <Icon className={`text-sm ${isActive ? 'text-white' : 'text-[#FF5500]'}`} />
+                <Icon className={`text-sm ${isActive ? 'text-white' : 'text-[#FF5A00]'}`} />
                 <span>{item.label}</span>
               </span>
               {typeof badge === 'number' && (
@@ -115,7 +114,7 @@ export default function Sidebar({
 
         <div className="flex items-center justify-between gap-2 pt-1">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] text-[#FF5500] uppercase">
+            <p className="font-mono text-[10px] text-[#FF5A00] uppercase">
               {adminUser?.role || 'admin'}
             </p>
             <p className="text-xs text-neutral-200 truncate font-medium">
