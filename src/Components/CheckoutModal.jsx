@@ -9,7 +9,6 @@ import {
   FaMobileAlt,
   FaUniversity,
   FaWallet,
-  FaBolt,
 } from 'react-icons/fa';
 import { api, getMemberToken, setMemberToken } from '../services/api';
 
@@ -57,8 +56,7 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
     password: '',
   });
   const [method, setMethod] = useState('UPI');
-  const [step, setStep] = useState('checkout'); // checkout | sandbox | success | failed
-  const [orderData, setOrderData] = useState(null);
+  const [step, setStep] = useState('checkout'); // checkout | verifying | success | failed
   const [resultData, setResultData] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [busy, setBusy] = useState(false);
@@ -81,150 +79,98 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
     }
   };
 
-  const fillDemoMember = () => {
-    setAuthMode('login');
-    setAuthForm({
-      name: '',
-      email: 'member@fitnessmukkiyam.com',
-      phone: '',
-      password: 'Member@123',
-    });
-    setErrorMsg('');
-  };
-
   const handleInitiateOrder = async () => {
     setErrorMsg('');
     setBusy(true);
     try {
       const res = await api.createPaymentOrder({ packageId: pkg.id, method });
       const order = res.data;
-      setOrderData(order);
 
-      if (order.mode === 'live') {
-        const loaded = await loadRazorpayScript();
-        if (!loaded || !window.Razorpay) {
-          setErrorMsg('Failed to load Razorpay Checkout SDK.');
-          setBusy(false);
-          return;
-        }
-        let paymentHandled = false;
-        const cleanContact = String(order.prefill?.contact || '').replace(/[^\d+]/g, '');
-        const rzp = new window.Razorpay({
-          key: order.keyId,
-          amount: order.amount,
-          currency: order.currency,
-          name: 'Fitness Mukkiyam',
-          description: `${order.packageName} (${order.duration})`,
-          order_id: order.orderId,
-          prefill: {
-            name: order.prefill?.name || '',
-            email: order.prefill?.email || '',
-            ...(cleanContact ? { contact: cleanContact } : {}),
-            ...(RAZORPAY_METHOD_MAP[method] ? { method: RAZORPAY_METHOD_MAP[method] } : {}),
-          },
-          notes: {
-            packageName: order.packageName,
-            selectedMethod: method,
-          },
-          theme: { color: '#FF5500' },
-          handler: async (response) => {
-            paymentHandled = true;
-            setBusy(true);
-            setStep('verifying');
-            try {
-              const verifyRes = await api.verifyPayment({
-                ...response,
-                method,
-              });
-              setResultData(verifyRes.data);
-              setStep('success');
-              if (onActivated) onActivated(verifyRes.data);
-            } catch (verifyErr) {
-              setErrorMsg(verifyErr.message || 'Payment verification failed.');
-              setStep('failed');
-            } finally {
-              setBusy(false);
-            }
-          },
-          modal: {
-            ondismiss: async () => {
-              if (paymentHandled) return;
-              paymentHandled = true;
-              await api
-                .recordPaymentFailure({
-                  orderId: order.orderId,
-                  reason: 'Checkout closed before completing payment.',
-                  method,
-                })
-                .catch(() => {});
-              setErrorMsg('Payment cancelled before completion.');
-              setStep('failed');
-            },
-          },
-        });
-        rzp.on('payment.failed', async (resp) => {
-          paymentHandled = true;
-          await api
-            .recordPaymentFailure({
-              orderId: order.orderId,
-              reason: resp.error?.description || 'Payment declined by bank.',
-              method,
-            })
-            .catch(() => {});
-          setErrorMsg(resp.error?.description || 'Payment failed.');
-          setStep('failed');
-        });
-        rzp.open();
-      } else {
-        setStep('sandbox');
+      if (order.mode !== 'live' || !order.keyId) {
+        setErrorMsg('Online payment gateway is currently unavailable. Please contact support.');
+        setStep('failed');
+        return;
       }
+
+      const loaded = await loadRazorpayScript();
+      if (!loaded || !window.Razorpay) {
+        setErrorMsg('Failed to load Razorpay Checkout SDK.');
+        return;
+      }
+      let paymentHandled = false;
+      const cleanContact = String(order.prefill?.contact || '').replace(/[^\d+]/g, '');
+      const rzp = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Fitness Mukkiyam',
+        description: `${order.packageName} (${order.duration})`,
+        order_id: order.orderId,
+        prefill: {
+          name: order.prefill?.name || '',
+          email: order.prefill?.email || '',
+          ...(cleanContact ? { contact: cleanContact } : {}),
+          ...(RAZORPAY_METHOD_MAP[method] ? { method: RAZORPAY_METHOD_MAP[method] } : {}),
+        },
+        notes: {
+          packageName: order.packageName,
+          selectedMethod: method,
+        },
+        theme: { color: '#FF5500' },
+        handler: async (response) => {
+          paymentHandled = true;
+          setBusy(true);
+          setStep('verifying');
+          try {
+            const verifyRes = await api.verifyPayment({
+              ...response,
+              method,
+            });
+            setResultData(verifyRes.data);
+            setStep('success');
+            if (onActivated) onActivated(verifyRes.data);
+          } catch (verifyErr) {
+            setErrorMsg(verifyErr.message || 'Payment verification failed.');
+            setStep('failed');
+          } finally {
+            setBusy(false);
+          }
+        },
+        modal: {
+          ondismiss: async () => {
+            if (paymentHandled) return;
+            paymentHandled = true;
+            await api
+              .recordPaymentFailure({
+                orderId: order.orderId,
+                reason: 'Checkout closed before completing payment.',
+                method,
+              })
+              .catch(() => {});
+            setErrorMsg('Payment cancelled before completion.');
+            setStep('failed');
+          },
+        },
+      });
+      rzp.on('payment.failed', async (resp) => {
+        paymentHandled = true;
+        await api
+          .recordPaymentFailure({
+            orderId: order.orderId,
+            reason: resp.error?.description || 'Payment declined by bank.',
+            method,
+          })
+          .catch(() => {});
+        setErrorMsg(resp.error?.description || 'Payment failed.');
+        setStep('failed');
+      });
+      rzp.open();
     } catch (err) {
       if (err.status === 401) {
         setMemberToken('');
         setHasMemberAuth(false);
       }
       setErrorMsg(err.message || 'Could not initiate payment order.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleSandboxSuccess = async () => {
-    if (!orderData) return;
-    setBusy(true);
-    setErrorMsg('');
-    try {
-      const res = await api.verifyPayment({
-        razorpay_order_id: orderData.orderId,
-        razorpay_payment_id: orderData.sandboxDemoPaymentId,
-        razorpay_signature: orderData.sandboxDemoSignature,
-        method,
-      });
-      setResultData(res.data);
-      setStep('success');
-      if (onActivated) onActivated(res.data);
-    } catch (err) {
-      setErrorMsg(err.message || 'Verification failed.');
-      setStep('failed');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleSandboxFailure = async () => {
-    if (!orderData) return;
-    setBusy(true);
-    try {
-      await api.recordPaymentFailure({
-        orderId: orderData.orderId,
-        reason: 'Simulated payment decline by user.',
-        method,
-      });
-      setErrorMsg('Transaction was declined by the payment provider.');
-      setStep('failed');
-    } catch (err) {
-      setErrorMsg(err.message || 'Payment failed.');
-      setStep('failed');
     } finally {
       setBusy(false);
     }
@@ -351,18 +297,6 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                       : 'Create Account & Continue to Payment'}
                 </button>
               </form>
-
-              <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] font-mono text-neutral-400">
-                <span>Demo: member@fitnessmukkiyam.com / Member@123</span>
-                <button
-                  type="button"
-                  onClick={fillDemoMember}
-                  className="px-2.5 py-1 bg-white/10 hover:bg-[#FF5500] text-white inline-flex items-center gap-1"
-                >
-                  <FaBolt className="text-[9px]" />
-                  <span>Auto Fill</span>
-                </button>
-              </div>
             </div>
           ) : step === 'checkout' ? (
             <div className="space-y-4">
@@ -430,35 +364,6 @@ function CheckoutModalInner({ pkg, onClose, onActivated }) {
                 Confirming cryptographic payment signature and activating your membership. Please do
                 not close this window.
               </p>
-            </div>
-          ) : step === 'sandbox' && orderData ? (
-            <div className="space-y-4 border border-[#FF5500]/40 bg-[#141414] p-5">
-              <div className="flex items-center justify-between font-mono text-xs">
-                <span className="text-[#FF5500] font-bold">RAZORPAY TEST GATEWAY</span>
-                <span className="text-neutral-400">{orderData.orderId}</span>
-              </div>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                Simulated gateway checkout for <strong className="text-white">{method}</strong> ({pkg.price}).
-                Cryptographic HMAC-SHA256 verification runs on the backend before activating membership.
-              </p>
-              <div className="space-y-2.5 pt-2">
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={handleSandboxSuccess}
-                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
-                >
-                  {busy ? 'Verifying Signature...' : `Simulate Payment Success (${pkg.price})`}
-                </button>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={handleSandboxFailure}
-                  className="w-full py-2.5 bg-red-600/20 hover:bg-red-600 border border-red-500/40 text-red-300 hover:text-white text-xs font-bold transition-colors"
-                >
-                  Simulate Payment Failure
-                </button>
-              </div>
             </div>
           ) : step === 'success' && resultData ? (
             <div className="space-y-4 py-2">

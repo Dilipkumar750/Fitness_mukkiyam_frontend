@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaUserShield, FaBolt, FaArrowRight } from 'react-icons/fa';
+import { FaUserShield, FaArrowRight } from 'react-icons/fa';
 import { api, getMemberToken, setMemberToken } from '../../services/api';
 
 export default function MemberAuth({ initialMode = 'login' }) {
@@ -39,16 +39,6 @@ export default function MemberAuth({ initialMode = 'login' }) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const fillDemo = () => {
-    setMode('login');
-    setForm((prev) => ({
-      ...prev,
-      email: 'member@fitnessmukkiyam.com',
-      password: 'Member@123',
-    }));
-    setError('');
   };
 
   return (
@@ -201,22 +191,7 @@ export default function MemberAuth({ initialMode = 'login' }) {
           </button>
         </form>
 
-        <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="font-mono text-neutral-400">
-            <span className="text-neutral-500 block text-[10px]">DEMO MEMBER ACCOUNT</span>
-            <span>member@fitnessmukkiyam.com / Member@123</span>
-          </div>
-          <button
-            type="button"
-            onClick={fillDemo}
-            className="px-3 py-2 bg-white/10 hover:bg-[#FF5500] text-white font-mono text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors"
-          >
-            <FaBolt className="text-[10px]" />
-            <span>Auto Fill Demo</span>
-          </button>
-        </div>
-
-        <div className="text-center text-xs text-neutral-500">
+        <div className="pt-4 border-t border-white/15 text-center text-xs text-neutral-500">
           Looking for membership plans?{' '}
           <Link to="/pricing" className="text-[#FF5500] hover:underline font-semibold">
             View Pricing &amp; Enroll Online

@@ -403,7 +403,9 @@ export default function MembersManager({ onNotify, onDataChanged }) {
             </select>
             <input
               type="password"
-              placeholder="Temp Password (default Member@123)"
+              required
+              minLength={6}
+              placeholder="Set Password (min 6 chars) *"
               value={createForm.password}
               onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
               className="px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white"
